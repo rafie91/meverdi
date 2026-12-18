@@ -20,7 +20,7 @@ The 13 candidates below were located through public source research. This is a s
 
 ## Priority
 
-1. Gaziantep and Nizip exchange bulletins. Keep exact Turkish grade, sales type, transaction date, TRY/kg and volume; parse localized number formatting explicitly. A bulletin inspected via search results lists registered price ranges and averages. Direct page fetch needs verification; no collector claimed operational.
+1. Gaziantep and Nizip exchange bulletins. Keep exact Turkish grade, sales type, transaction date, TRY/kg and volume; parse localized number formatting explicitly. A bulletin inspected via search results lists registered price ranges and averages. Direct pages fetched successfully on 2026-12-18. Strict date/format/turnover-checked adapters are implemented in market/exchanges.py and collect_exchange.py. Historical Gaziantep (2026-10-28) returned 10 reconciled rows; Nizip (2026-12-17) returned 1 and passed live collection. Gaziantep's requested 2026-12-17 bulletin returned the previous day's heading and no table; the adapter rejected it.
 2. USDA AMS public market reports. Obtain a MyMarketNews API key through the official portal (https://mymarketnews.ams.usda.gov/mymarketnews-api), identify report IDs and package net weight, then normalize without conflating roasted salted wholesale packages and raw export lots.
 3. Iran: confirm the primary Iran Mercantile Exchange contract feed and contract specifications; BourseEye is a secondary source. Warehouse certificates differ from physical market prices; IRR and toman must remain distinct. Establish a separate, consent-based panel of Rafsanjan suppliers for dated EXW/FOB offers with grade, size, packaging and quote validity.
 4. UN Comtrade: calculate statistical unit value only when reported trade value and positive net weight are present. Separate 080251 and 080252, reporter, partner, flow, period. Respect terms and API limits; label as trade unit value, not spot market price.
@@ -32,7 +32,7 @@ The 13 candidates below were located through public source research. This is a s
 - Create a Series through Django admin with exact product, origin, market, unit, currency, basis and source. A series must represent a comparable specification.
 - Import normalized CSV using `python manage.py import_prices observations.csv`. Required columns: series_slug, observed_on (ISO date), source_url, source_reference, low, high. Optional: average, volume_kg, crop_year, notes. All imports are drafts, validated and atomic; duplicate keys are skipped. No invented values.
 - Review original source record and comparable specification, approve reuse, then publish manually. Only approved published observations are visible or downloadable. Correct via reviewed admin edits; implement immutable revision history before launch.
-- Proposed collection cadence: exchange bulletins daily after close; USDA AMS on report publication; supplier quotes weekly; shipment and trade statistics monthly. Live adapters and scheduling are a separate integration milestone; do not activate until source-specific access and reuse have been checked.
+- Proposed collection cadence: exchange bulletins daily after close; USDA AMS on report publication; supplier quotes weekly; shipment and trade statistics monthly. Two exchange adapters are implemented and tested in dry-run mode; USDA, Iran and trade feeds plus scheduling remain separate integration milestones. Do not schedule or publish until source-specific reuse and access have been reviewed.
 
 ## Launch acceptance
 
