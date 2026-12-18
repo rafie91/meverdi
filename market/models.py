@@ -78,3 +78,18 @@ class Article(models.Model):
     updated_at = models.DateTimeField(auto_now=True)
     def get_absolute_url(self): return reverse("article",args=[self.slug])
     def __str__(self): return self.title
+
+
+class NewsCandidate(models.Model):
+    """Private discovery metadata; never rendered as an article automatically."""
+    url = models.URLField(max_length=700, unique=True)
+    title = models.CharField(max_length=220)
+    source_name = models.CharField(max_length=180)
+    source_published_at = models.DateTimeField()
+    discovered_at = models.DateTimeField(auto_now_add=True)
+    status = models.CharField(max_length=12, choices=[("pending","Pending"),("reviewed","Reviewed"),("rejected","Rejected")], default="pending")
+    review_note = models.TextField(blank=True)
+    article = models.OneToOneField(Article, on_delete=models.SET_NULL, null=True, blank=True, related_name="candidate")
+    class Meta:
+        ordering = ["-source_published_at","-pk"]
+    def __str__(self): return self.title
