@@ -82,8 +82,23 @@ def parse_usda_pdf(raw, market):
     if not match:raise ValueError("Pistachio section missing")
     # Retain package and grade exactly. Do not assume raw, shelled or FOB.
     section=match.group(1).strip()
-    if not re.search(r"\b\d+(?:\.\d+)?\s*lb\b",section,re.I):raise ValueError("Package weight not recognized")
-    return {"observed_on":day.isoformat(),"market":market,"report_code":code,"quoted_section":section[:600],"basis":"US terminal-market wholesale","status":"manual package/grade review required"}
+    if not re.search(r"\b\d+(?:\.\d+)?[\s-]*lb\b",section,re.I):raise ValueError("Package weight not recognized")
+    result={"observed_on":day.isoformat(),"market":market,"report_code":code,"quoted_section":section[:600],"basis":"US terminal-market wholesale","status":"manual package/grade review required"}
+    # Normalize only these unambiguous single-package cases, retaining the original quote.
+    clean=re.sub(r"^(MARKET STEADY|OFFERINGS LIGHT|OFFERINGS VERY LIGHT)\\.\\s*","",section,flags=re.I)
+    multi=re.fullmatch(r"cartons\\s+(\\d+)\\s+(\\d+(?:\\.\\d+)?)-lb packages\\s+CALIFORNIA\\s+(\\d+(?:\\.\\d{2})?)(?:-(\\d+(?:\\.\\d{2})?))?",clean,re.I)
+    single=re.fullmatch(r"(\\d+(?:\\.\\d+)?)\\s+lb\\s+(sacks|cartons)\\s+CALIFORNIA\\s+(\\d+(?:\\.\\d{2})?)(?:-(\\d+(?:\\.\\d{2})?))?(?:\\s+(Roasted and Salted))?",clean,re.I)
+    if multi or single:
+        pounds=Decimal(multi.group(1))*Decimal(multi.group(2)) if multi else Decimal(single.group(1))
+        match=multi or single
+        lo,hi=Decimal(match.group(3)),Decimal(match.group(4) or match.group(3))
+        kg=pounds*Decimal("0.45359237")
+        if kg<=0 or lo<=0 or hi<lo:raise ValueError("Invalid package quote")
+        result.update(package_weight_lb=str(pounds),package_price_low_usd=str(lo),package_price_high_usd=str(hi),
+                      low_usd_per_kg=str((lo/kg).quantize(Decimal("0.0001"))),
+                      high_usd_per_kg=str((hi/kg).quantize(Decimal("0.0001"))),
+                      processing=(single.group(5) if single else None) or "Not specified")
+    return result
 
 def parse_inc_feed(raw):
     if len(raw)>2_000_000:raise ValueError("Feed too large")
@@ -98,7 +113,8 @@ def parse_inc_feed(raw):
         if not title or not link or not dt:continue
         if "pistachio" not in title.casefold():continue
         url=urlsplit(link)
-        if url.scheme!="https" or url.hostname!="inc.nutfruit.org" or url.username:continue
+        if url.scheme!="https" or url.hostname!="inc.nutfruit.org" or url.username or url.path.startswith("/members/"):continue
+        if not any(k in title.casefold() for k in ("crop","price","trade","market","export","import","shipment","production","harvest","outlook","supply","demand","regulation")):continue
         published=parsedate_to_datetime(dt)
         if not published.tzinfo or published>datetime.now(timezone.utc):continue
         if link in seen:continue
