@@ -1,4 +1,6 @@
 import csv, json
+from datetime import timedelta
+from .charts import make_chart
 from django.conf import settings
 from django.db.models import Max
 from django.http import HttpResponse
@@ -38,12 +40,17 @@ def prices(request):
 def series(request,slug):
     s=get_object_or_404(visible_series(),slug=slug)
     observations=visible_observations().filter(series=s)
+    period=request.GET.get('period','365')
+    if period not in ('30','90','365'): period='365'
+    latest=observations.aggregate(last=Max('observed_on'))['last']
+    selected=list(observations.filter(observed_on__gte=latest-timedelta(days=int(period)-1))[:365])
+    chart=make_chart(selected)
     url=settings.SITE_URL+s.get_absolute_url()
     schema={"@type":"Dataset","name":s.title,"description":s.description or s.title,"url":url,
             "creator":{"@id":settings.SITE_URL+"/#publisher"},"isBasedOn":s.source.url,
             "distribution":{"@type":"DataDownload","encodingFormat":"text/csv","contentUrl":settings.SITE_URL+reverse("series_csv",args=[slug])}}
     return show(request,"series",s.title,s.description or ("Historical "+s.title+" price observations."),series=s,
-                observations=observations[:365],structured=[schema])
+                observations=selected,chart=chart,period=period,structured=[schema])
 
 def series_csv(request,slug):
     s=get_object_or_404(visible_series(),slug=slug)
