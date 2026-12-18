@@ -1,0 +1,80 @@
+from django.db import models
+from django.db.models import Q, F
+from django.core.exceptions import ValidationError
+from django.urls import reverse
+from django.utils import timezone
+from django.core.validators import MinValueValidator
+
+class Source(models.Model):
+    slug = models.SlugField(unique=True)
+    name = models.CharField(max_length=180)
+    url = models.URLField(max_length=500)
+    category = models.CharField(max_length=50)
+    coverage = models.CharField(max_length=250)
+    rights = models.CharField(max_length=12, choices=[("pending","Pending"),("approved","Approved"),("restricted","Restricted")], default="pending")
+    rights_note = models.TextField(blank=True)
+    def __str__(self): return self.name
+
+class Series(models.Model):
+    slug = models.SlugField(unique=True)
+    title = models.CharField(max_length=180)
+    origin = models.CharField(max_length=60)
+    product_form = models.CharField(max_length=80)
+    variety = models.CharField(max_length=80, blank=True)
+    grade = models.CharField(max_length=100, blank=True)
+    size = models.CharField(max_length=80, blank=True)
+    market = models.CharField(max_length=100)
+    basis = models.CharField(max_length=100)
+    currency = models.CharField(max_length=3)
+    unit = models.CharField(max_length=40)
+    kind = models.CharField(max_length=20, choices=[("transaction","Registered transaction"),("offer","Supplier offer"),("wholesale","Wholesale assessment"),("unit_value","Trade unit value")])
+    source = models.ForeignKey(Source,on_delete=models.PROTECT)
+    description = models.TextField(blank=True)
+    def __str__(self): return self.title
+    def get_absolute_url(self): return reverse("series", args=[self.slug])
+
+class Observation(models.Model):
+    series = models.ForeignKey(Series,on_delete=models.PROTECT,related_name="observations")
+    observed_on = models.DateField()
+    source_url = models.URLField(max_length=700)
+    source_reference = models.CharField(max_length=220)
+    crop_year = models.CharField(max_length=12, blank=True)
+    low = models.DecimalField(max_digits=18, decimal_places=4, validators=[MinValueValidator(0)])
+    high = models.DecimalField(max_digits=18, decimal_places=4, validators=[MinValueValidator(0)])
+    average = models.DecimalField(max_digits=18, decimal_places=4, null=True, blank=True)
+    volume_kg = models.DecimalField(max_digits=20, decimal_places=3, null=True, blank=True, validators=[MinValueValidator(0)])
+    notes = models.TextField(blank=True)
+    status = models.CharField(max_length=12, choices=[("draft","Draft"),("published","Published"),("withdrawn","Withdrawn")], default="draft")
+    published_at = models.DateTimeField(null=True,blank=True)
+    updated_at = models.DateTimeField(auto_now=True)
+    class Meta:
+        ordering = ["-observed_on","-pk"]
+        constraints = [
+            models.UniqueConstraint(fields=["series","observed_on","source_reference"],name="observation_source_unique"),
+            models.CheckConstraint(condition=Q(low__gte=0)&Q(high__gte=F("low")),name="price_range_valid"),
+            models.CheckConstraint(condition=Q(average__isnull=True)|(Q(average__gte=F("low"))&Q(average__lte=F("high"))),name="average_in_range"),
+        ]
+    def clean(self):
+        if self.status == "published" and self.series.source.rights != "approved":
+            raise ValidationError("Publication requires approved source rights.")
+        if self.observed_on and self.observed_on > timezone.localdate():
+            raise ValidationError("Observation date cannot be in the future.")
+    def save(self,*args,**kwargs):
+        self.full_clean()
+        if self.status == "published" and not self.published_at:
+            self.published_at = timezone.now()
+        super().save(*args,**kwargs)
+
+class Article(models.Model):
+    slug = models.SlugField(unique=True)
+    title = models.CharField(max_length=220)
+    summary = models.CharField(max_length=300)
+    body = models.TextField()
+    byline = models.CharField(max_length=120)
+    source_url = models.URLField(max_length=700)
+    source_note = models.TextField()
+    category = models.CharField(max_length=20,choices=[("news","News"),("analysis","Analysis"),("crop","Crop report"),("trade","Trade report")])
+    published_at = models.DateTimeField(null=True,blank=True)
+    updated_at = models.DateTimeField(auto_now=True)
+    def get_absolute_url(self): return reverse("article",args=[self.slug])
+    def __str__(self): return self.title
