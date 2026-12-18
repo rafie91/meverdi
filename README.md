@@ -42,4 +42,4 @@ Each published observation must record source and rights status, observed and pu
 
 ## Status
 
-Project initiation. No live market data, application deployment or ranking claims yet. Verify naming/trademark rights before public launch. No secrets, private customer information or unpublished supplier quotes belong in this repository.
+Development MVP implemented and tested on the existing Home server (2026-12-18). Django checks, migrations, and 12 automated tests passed. The source registry contains 13 candidates. Gaziantep and Nizip exchange adapters reconciled 11 actual rows in dry runs; the Nizip 2026-12-17 live request passed, while Gaziantep returned a mismatched bulletin date and was rejected. No market data has been published, scheduled collection is disabled, and production deployment has not occurred. See [source research](docs/data-sources.md) and [runbook](docs/runbook.md). Verify naming/trademark rights and publisher disclosures before public launch. No secrets, private customer information or unpublished supplier quotes belong in this repository.
