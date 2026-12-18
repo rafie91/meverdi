@@ -1,0 +1,299 @@
+from pathlib import Path
+from io import StringIO
+import json,html,csv,datetime,re,unicodedata
+from .content import NEWS,ARTICLES
+from . import features
+from .figures import regions,session,shipments,forms,crop,products
+base=Path(__file__).resolve().parent
+pages = {}
+generated_assets = {}
+refs=json.loads((base/'sources.json').read_text())
+trade=json.loads((base/'trade.json').read_text())
+stories={x['slug']:x for x in NEWS+ARTICLES}
+news=sorted(NEWS,key=lambda x:x['date'],reverse=True)
+def esc(s):return html.escape(str(s),quote=True)
+def slug(s):return re.sub('[^a-z0-9]+','-',unicodedata.normalize('NFKD',s).encode('ascii','ignore').decode().lower()).strip('-')
+def date(s):return datetime.date.fromisoformat(s).strftime('%d %b %Y').lstrip('0')
+def path(s):return '/'+s['kind']+'/'+s['slug']+'/'
+def ic(name):
+    paths={'search':'<circle cx="10.3" cy="10.3" r="7.4"/><path d="m16 16 5 5"/>','close':'<path d="m5 5 14 14M5 19 19 5"/>','world':'<circle cx="12" cy="12" r="9.6"/><ellipse cx="12" cy="12" rx="4.5" ry="9.6"/><path d="M2 12h20M4 6.5q8 3 16 0M4 17.5q8-3 16 0"/>','data':'<path d="M3 3v17h18M6 16l5-6 4 3 6-8"/>','menu':'<path d="M3 5h18M3 12h18M3 19h18"/>','mail':'<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m3 6 9 7 9-7"/>','copy':'<rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/>'}
+    return '<svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+paths[name]+'</svg>'
+def pic(n):return f'<span class="photo {n}" aria-hidden="true"><i></i></span>'
+def src(k,short=False):
+    a,b,c,url=refs[k]
+    return f'<a class="cite" rel="noopener noreferrer" target="_blank" href="{esc(url)}">{esc(a)}'+('' if short else f' · {esc(b)} · {esc(c)}')+'</a>'
+def cited(keys):
+    return '<ul class="citations">'+''.join('<li>'+src(k)+'</li>' for k in (keys.split() if type(keys)==str else keys))+'</ul>'
+def dataNote(keys):
+    return '<div class="datanote"><b>Sources</b> '+''.join(src(k) for k in keys.split())+'</div>'
+def meta(s):
+    label="World" if s['region']=='Global' else s['region']
+    if s['topic']=='Andalusia':label='Andalusia'
+    return f'<div class="meta"><b>{esc(label)}</b><span>{esc(s["topic"] if s["kind"]=="articles" else date(s["date"]))}</span></div>'
+def card(s,style='',teaser=False):
+    if type(s)==str:s=stories[s]
+    return f'<a class="story {style}" href="{path(s)}">{pic(s["photo"])}<div class="blurb">{meta(s)}<h3>{esc(s["title"])}</h3>'+('<p>'+esc(s['deck'])+'</p>' if teaser else '')+'</div></a>'
+def section(title,link='',label='View all',tag='h2',id=''):
+    return f'<div class="sectionhead"'+(f' id="{id}"' if id else '')+f'><{tag}>{title}</{tag}>'+ (f'<a href="{link}">{label}</a>' if link else '')+'</div>'
+def briefList(rows):
+    return '<div class="feed">'+''.join(f'<a href="{path(s)}"><div><time datetime="{s["date"]}">{date(s["date"])}</time><b>{s["region"]}</b></div><h3>{esc(s["title"])}</h3></a>' for s in rows)+'</div>'
+def title(k,name,sub):
+    return f'<header class="intro"><div class="kicker">{k}</div><h1>{name}</h1><p>{sub}</p></header>'
+def change(current,last):
+    if current is None or not last:return '—'
+    n=100*(current/last-1)
+    return f'<span class="{"pos" if n>=0 else "neg"}">{n:+.1f}%</span>'
+def table(heads,rows,caption='Data table',klass=''):
+    return f'<div class="scroll {klass}" tabindex="0" role="region" aria-label="{esc(caption)}"><table><thead><tr>'+''.join('<th scope="col">'+h+'</th>' for h in heads)+'</tr></thead><tbody>'+''.join('<tr>'+''.join('<td>'+str(z)+'</td>' for z in row)+'</tr>' for row in rows)+'</tbody></table></div>'
+def navlinks(active):
+    menu=[('','Home'),('news','News'),('articles','Articles'),('prices','Prices'),('trade','Trade data'),('markets','Growing regions'),('products','Products'),('sources','Sources')]
+    return ''.join('<a href="'+('/'+k+'/' if k else '/')+'"'+(' aria-current="page"' if k==active else '')+'>'+v+'</a>' for k,v in menu)
+def regionlink(name):
+    return f'<a href="/markets/{slug(name)}/">{name}</a>' if any(r[0]==name for r in regions) else esc(name)
+brand='<a href="/" class="brand" aria-label="MEVERDI home"><img width="39" height="44" src="/assets/mark.svg" alt="">MEVERDI</a>'
+ad='<a class="ad" href="/advertise/"><span class="adtag">Advertisement</span><b>Reach pistachio buyers</b><span class="adbtn">Advertise here</span></a>'
+def mast(active):
+    return f"""<a class="skip" href="#main">Skip to content</a>
+    <header class="header">
+    <div class="utility wrap"><span>{ic('world')} International edition</span><time datetime="2026-12-19">Saturday, 19 December 2026</time><a href="/methodology/">Methodology</a><a href="/advertise/">Advertise</a></div>
+    <div class="wrap mast">{brand}<span class="tagline">Pistachio news<br>&amp; market data</span>{ad}<div class="mobiletools"><button class="openq" aria-label="Search">{ic('search')}</button><button id="toggle" aria-label="Menu" aria-expanded="false" aria-controls="nav">{ic('menu')}</button></div></div>
+    <div class="navline"><div class="wrap navrow"><nav id="nav" aria-label="Sections">{navlinks(active)}</nav><button class="openq" aria-label="Search MEVERDI">{ic('search')} Search</button></div></div>
+    </header>"""
+watch=[('Nizip · Boz 1','₺1,965.16/kg','18 Dec · HMS','/prices/#nizip'),('Reus · Kerman','€5.60/kg','6 Dec · Quote','/prices/#spain'),('Thessaly · Open','€11.30/kg','4 Dec · Contract','/prices/#greece'),('US exports','33,808 t','Nov · −52.1% YoY','/trade/#shipments')]
+def tape():
+    return '<div class="watch"><div class="wrap tape"><a class="watchtag" href="/prices/">'+ic('data')+' Market watch</a><div class="ticks">'+''.join(f'<a href="{url}"><span>{k}</span> <b>{v}</b> <small>{d}</small></a>' for k,v,d,url in watch)+'</div></div></div>'
+def tail():
+    return f"""<footer><div class="wrap">
+    <div class="footrow">{brand}<nav aria-label="Footer">{navlinks('none')}</nav></div>
+    <div class="credits"><span>© 2026 MEVERDI</span><a href="/methodology/">Data &amp; editorial policy</a><a href="mailto:editor@meverdi.com">Corrections</a><a href="/advertise/">Advertise</a><a href="mailto:info@meverdi.com">info@meverdi.com</a></div>
+    </div></footer>
+    <dialog id="search" aria-label="Search MEVERDI"><div class="searchbar">{ic('search')}<input type="search" autofocus aria-label="Search stories and markets" placeholder="Search stories, markets and products"><button aria-label="Close search">{ic('close')}</button></div>
+    <div class="qresults"></div></dialog>"""
+index=[]
+def make(url,heading,sub,body,section=None,labels='',kind='Section'):
+    if section is None:section=url.strip('/').split('/')[0]
+    data={'@context':'https://schema.org','@type':'NewsArticle' if kind=='News' else ('Article' if kind=='Article' else 'WebPage'),'name':heading,'description':sub,'inLanguage':'en'}
+    if kind in ['News','Article']:data.update(headline=heading,publisher={'@type':'Organization','name':'MEVERDI'})
+    template=f"""<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{esc(heading)} | MEVERDI</title><meta name="description" content="{esc(sub)}">
+<!--page-headers--><meta name="theme-color" content="#123e32">
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml"><link rel="preload" href="/assets/Headline.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/press.css"><script type="application/ld+json">{json.dumps(data).replace('<',chr(92)+'u003c')}</script>
+<script defer src="/assets/index.js"></script><script defer src="/assets/press.js"></script></head><body>
+{mast(section)}{tape() if url=='/' else ''}<main id="main" class="wrap">{body}</main>{tail()}</body></html>"""
+    if url in pages: raise ValueError('Duplicate edition route '+url)
+    pages[url]=template
+    index.append([heading,url,kind,labels,sub])
+
+def headline_area():
+    lead=stories['spain-orchards']
+    first=f"""<a href="{path(lead)}" class="lead story">{pic('grove')}<div class="blurb">{meta(lead)}<h1>{esc(lead['title'])}</h1><p>{esc(lead['deck'])}</p></div></a>"""
+    return f"""<nav class="jump" aria-label="Front page"><a href="#top">Top stories</a><a href="#latest">Latest news</a><a href="#features">Articles</a><a href="/trade/">Trade data</a></nav>
+    <div class="front"><section class="top" id="top">{section("Top stories")}<div class="toplayout">{first}<div class="side">{card("us-exports-november","sub")}{card("sicily-origin","sub")}</div></div></section>
+    <aside id="latest">{section('Latest news','/news/','All news')}{briefList([x for x in news if x["slug"] not in ("spain-orchards","us-exports-november","sicily-origin")][:5])}</aside></div>
+    <div class="mobilead">{ad}</div>"""
+def frontdata():
+    tr=trade['imfull']; prev=trade['im24']
+    rows=[]
+    for name in ['Italy','Spain','Türkiye','Greece','Australia']:
+        v,q=tr[name]
+        rows.append([regionlink(name),f'{q/1000:,.0f} t',change(q,prev[name][1]),f'${v/1000:,.1f}m'])
+    return f"""<div class="regiongrid sectiongap"><section>{section('Growing regions','/markets/','All regions')}
+    <div class="around">{''.join(f'<a href="/markets/{slug(n)}/"><div><b>{n}</b><span>{r}</span></div><div><strong>{m}</strong><span>{t}</span></div></a>' for n,r,_,m,t,*_ in [regions[i] for i in (0,1,4,6,7)])}</div>
+    </section><section>{section('Pistachio imports','/trade/','Full data')}
+    <p class="small">2025 · Fresh or dried · Volume change from 2024</p>
+    {table(['Reporter','Weight','YoY','USD'],rows,'Selected annual imports')}
+    <p class="small">World Bank WITS · UN Comtrade · HS 080250</p></section></div>"""
+def home():
+    out=headline_area()+'<!--published-updates-->'
+    out+='<section class="sectiongap" id="features">'+section('Articles & analysis','/articles/','All articles')+'<div class="trio">'+''.join(card(a,'feature') for a in [ARTICLES[0],ARTICLES[2],ARTICLES[1]])+'</div></section>'
+    out+='<div class="directory"><a href="/products/">Pistachios &amp; derivatives</a>'+toolsbar([(esc(n),'/products/#'+slug(n)) for n,*_ in products])+'</div>'
+    out+=frontdata()
+    out+='<section class="sectiongap">'+section('Around the world','/news/','All news')+'<div class="trio">'+''.join(card(s,'feature') for s in ['andalusia-jaen','gafsa-outlook','san-juan-orchards'])+'</div></section>'
+    make('/','Pistachio news, prices and global trade','International coverage of pistachio orchards, prices, exports and food ingredients.',out)
+def line_filter(placeholder,options=None):
+    return '<div class="filters"><label>'+ic('search')+f'<input type="search" data-query placeholder="{esc(placeholder)}" aria-label="{esc(placeholder)}"></label>'+('<select data-group aria-label="Filter by category">' + ''.join(f'<option value="{esc(v)}">{esc(t)}</option>' for v,t in options)+'</select>' if options else '')+'<span role="status" data-count></span></div>'
+def archive(rows,kind):
+    isn=kind=='news'
+    out=title('Reporting' if isn else 'Research & analysis','Pistachio news' if isn else 'Articles & analysis','Browse news by source date or reporting period. Filter by market to follow a particular origin.' if isn else 'Read practical guides to crop cycles, trade data and the ingredients used by food manufacturers.')
+    tags=sorted({s['region' if isn else 'topic'] for s in rows})
+    out+='<!--published-updates--><section data-filterable>'+line_filter('Search '+kind,[('','All markets' if isn else 'All topics')]+[(t,t) for t in tags])
+    for s in rows:
+        tag=s['region' if isn else 'topic']
+        out+=f'<div data-item data-key="{esc(tag)}" data-words="{esc(s["topic"])}">{card(s,"liststory",True)}</div>'
+    out+='<p data-empty hidden>No results. Try a shorter search or choose another category.</p></section>'
+    make('/'+kind+'/', 'News' if isn else 'Articles & analysis','Market reporting by origin and topic.',out)
+def story_page(s):
+    n=s['kind']=='news'
+    related=sorted([x for x in NEWS+ARTICLES if x!=s],key=lambda x:(x['region']!=s['region'],x['photo']==s['photo'],x['kind']==s['kind']))[:3]
+    body=''.join('<h2>'+esc(t[2:])+'</h2>' if t.startswith('# ') else '<p>'+esc(t)+'</p>' for t in s['copy'].splitlines() if t.strip())
+    area=next((r for r in regions if r[0]==s["region"]),None)
+    market=''
+    if area:
+        name,loc,_,metric,period,*_=area
+        market=f'<a class="marketfact" href="/markets/{slug(name)}/"><span class="kicker">{name}</span><strong>{metric}</strong><span>{esc(period)}</span><span class="textlink">View {name} market data</span></a>'
+    block=f"""<div class="storypage"><article>
+    <div class="crumb"><a href="/{s['kind']}/">{s['kind'].title()}</a> / {regionlink(s['region'])} / {esc(s['topic'])}</div>
+    <h1>{esc(s['title'])}</h1><p class="deck">{esc(s['deck'])}</p>
+    <div class="byline"><span>MEVERDI &nbsp; · &nbsp; {s['date_kind']} &nbsp; {date(s['date'])}</span><button class="copy">{ic('copy')} Copy link</button></div>
+    <figure>{pic(s['photo'])}<figcaption>Illustration generated for MEVERDI</figcaption></figure>
+    <div class="prose">{body}</div>
+    <div class="footnotes"><h2>Sources</h2>{cited(s["refs"])}</div></article>
+    <aside>{section("Related reading")}{briefList(related)}{market}<a class="textlink" href="/trade/">Explore trade data</a></aside></div>"""
+    make(path(s),s['title'],s['deck'],block,labels=s['topic']+' '+s['region'],kind='News' if n else 'Article')
+
+mirror={'United States':'fromUSA','Spain':'fromESP','Italy':'fromITA','Greece':'fromGRC','Australia':'fromAUS','Türkiye':'fromTUR','Uzbekistan':'fromUZB','Iran':'wIran','Argentina':'aTrade','Syria':'syrtrade','Tunisia':'tuntrade','Afghanistan':'afgtrade'}
+def unit(v,q):
+    return f'{v*1000/q:,.2f}' if q else '—'
+def tonnes(q):return f'{q/1000:,.3f}'.rstrip('0').rstrip('.') if q else '—'
+def toolsbar(items):
+    return '<div class="inpage">'+''.join(f'<a href="{link}">{label}</a>' for label,link in items)+'</div>'
+def block(id,heading,intro,content,keys=''):
+    return '<section class="datablock" id="'+id+'">'+section(heading)+'<p class="details">'+intro+'</p>'+content+(dataNote(keys) if keys else '')+'</section>'
+def customs_csv():
+    filename='MEVERDI-pistachio-trade.csv'
+    with StringIO(newline='') as file:
+        writer=csv.writer(file)
+        writer.writerow(['Reporter','Direction','Partner','Year','HS 1988/92','Trade value USD','Weight kg','Unit value USD/kg','Data source'])
+        for key,entries in trade.items():
+            origin=next((n for n,k in mirror.items() if k==key),'World')
+            for name,(v,q) in entries.items():
+                writer.writerow([name,'Exports' if key.startswith('ex') else 'Imports',origin,2024 if key.endswith('24') else 2025,'080250',round(v*1000),q,round(v*1000/q,4) if q else None,refs[key][-1]])
+        generated_assets[filename]=file.getvalue().encode('utf-8-sig')
+    return f'<a href="/assets/{filename}" class="btn" download>Download customs data (CSV)</a>'
+def customs(direction):
+    now=trade[direction+'full'];then=trade[direction+'24']
+    countries=sorted(set(now)|set(then),key=lambda n:-now.get(n,[0])[0])
+    matrix=[]
+    for n in countries:
+        v,q=now.get(n,[None,None]);w,r=then.get(n,[None,None])
+        matrix.append([regionlink(n),tonnes(r),tonnes(q),change(q,r),f'{w:,.2f}' if w else '—',f'{v:,.2f}' if v else '—',unit(v,q)])
+    return table(['Reporter','2024 t','2025 t','Weight YoY','2024 USD 000','2025 USD 000','2025 USD/kg'],matrix,'International trade')
+def routes(selected=None):
+    rows=[]
+    for origin,k in mirror.items():
+        if selected and selected!=origin:continue
+        for name,(v,q) in sorted(trade[k].items(),key=lambda x:-x[1][0]):
+            rows.append([regionlink(origin),regionlink(name),tonnes(q),f'{v:,.2f}',unit(v,q)])
+    return table(['Origin','Importer','Tonnes','USD 000','USD/kg'],rows,'Imports by origin')
+def route_finder():
+    countries=[('','All origins')]+[(x,x) for x in sorted(mirror)]
+    return '<div data-filterable data-pairs>'+line_filter('Search origin or importer',countries)+routes()+'<p data-empty hidden>No matching route in this selection.</p></div>'
+def comparison(data,what,a,b):
+    return table([what,a,b,'Change'],[[k,f'{x:,.2f}' if data is not crop else f'{x:,}',f'{y:,.2f}' if data is not crop else f'{y:,}',change(y,x)] for k,x,y in data],what+' comparison','total' if data is not shipments else '')
+def trade_page():
+    out=title('Data centre','Pistachio trade','Compare two years of customs returns, follow US monthly shipments and check the global harvest balance. All weights are metric.')
+    out+=toolsbar([('Imports','#imports'),('Exports','#exports'),('By origin','#partners'),('US shipments','#shipments'),('Production','#crop')])
+    out+='<div class="callout"><p>Annual tables use HS 080250 for fresh or dried pistachios, including both shells and kernels. USD/kg is a customs unit value. A dash indicates missing data. Swipe wide tables to see all columns.</p>'+customs_csv()+'</div>'
+    out+='<div data-filterable data-tables>'+line_filter('Filter annual trade by reporter')
+    for d,k in [('Imports','im'),('Exports','ex')]:
+        out+=block(d.lower(),d+' by country','Selected reporters · All trading partners · Value in thousands of US dollars',customs(k),k+'full '+k+'24')
+    out+='<p data-empty hidden>No matching reporter. Check the selected bilateral routes below.</p></div>'
+    out+=block('partners','Imports by origin · 2025','Selected routes as reported by the importing country. These figures overlap with national totals and cover only selected destinations. Import and export reports can differ because of valuation, timing and transit.',route_finder(),' '.join(mirror.values()))
+    out+=block('shipments','US export shipments','November 2026 compared with the same month a year earlier. The Administrative Committee for Pistachios tracks handler shipments. The total covers all destinations.',comparison(forms,'Product form','Nov 2025 t','Nov 2026 t')+'<h3>Selected destinations</h3>'+comparison(shipments,'Destination','Nov 2025 t','Nov 2026 t'),'nov novlb cali')
+    out+=block('crop','Pistachio production','In-shell tonnes by marketing year, USDA’s October 2026 assessment. The EU aggregate includes Spain, Italy and Greece.',comparison(crop,'Market','2024/25 t','2025/26 t'),'usdanew')
+    make('/trade/','Pistachio trade and production','Annual imports and exports, selected bilateral flows and monthly shipment data.',out,labels="Comtrade customs WITS origin shipments production volume")
+def compare_panel(name):
+    parts=[]
+    for d,label in [('im','Imports'),('ex','Exports')]:
+        val1=trade[d+'24'].get(name,[0,None])[1]
+        val2=trade[d+'full'].get(name,[0,None])[1]
+        if not val1 or not val2:continue
+        group=f'<div class="bardata"><h3>{label} by weight {change(val2,val1)}</h3>'
+        for year,v in [(2024,val1),(2025,val2)]:
+            pct=100*v/max(val1,val2)
+            group+=f'<div><span>{year}</span><i aria-hidden="true" style="--v:{pct:.5f}%"></i><b>{tonnes(v)} t</b></div>'
+        parts.append(group+'</div>')
+    if not parts:return ''
+    note='<p class="small">Each chart uses its own scale. Percentages show the annual change in tonnes.</p>' if len(parts)>1 else ''
+    return '<div class="compare">'+''.join(parts)+'</div>'+note
+def markets():
+    out=title('World coverage','Growing regions','Follow local harvests and processing alongside the national customs figures. Choose a country for its sources, trade and reporting.')
+    out+='<section data-filterable>'+line_filter('Find a region or country',[('','All continents')]+[(x,x) for x in sorted({r[2] for r in regions})])+'<div class="marketgrid">'
+    aliases={'Spain':'andalucia andalucía jaen jaén southern spain','Türkiye':'turkey','United States':'usa america','Italy':'sicilia etna'}
+    for name,loc,area,metric,period,r,paragraph,r2,related in regions:
+        key=slug(name)
+        out+=f'<a href="/markets/{key}/" data-item data-key="{area}" data-words="{aliases.get(name,"")}"><span class="kicker">{area}</span><h2>{name}</h2><p>{esc(loc)}</p><strong>{metric}</strong><span>{period}</span></a>'
+        country=title(f'<a href="/markets/">Growing regions</a> &nbsp; / &nbsp; {area}',name,esc(loc))
+        country+=f'<div class="report"><div><strong>{metric}</strong><span>{esc(period)}</span></div><p>{esc(paragraph)}</p></div>'+dataNote(' '.join(dict.fromkeys([r,r2])))
+        rows=[];ks=[]
+        for label,k in [('Imports','im'),('Exports','ex')]:
+            for year,suffix in [(2025,'full'),(2024,'24')]:
+                ref=k+suffix
+                if name in trade[ref]:
+                    v,q=trade[ref][name];ks.append(ref)
+                    rows.append([label,year,tonnes(q),f'{v:,.2f}',unit(v,q)])
+        if rows:country+=block('customs','National customs data','Fresh or dried pistachios · HS 080250 · World partners. Unit values are averages for the reported mix. A dash indicates an unavailable weight.',compare_panel(name)+table(['Flow','Year','Tonnes','USD 000','USD/kg'],rows,'National trade'),' '.join(ks))
+        supplier_rows=[[regionlink(other),tonnes(q),f'{v:,.2f}',unit(v,q)] for other,(v,q) in sorted(((o,trade[k][name]) for o,k in mirror.items() if name in trade[k]),key=lambda pair:-pair[1][0])]
+        if supplier_rows:
+            country+=block('supplier','Selected origins · 2025','Pistachios imported into '+name+' from selected growing countries. These figures are part of the national import total.',table(['Origin','Tonnes','USD 000','USD/kg'],supplier_rows,'Imports by producing country'),' '.join(k for k in mirror.values() if name in trade[k]))
+        if name in mirror:country+=block('routes','Selected importers · 2025','Imports from '+name+' reported by the destinations listed below.',routes(name),mirror[name])
+        if name in ('United States','Spain','Italy','Greece','Türkiye','Australia','Argentina'):
+            check=forms if name=='United States' else [entry for entry in shipments if entry[0]==name]
+            country+=block('shipments','US export shipments','Monthly physical shipments as reported by US handlers.',comparison(check,'Product form' if name=='United States' else 'Destination','Nov 2025 t','Nov 2026 t'),'nov')
+        actions=[('Global trade','/trade/'),('All regions','/markets/')]
+        if name in ('Spain','Türkiye','Greece'):actions.insert(0,('Local prices','/prices/#'+('nizip' if name=='Türkiye' else key)))
+        country+=toolsbar(actions)
+        relateds=[stories[related]]+[s for s in news+ARTICLES if s['region']==name and s['slug']!=related]
+        country+='<section class="sectiongap">'+section('Related coverage')+''.join(card(s,'liststory',True) for s in relateds)+'</section>'
+        make('/markets/'+key+'/',name,loc,country,labels=aliases.get(name,'')+' '+area,kind='Growing region')
+    out+='</div><p data-empty hidden>No matching country. Try another region or continent.</p></section>'
+    make('/markets/','Growing regions','Regional production, trade and market coverage across five continents.',out)
+
+
+def prices_page():
+    out=title('Market watch','Pistachio prices','Compare the same grade, market and unit. Each observation carries its original date, currency and reporting basis.')
+    out+='<!--published-updates-->'
+    out+=toolsbar([('Nizip trades','#nizip'),('Spain quotes','#spain'),('Greece contract','#greece'),('Unit converter','#units')])
+    matrix=[[a,b]+[f'{x:,.2f}' for x in (c,d,e,f)]+[g] for a,b,c,d,e,f,g in session]
+    out+=block('nizip','Türkiye · Nizip','18 December 2026 · Registered exchange transactions · Turkish lira per kilogram. HMS and HTS are distinct sale categories in the daily bulletin. Select the date in its calendar to check the entries.',table(['Product','Sale','Low ₺','High ₺','Mean ₺','Weight kg','Trades'],matrix,'Nizip daily trades'),'niz')
+    out+=block('spain','Spain · Reus and Albacete','30 November to 6 December 2026 · Weekly market quotations from the Spanish agriculture ministry. The bulletin does not give a traded volume for these entries.',table(['Market','Product as listed','EUR/kg'],[['Reus','Kerman grano 20/22','5.60'],['Albacete','Kerman grano 20/22','9.50']],'Spanish weekly quotes'),'weekly')
+    out+='<p class="details">In Andalusia, Canal Sur separately reported a local payment of €7.40/kg on 10 September. The report does not establish an equivalent grade. <a class="textlink" href="/news/andalusia-jaen/">Read the Jaén report</a></p>'
+    out+=block('greece','Greece · Thessaly','4 December 2026 · Reported terms of a growers’ cooperative agreement. The two prices apply to different shell conditions.',table(['Product','Basis','EUR/kg'],[['Open shell','Reported agreement','11.30'],['Closed shell','Reported agreement','10.60']],'Thessaly cooperative agreement'),'greeceDec')
+    out+=block('units','Compare price units','This calculator changes weight units while keeping the currency and product unchanged.',"""<div class="convert"><label>Quoted price<input id="amount" type="number" min="0" step="any" value="11.30" inputmode="decimal"></label>
+    <label>Currency<select id="currency"><option>EUR</option><option>USD</option><option>TRY</option><option>IRR</option><option>AUD</option><option>GBP</option><option>CNY</option></select></label>
+    <label>Per<select id="weight"><option value="1">Kilogram</option><option value="0.45359237">Pound</option><option value="1000">Tonne</option></select></label>
+    <output id="result" for="amount weight currency" aria-live="polite"></output></div>""")
+    make('/prices/','Pistachio prices','Local prices and exchange trades in Spain, Türkiye and Greece. Compare prices by weight.',out,labels='Nizip Turkish lira Reus Kerman Albacete Jaén Thessaly unit calculator')
+def product_page():
+    out=title('Product guide','Pistachios & ingredients','Follow the nut from the shell to the factory. Each entry identifies a trade code, a market observation or a specific product formulation.')
+    out+=toolsbar([(esc(a),'#'+slug(a)) for a,*_ in products])
+    for name,picture,category,desc,metric,note,keys,linked in products:
+        url=slug(name)
+        out+=f"""<section class="product" id="{url}">{pic(picture)}<div><div class="kicker">{esc(category)}</div><h2>{esc(name)}</h2><p>{esc(desc)}</p>
+        <div class="fact"><strong>{esc(metric)}</strong><p>{esc(note)}</p></div>{cited(keys)}
+        <a class="textlink" href="{path(stories[linked])}">{esc(stories[linked]['title'])}</a></div></section>"""
+        index.append([name,'/products/#'+url,'Product',category,desc])
+    make('/products/','Pistachios and derivatives','In-shell nuts, kernels, roasted products, paste, cream, granules and flour.',out)
+def sources_page():
+    out=title('Reference desk','Sources','Open the underlying publications, trade tables and product specifications. Dates refer to source releases or reporting periods.')
+    out+='<section data-filterable>'+line_filter('Find a source, country or product')
+    for k,(publisher,item,period,url) in refs.items():
+        out+=f'<a rel="noopener noreferrer" target="_blank" data-item class="source" href="{esc(url)}"><b>{esc(publisher)}</b><span>{esc(item)}</span><span>{esc(period)}</span></a>'
+    out+='<p data-empty hidden>No matching sources.</p></section>'
+    make('/sources/','Sources','Original data providers and reporting references.',out)
+    out=title('About this edition','How to read the data','19 December 2026 · International edition')+"""<div class="prose">
+    <h2>What is current?</h2><p>This edition is a dated snapshot. We order news by the source date or end of the reporting period shown on each story. Editors choose the top stories separately. News, articles and the tables are available without a subscription. There is no live exchange or Trade Map feed.</p>
+    <h2>Customs records</h2><p>Annual data come from the World Bank’s WITS interface to UN Comtrade. HS 1988/92 code 080250 combines fresh or dried in-shell and shelled pistachios. Values are in current US dollars. We convert kilograms to metric tonnes by dividing by 1,000. A unit value divides reported US dollars by reported kilograms. Varying product mixes and freight terms affect that ratio.</p>
+    <p>The country selection is partial. A dash means we do not have a usable observation. Where the source lists a positive value with zero weight we leave weight and unit value blank. Percentage changes compare the same measure with its previous period. A bilateral record is attributed to the reporting importer. Adding it to a national total would double count.</p>
+    <h2>Contracts, shipments and crops</h2><p>We distinguish exchange registrations, reported contracts and indicative market quotations. A handler shipment may reach customs in another period. Agricultural statistics use their publisher’s reporting season. Forecasts, new plantings and bearing areas each describe a different stage of production.</p>
+    <h2>Ingredients</h2><p>The two modern fresh or dried pistachio headings separate in-shell nuts and kernels. Broad processed food headings can include other nuts or formulations. We use named product specifications and individual market reports for derivatives when separate customs data are unavailable.</p>
+    <h2>Editorial policy</h2><p>MEVERDI’s summaries link to the underlying material. Images are AI-generated illustrations. They do not document specific events. Commercial examples describe a supplier’s product. The small slot marked Advertisement is a house promotion.</p>
+    <h2>Corrections</h2><p>Send the page link, the disputed figure and its source to <a class="textlink" href="mailto:editor@meverdi.com">editor@meverdi.com</a>.</p></div>"""+toolsbar([('Source directory','/sources/'),('Trade tables','/trade/')])
+    make('/methodology/','How to read the data','Reporting periods, price types, trade coverage and corrections.',out)
+    out=title('Advertisement','Advertise with MEVERDI','A single, clearly labelled space for businesses in the pistachio trade.')+"""<div class="prose"><h2>Placement</h2><p>On desktop the advertisement sits alongside the masthead. On the mobile front page it follows the headlines. Advertising is separate from editorial coverage and market data.</p><h2>Enquiries</h2><p>Include your business name, destination link, target market and preferred dates.</p><a class="btn" href="mailto:info@meverdi.com?subject=MEVERDI%20advertising">info@meverdi.com</a></div>"""
+    make('/advertise/','Advertise with MEVERDI','Advertising enquiries for companies in the pistachio industry.',out)
+def compile_edition():
+    home()
+    archive(news,'news')
+    archive(ARTICLES,'articles')
+    for s in news+ARTICLES:story_page(s)
+    markets()
+    trade_page()
+    prices_page()
+    product_page()
+    sources_page()
+    generated_assets['index.js']=('window.edition='+json.dumps(index,ensure_ascii=False)+';\n').encode('utf-8')
+
+compile_edition()

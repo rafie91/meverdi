@@ -1,0 +1,84 @@
+"""Serve the reviewed edition without changing the editorial database or source rights."""
+from django.conf import settings
+from django.http import Http404, HttpResponse
+from django.utils.html import format_html, format_html_join
+from django.views.decorators.http import require_safe
+from django.views.decorators.cache import cache_control
+
+from market import views as market
+from .build import base, pages, generated_assets
+
+# Explicit list of public assets. Never resolve a file name supplied by a visitor.
+files = {
+    'DMSans_400Regular.woff2': 'font/woff2',
+    'DMSans_700Bold.woff2': 'font/woff2',
+    'Headline.woff2': 'font/woff2',
+    'Lora-OFL.txt': 'text/plain; charset=utf-8',
+    'dm-sans-OFL.txt': 'text/plain; charset=utf-8',
+    'mark.svg': 'image/svg+xml',
+    'orchard.webp': 'image/webp',
+    'fields.webp': 'image/webp',
+    'produce.webp': 'image/webp',
+    'press.js': 'text/javascript; charset=utf-8',
+    'press.css': 'text/css; charset=utf-8',
+}
+assets = {n: ((base / 'assets' / n).read_bytes(), t) for n, t in files.items()}
+assets['index.js'] = (generated_assets['index.js'], 'text/javascript; charset=utf-8')
+csv_name = 'MEVERDI-pistachio-trade.csv'
+assets[csv_name] = (generated_assets[csv_name], 'text/csv; charset=utf-8')
+
+
+@require_safe
+@cache_control(public=True, max_age=300)
+def asset(request, name):
+    if name not in assets:
+        raise Http404
+    content, mime = assets[name]
+    response = HttpResponse(content, content_type=mime)
+    if name == csv_name:
+        response['Content-Disposition'] = 'attachment; filename="MEVERDI-pistachio-trade.csv"'
+    return response
+
+
+def additional_publications(url):
+    """Retain the data-driven public links. Never include drafts or the discovery queue."""
+    if url == '/prices/':
+        entries = market.visible_series().order_by('origin', 'title')
+        heading = 'Published price history'
+        items = ((s.get_absolute_url(), s.origin, s.title) for s in entries)
+    elif url in ('/', '/news/', '/articles/'):
+        entries = market.visible_articles().order_by('-published_at')
+        if url == '/articles/':
+            entries = entries.exclude(category='news')
+        elif url == '/news/':
+            entries = entries.filter(category='news')
+        entries = entries[:5 if url == '/' else 100]
+        heading = 'From the newsroom'
+        items = ((a.get_absolute_url(), a.published_at.strftime('%d %b %Y'), a.title) for a in entries)
+    else:
+        return ''
+    links = format_html_join('', '<a href="{}"><div>{}</div><h3>{}</h3></a>', items)
+    if not links:
+        return ''
+    return format_html(
+        '<section style="margin:28px 0"><div class="sectionhead"><h2>{}</h2></div>'
+        '<div class="feed">{}</div></section>', heading, links,
+    )
+
+
+@require_safe
+def edition_page(request):
+    url = request.path_info
+    if url not in pages:
+        raise Http404
+    if url.startswith('/news/') and url != '/news/':
+        slug = url.strip('/').split('/')[-1]
+        if market.visible_articles().filter(slug=slug).exists():
+            return market.article(request, slug)
+    headers = format_html('<link rel="canonical" href="{}{}">', settings.SITE_URL, url)
+    if not settings.PUBLIC_INDEXING:
+        headers += '<meta name="robots" content="noindex,nofollow">'
+    body = pages[url].replace('<!--page-headers-->', headers)
+    if '<!--published-updates-->' in body:
+        body = body.replace('<!--published-updates-->', additional_publications(url))
+    return HttpResponse(body)
