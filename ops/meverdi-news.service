@@ -1,0 +1,10 @@
+[Unit]
+Description=MEVERDI private editorial link discovery
+Requires=docker.service
+After=docker.service
+
+[Service]
+Type=oneshot
+WorkingDirectory=/opt/meverdi/src
+ExecStart=/usr/bin/docker compose -p meverdi-staging exec -T web python manage.py collect_news --live --store
+TimeoutStartSec=90
