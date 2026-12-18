@@ -64,3 +64,52 @@ class ParserTests(SimpleTestCase):
         with self.assertRaises(ValueError): nizip_row(row)
     def test_date_gate(self):
         with self.assertRaises(ValueError): parse_bulletin("gaziantep",date(2026,1,1),"<html></html>")
+
+
+class EditorialAndHistoryTests(TestCase):
+    def test_news_queue_private_and_deduplicated(self):
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        from market.models import Article, NewsCandidate
+        payload=b"""<rss version="2.0"><channel>
+          <item><title>Pistachio Crop Outlook</title><link>https://inc.nutfruit.org/example-report/</link><pubDate>Mon, 01 Jan 2024 12:00:00 +0000</pubDate></item>
+          <item><title>Pistachio Crop Outlook</title><link>https://inc.nutfruit.org/example-report/</link><pubDate>Mon, 01 Jan 2024 12:00:00 +0000</pubDate></item>
+          <item><title>Pistachio Market</title><link>https://inc.nutfruit.org/members/example/</link><pubDate>Mon, 01 Jan 2024 12:00:00 +0000</pubDate></item>
+        </channel></rss>"""
+        with TemporaryDirectory() as tmp:
+            file=Path(tmp)/"feed.xml"; file.write_bytes(payload)
+            call_command("collect_news",file=str(file))
+            self.assertEqual(NewsCandidate.objects.count(),0)
+            for _ in range(2):call_command("collect_news",file=str(file),store=True)
+        self.assertEqual(NewsCandidate.objects.count(),1)
+        self.assertEqual(Article.objects.count(),0)
+        self.assertNotContains(self.client.get("/news/"),"Pistachio Crop Outlook")
+    def test_history_requires_access_approval(self):
+        from django.core.management.base import CommandError
+        call_command("seed_sources")
+        with self.assertRaises(CommandError):
+            call_command("backfill_exchange","gaziantep","2024-01-01","2024-01-02",live=True)
+    def test_history_validates_local_files(self):
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        from io import StringIO
+        call_command("seed_sources")
+        with TemporaryDirectory() as tmp:
+            result=StringIO()
+            call_command("backfill_exchange","gaziantep","2024-01-01","2024-01-02",directory=tmp,stdout=result)
+            self.assertIn('"missing"',result.getvalue())
+            self.assertIn("2024-01-02",result.getvalue())
+        self.assertEqual(Observation.objects.count(),0)
+    def test_usda_package_parser_regex(self):
+        from unittest.mock import patch
+        from market.reference_sources import parse_usda_pdf
+        class Page:
+            def extract_text(self):
+                return "Boston Terminal Market Nuts Prices (BH_FV040) January 1, 2024 WHOLESALE MARKET PRICES ---PISTACHIOS: MARKET STEADY. cartons 24 1-lb packages CALIFORNIA 225.00 ---WALNUTS:"
+        class Reader:
+            pages=[Page()]
+        with patch("pypdf.PdfReader",return_value=Reader()):
+            result=parse_usda_pdf(b"%PDF","usda-boston")
+        self.assertEqual(result["package_weight_lb"],"24")
+        self.assertEqual(result["package_price_low_usd"],"225.00")
+        self.assertEqual(result["low_usd_per_kg"],"20.6683")
