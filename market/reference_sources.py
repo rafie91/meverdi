@@ -115,7 +115,8 @@ def parse_inc_feed(raw):
         url=urlsplit(link)
         if url.scheme!="https" or url.hostname!="inc.nutfruit.org" or url.username or url.path.startswith("/members/"):continue
         if not any(k in title.casefold() for k in ("crop","price","trade","market","export","import","shipment","production","harvest","outlook","supply","demand","regulation")):continue
-        published=parsedate_to_datetime(dt)
+        try: published=parsedate_to_datetime(dt)
+        except (ValueError,TypeError,OverflowError): continue
         if not published.tzinfo or published>datetime.now(timezone.utc):continue
         if link in seen:continue
         seen.add(link);result.append(dict(title=title[:220],url=link,published_at=published.isoformat()))
