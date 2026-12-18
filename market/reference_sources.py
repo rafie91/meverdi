@@ -85,9 +85,9 @@ def parse_usda_pdf(raw, market):
     if not re.search(r"\b\d+(?:\.\d+)?[\s-]*lb\b",section,re.I):raise ValueError("Package weight not recognized")
     result={"observed_on":day.isoformat(),"market":market,"report_code":code,"quoted_section":section[:600],"basis":"US terminal-market wholesale","status":"manual package/grade review required"}
     # Normalize only these unambiguous single-package cases, retaining the original quote.
-    clean=re.sub(r"^(MARKET STEADY|OFFERINGS LIGHT|OFFERINGS VERY LIGHT)\\.\\s*","",section,flags=re.I)
-    multi=re.fullmatch(r"cartons\\s+(\\d+)\\s+(\\d+(?:\\.\\d+)?)-lb packages\\s+CALIFORNIA\\s+(\\d+(?:\\.\\d{2})?)(?:-(\\d+(?:\\.\\d{2})?))?",clean,re.I)
-    single=re.fullmatch(r"(\\d+(?:\\.\\d+)?)\\s+lb\\s+(sacks|cartons)\\s+CALIFORNIA\\s+(\\d+(?:\\.\\d{2})?)(?:-(\\d+(?:\\.\\d{2})?))?(?:\\s+(Roasted and Salted))?",clean,re.I)
+    clean=re.sub(r"^(MARKET STEADY|OFFERINGS LIGHT|OFFERINGS VERY LIGHT)\.\s*","",section,flags=re.I)
+    multi=re.fullmatch(r"cartons\s+(\d+)\s+(\d+(?:\.\d+)?)-lb packages\s+CALIFORNIA\s+(\d+(?:\.\d{2})?)(?:-(\d+(?:\.\d{2})?))?",clean,re.I)
+    single=re.fullmatch(r"(\d+(?:\.\d+)?)\s+lb\s+(sacks|cartons)\s+CALIFORNIA\s+(\d+(?:\.\d{2})?)(?:-(\d+(?:\.\d{2})?))?(?:\s+(Roasted and Salted))?",clean,re.I)
     if multi or single:
         pounds=Decimal(multi.group(1))*Decimal(multi.group(2)) if multi else Decimal(single.group(1))
         match=multi or single
