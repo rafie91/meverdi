@@ -43,3 +43,8 @@ Each published observation must record source and rights status, observed and pu
 ## Status
 
 Development MVP implemented and tested on the existing Home server (2026-12-18). Django checks, migrations, and 12 automated tests passed. The source registry contains 13 candidates. Gaziantep and Nizip exchange adapters reconciled 11 actual rows in dry runs; the Nizip 2026-12-17 live request passed, while Gaziantep returned a mismatched bulletin date and was rejected. No market data has been published, scheduled collection is disabled, and production deployment has not occurred. See [source research](docs/data-sources.md) and [runbook](docs/runbook.md). Verify naming/trademark rights and publisher disclosures before public launch. No secrets, private customer information or unpublished supplier quotes belong in this repository.
+
+
+### 2026-12-18 second development update
+
+Implemented the private, deduplicated editorial metadata queue, bounded historical bulletin importer, corrected USDA package normalization, and staged deployment/backup and daily news timer scripts. GitHub Actions passed all 16 tests at commit b2f99a155c9a3db35c4c67a6c8a70ef222904b12. See [source rights review](docs/source-rights-review.md), [production launch checklist](docs/production-checklist.md) and [runbook](docs/runbook.md). The historic source archives have been identified but the actual multi-year dataset has not been downloaded/imported. The refreshed OVH deployment, DNS/TLS, timer activation and webmaster registration remain pending: remote devices are offline and the connected GSC Wizard subscription is inactive. No public release or indexing has been enabled.
