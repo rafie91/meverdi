@@ -213,10 +213,6 @@ def customs(direction):
             v,q=now.get(n,[None,None]);w,r=then.get(n,[None,None])
             matrix.append([regionlink(n),tonnes(r),tonnes(q),change(q,r),f'{w:,.2f}' if w else '—',f'{v:,.2f}' if v else '—',unit(v,q)])
     rendered = table(['Reporter','2024 t','2025 t','Weight YoY','2024 USD 000','2025 USD 000','2025 USD/kg'],matrix,'International trade')
-    if iran_estimated:
-        rendered += ('<p class="details">Iran: 2024 and 2025 are Gregorian-year estimates, not official annual returns. Net weight sums in-shell and kernel shipments from IPA reports, with the December–January boundary month split by calendar days. Values apply the corresponding Iranian customs-period unit values by product form.</p>'
-                     '<p class="details"><a href="https://www.iranpistachio.org/en/statistical-archive/previous-years">'
-                     'Iran Pistachio Association</a></p>')
     return rendered
 def routes(selected=None):
     rows=[]
@@ -274,7 +270,7 @@ def trade_page():
     out+='<div class="callout"><p>Annual tables use HS 080250 for fresh or dried pistachios, including both shells and kernels. USD/kg is a customs unit value. A dash indicates missing data. Swipe wide tables to see all columns.</p>'+customs_csv()+'</div>'
     out+='<div data-filterable data-tables>'+line_filter('Filter annual trade by reporter')
     for d,k in [('Imports','im'),('Exports','ex')]:
-        out+=block(d.lower(),d+' by country','Selected reporters · All trading partners · Value in thousands of US dollars',customs(k),k+'full '+k+'24')
+        out+=block(d.lower(),d+' by country','Selected reporters · All trading partners · Value in thousands of US dollars',customs(k),(k+'full '+k+'24') if k=='im' else '')
     out+='<p data-empty hidden>No matching reporter. Check the selected bilateral routes below.</p></div>'
     out+=iran_export_panel()
     out+=block('partners','Imports by origin · 2025','Selected routes as reported by the importing country. These figures overlap with national totals and cover only selected destinations. Import and export reports can differ because of valuation, timing and transit.',route_finder(),' '.join(mirror.values()))
@@ -452,6 +448,8 @@ def sources_page():
     <h2>What is current?</h2><p>This edition is a dated snapshot. We order news by the source date or end of the reporting period shown on each story. Editors choose the top stories separately. News, articles and the tables are available without a subscription. There is no live exchange or Trade Map feed.</p>
     <h2>Customs records</h2><p>Annual data come from the World Bank’s WITS interface to UN Comtrade. HS 1988/92 code 080250 combines fresh or dried in-shell and shelled pistachios. Values are in current US dollars. We convert kilograms to metric tonnes by dividing by 1,000. A unit value divides reported US dollars by reported kilograms. Varying product mixes and freight terms affect that ratio.</p>
     <p>The country selection is partial. A dash means we do not have a usable observation. Where the source lists a positive value with zero weight we leave weight and unit value blank. Percentage changes compare the same measure with its previous period. A bilateral record is attributed to the reporting importer. Adding it to a national total would double count.</p>
+    <h2 id="iran-export-method">Iran exports</h2><p>Iran: 2024 and 2025 are Gregorian-year estimates, not official annual returns. Net weight sums in-shell and kernel shipments from IPA reports, with the December–January boundary month split by calendar days. Values apply the corresponding Iranian customs-period unit values by product form.</p>
+    <p><a href="https://www.iranpistachio.org/en/statistical-archive/previous-years">Iran Pistachio Association</a></p>
     <h2>Contracts, shipments and crops</h2><p>We distinguish exchange registrations, reported contracts and indicative market quotations. A handler shipment may reach customs in another period. Agricultural statistics use their publisher’s reporting season. Forecasts, new plantings and bearing areas each describe a different stage of production.</p>
     <h2>Ingredients</h2><p>The two modern fresh or dried pistachio headings separate in-shell nuts and kernels. Broad processed food headings can include other nuts or formulations. We use named product specifications and individual market reports for derivatives when separate customs data are unavailable.</p>
     <h2>Editorial policy</h2><p>MEVERDI’s summaries link to the underlying material. Images are AI-generated illustrations. They do not document specific events. Commercial examples describe a supplier’s product. The small slot marked Advertisement currently promotes ARANIK and is separate from editorial coverage.</p>
