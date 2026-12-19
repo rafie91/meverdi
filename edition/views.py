@@ -6,7 +6,7 @@ from django.views.decorators.http import require_safe
 from django.views.decorators.cache import cache_control
 
 from market import views as market
-from .build import base, pages, generated_assets
+from .build import base, pages, generated_assets, briefList, news, path
 from .localized import localized_page, language_picker, alternates
 
 # Explicit list of public assets. Never resolve a file name supplied by a visitor.
@@ -46,13 +46,26 @@ def asset(request, name):
 
 def additional_publications(url):
     """Retain the data-driven public links. Never include drafts or the discovery queue."""
-    if url in ('/', '/news/', '/articles/'):
+    if url == '/':
+        # The front page uses one chronological news feed instead of two competing lists.
+        curated = {path(row): row for row in news if row['slug'] != 'spain-orchards'}
+        entries = market.visible_articles().filter(category='news').order_by('-published_at', '-pk')[:5]
+        for entry in entries:
+            public_path = entry.get_absolute_url()
+            if public_path != '/news/spain-orchards/':
+                curated[public_path] = {
+                    'slug': entry.slug, 'kind': 'news',
+                    'date': entry.published_at.date().isoformat(),
+                    'title': entry.title, 'region': 'News', 'published': True,
+                }
+        return briefList(sorted(curated.values(), key=lambda row: (row['date'], row.get('published', False)), reverse=True)[:3])
+    if url in ('/news/', '/articles/'):
         entries = market.visible_articles().order_by('-published_at')
         if url == '/articles/':
             entries = entries.exclude(category='news')
         elif url == '/news/':
             entries = entries.filter(category='news')
-        entries = entries[:5 if url == '/' else 100]
+        entries = entries[:100]
         heading = 'From the newsroom'
         items = ((a.get_absolute_url(), a.published_at.strftime('%d %b %Y'), a.title) for a in entries)
     else:

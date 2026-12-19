@@ -5,7 +5,7 @@ import json,html,csv,datetime,re,unicodedata
 from .content import NEWS,ARTICLES
 from . import features
 from .figures import regions,session,shipments,forms,crop,products
-from .events import calendar_markup, TITLE as EVENTS_TITLE, INTRO as EVENTS_INTRO
+from .events import EVENTS, calendar_markup, TITLE as EVENTS_TITLE, INTRO as EVENTS_INTRO
 from .harvest import YEAR, HARVEST, HARVEST_SOURCE, HARVEST_INTRO, HARVEST_NOTE, EXTRA_REGIONS, SUPPLEMENTARY_SOURCES
 base=Path(__file__).resolve().parent
 pages = {}
@@ -39,7 +39,7 @@ def card(s,style='',teaser=False):
 def section(title,link='',label='View all',tag='h2',id=''):
     return f'<div class="sectionhead"'+(f' id="{id}"' if id else '')+f'><{tag}>{title}</{tag}>'+ (f'<a href="{link}">{label}</a>' if link else '')+'</div>'
 def briefList(rows):
-    return '<div class="feed">'+''.join(f'<a href="{path(s)}"><div><time datetime="{s["date"]}">{date(s["date"])}</time><b>{s["region"]}</b></div><h3>{esc(s["title"])}</h3></a>' for s in rows)+'</div>'
+    return '<div class="feed">'+''.join(f'<a href="{path(s)}"><div><time datetime="{s["date"]}">{date(s["date"])}</time><b>{esc(s["region"])}</b></div><h3>{esc(s["title"])}</h3></a>' for s in rows)+'</div>'
 def title(k,name,sub):
     return f'<header class="intro"><div class="kicker">{k}</div><h1>{name}</h1><p>{sub}</p></header>'
 def change(current,last):
@@ -82,7 +82,7 @@ def tape():
     ]
     cards = ''.join(f'<a href="/prices/{anchor}"><span>{esc(country)}</span><b><bdi>{enumber}</bdi> <small>USD/kg</small></b><small>{esc(grade)}</small><small><time datetime="{day}"><bdi>{day}</bdi></time> · <span>{esc(kind)}</span></small></a>'
                     for country,anchor,enumber,day,kind,grade in markets)
-    return '<div class="watch market-overview"><div class="wrap"><a class="watchtag" href="/prices/">'+ic('data')+' Market watch</a><div class="market-cards">'+cards+'</div></div></div>'
+    return '<section class="watch market-overview" aria-labelledby="market-heading"><div class="market-heading"><h2 class="watchtag" id="market-heading">'+ic('data')+' Market watch</h2><a class="textlink" href="/prices/">All prices</a></div><div class="market-cards">'+cards+'</div></section>'
 def tail():
     return f"""<footer><div class="wrap">
     <div class="footrow">{brand}<nav aria-label="Footer">{navlinks('none')}</nav></div>
@@ -100,20 +100,40 @@ def make(url,heading,sub,body,section=None,labels='',kind='Section'):
 <title>{esc(heading)} | MEVERDI</title><meta name="description" content="{esc(sub)}">
 <!--page-headers--><meta name="theme-color" content="#123e32">
 <link rel="icon" href="/assets/mark.svg" type="image/svg+xml"><link rel="preload" href="/assets/Headline.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/press.css?v=harvest-2024"><script type="application/ld+json">{json.dumps(data).replace('<',chr(92)+'u003c')}</script>
+<link rel="stylesheet" href="/assets/press.css?v=frontpage-2027"><script type="application/ld+json">{json.dumps(data).replace('<',chr(92)+'u003c')}</script>
 <script defer src="/assets/index.js?v=events-2027"></script><script defer src="/assets/press.js?v=harvest-2024"></script></head><body>
-{mast(section)}{tape() if url=='/' else ''}<main id="main" class="wrap">{body}</main>{tail()}</body></html>"""
+{mast(section)}<main id="main" class="wrap{' home-edition' if url=='/' else ''}">{body}</main>{tail()}</body></html>"""
     if url in pages: raise ValueError('Duplicate edition route '+url)
     pages[url]=template
     index.append([heading,url,kind,labels,sub])
 
+HOME_TITLE = 'Pistachio news, prices and global trade'
+HOME_INTRO = 'International coverage of pistachio orchards, prices, exports and food ingredients.'
+
 def headline_area():
     lead=stories['spain-orchards']
-    first=f"""<a href="{path(lead)}" class="lead story">{pic('grove')}<div class="blurb">{meta(lead)}<h1>{esc(lead['title'])}</h1><p>{esc(lead['deck'])}</p></div></a>"""
-    return f"""<nav class="jump" aria-label="Front page"><a href="#top">Top stories</a><a href="#latest">Latest news</a><a href="#features">Articles</a><a href="/trade/">Trade data</a><a href="/events/">2027 exhibitions</a></nav>
-    <div class="front"><section class="top" id="top">{section("Top stories")}<div class="toplayout single-lead">{first}</div></section>
-    <aside id="latest">{section('Latest news','/news/','All news')}{briefList([x for x in news if x["slug"] not in ("spain-orchards",)][:3])}</aside></div>
+    return f"""<section class="home-overview" aria-labelledby="home-heading">
+      <div class="home-intro"><h1 id="home-heading">{HOME_TITLE}</h1><p>{HOME_INTRO}</p></div>
+      <nav class="home-quick" aria-label="Quick access">
+        <a href="/prices/">Prices</a><a href="/news/">Latest news</a><a href="/events/">Exhibition calendar</a>
+      </nav>
+    </section>
+    {tape()}
+    <div class="home-board">
+      <section id="latest" aria-labelledby="latest-heading">
+        {section('Latest news','/news/','All news',id='latest-heading')}
+        <!--published-updates-->
+      </section>
+      <section class="home-feature" id="top" aria-labelledby="feature-heading">
+        {section('Featured story',id='feature-heading')}
+        <a href="{path(lead)}" class="lead story">{pic('grove')}<div class="blurb">{meta(lead)}<h3>{esc(lead['title'])}</h3><p>{esc(lead['deck'])}</p></div></a>
+      </section>
+      <aside class="home-agenda" aria-label="Exhibition calendar">
+        <a href="/events/"><bdi class="agenda-count">{len(EVENTS)}</bdi><span><b>Exhibition calendar</b><small>Trade shows in 2027</small></span></a>
+      </aside>
+    </div>
     <div class="mobilead">{ad}</div>"""
+
 def inline_ad(placement):
     return (f'<aside class="inline-ad" id="inline-ad-{placement}" aria-label="Advertisement">'
             '<a class="inline-ad-link" href="/advertise/">'
@@ -133,12 +153,12 @@ def frontdata():
     {table(['Reporter','Weight','YoY','USD'],rows,'Selected annual imports')}
     <p class="small">World Bank WITS · UN Comtrade · HS 080250</p></section></div>"""
 def home():
-    out=headline_area()+'<!--published-updates-->'+inline_ad('home')
+    out=headline_area()+inline_ad('home')
     out+='<section class="sectiongap" id="features">'+section('Articles & analysis','/articles/','All articles')+'<div class="trio">'+''.join(card(a,'feature') for a in [stories[key] for key in ('organic-pistachios','iran-announced-rates','pistachio-coa')])+'</div></section>'
     out+='<div class="directory"><a href="/products/">Pistachios &amp; derivatives</a>'+toolsbar([(esc(n),'/products/#'+slug(n)) for n,*_ in products])+'</div>'
     out+=frontdata()
     out+='<section class="sectiongap">'+section('Around the world','/news/','All news')+'<div class="trio">'+''.join(card(s,'feature') for s in ['andalusia-jaen','gafsa-outlook','san-juan-orchards'])+'</div></section>'
-    make('/','Pistachio news, prices and global trade','International coverage of pistachio orchards, prices, exports and food ingredients.',out)
+    make('/',HOME_TITLE,HOME_INTRO,out)
 def line_filter(placeholder,options=None,secondary=None):
     return '<div class="filters"><label>'+ic('search')+f'<input type="search" data-query placeholder="{esc(placeholder)}" aria-label="{esc(placeholder)}"></label>'+('<select data-group aria-label="Filter by category">' + ''.join(f'<option value="{esc(v)}">{esc(t)}</option>' for v,t in options)+'</select>' if options else '')+('<select data-topic aria-label="Filter by topic">'+''.join(f'<option value="{esc(v)}">{esc(t)}</option>' for v,t in secondary)+'</select>' if secondary else '')+'<span role="status" data-count></span></div>'
 ARTICLE_BUCKETS = {

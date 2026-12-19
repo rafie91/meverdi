@@ -500,3 +500,42 @@ th,td{padding:12px 8px}
 .harvest-stats strong small,.harvest-flag{font-size:.73rem;color:var(--muted);font-weight:500}
 .harvest-flag{display:block}
 .harvest-stats .harvest-missing{font-size:.84rem}
+
+/* Same front page grid in every locale. Logical spacing follows the page direction. */
+.home-overview{display:flex;align-items:end;justify-content:space-between;gap:14px 26px;margin-block:22px 16px}
+.home-intro h1{font-size:clamp(1.65rem,3vw,2.65rem);line-height:1.13;color:var(--green)}
+.home-intro p{margin-block:5px 0;color:var(--muted);max-inline-size:64ch;line-height:1.42;font-size:.94rem}
+.home-quick{display:flex;flex-wrap:wrap;align-items:center;gap:6px;max-inline-size:100%}
+.home-quick a{padding:7px 10px;border:1px solid var(--line);border-radius:5px;color:var(--green);font-size:.84rem;font-weight:700}
+.home-quick a:hover,.home-quick a:focus-visible{background:var(--soft);border-color:var(--green)}
+.home-edition .market-overview{border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin:0}
+.home-edition .market-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-block-end:8px}
+.home-edition .market-heading .watchtag{margin:0;font:700 .88rem/1.3 system-ui,sans-serif}
+.home-edition .market-heading .textlink{font-size:.83rem;margin:0}
+.home-board{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(0,1fr);grid-template-areas:"feature latest" "feature agenda";gap:12px 24px;align-items:start;margin-block-start:17px}
+.home-board #latest{grid-area:latest}
+.home-board .home-feature{grid-area:feature;min-inline-size:0}
+.home-board .home-agenda{grid-area:agenda;min-inline-size:0}
+.home-board .sectionhead{margin-block:0 10px}
+.home-board .sectionhead h2{font-size:clamp(1.05rem,2vw,1.38rem)}
+.home-board .lead .photo{aspect-ratio:3.05;max-block-size:260px}
+.home-board .lead h3{font-size:clamp(1.22rem,2vw,1.85rem);line-height:1.22;margin:0}
+.home-board .lead .meta{margin-block:9px 5px}
+.home-board .blurb p{margin-block:5px 0}
+.home-board .feed a+a{margin-block-start:10px;padding-block-start:10px}
+.home-board .feed a>div{flex-wrap:wrap}
+.home-board .feed h3{margin-block-start:3px}
+.home-agenda a{display:flex;align-items:center;gap:12px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--soft);color:var(--green)}
+.home-agenda a:hover,.home-agenda a:focus-visible{border-color:var(--green)}
+.home-agenda .agenda-count{font:700 1.8rem/1 system-ui,sans-serif;min-inline-size:2ch}
+.home-agenda span{display:grid;gap:2px;line-height:1.24}
+.home-agenda small{color:var(--muted)}
+@media(max-width:850px){.home-overview{flex-direction:column;align-items:start;gap:9px}}
+@media(max-width:640px){
+  .home-overview{margin-block:13px 10px}
+  .home-intro p{font-size:.82rem}
+  .home-quick a{font-size:.78rem;padding:6px 8px}
+  .home-edition .market-overview{padding:8px}
+  .home-board{grid-template-columns:1fr;grid-template-areas:"latest" "agenda" "feature";gap:15px;margin-block-start:14px}
+  .home-board .lead .photo{aspect-ratio:2.1}
+}
