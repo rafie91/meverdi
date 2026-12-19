@@ -4,7 +4,7 @@ COPY = {
   "en": [
     "About us",
     "About MEVERDI",
-    "MEVERDI tracks pistachio prices, harvests and trade worldwide to help buyers compare markets and understand what is changing.",
+    "MEVERDI is an international pistachio news and market data website covering prices, trade and growing regions.",
     "What we cover",
     "We publish market news, dated price observations, crop and customs data, and practical buying guides for importers, distributors and food manufacturers.",
     "How we report",
@@ -15,7 +15,7 @@ COPY = {
   "fa": [
     "درباره ما",
     "درباره MEVERDI",
-    "MEVERDI قیمت، برداشت و تجارت پسته را در جهان دنبال می‌کند تا خریداران بتوانند بازارها را مقایسه کنند و از تغییرات باخبر شوند.",
+    "MEVERDI وب‌سایتی بین‌المللی برای اخبار و داده‌های بازار پسته است که قیمت‌ها، تجارت و مناطق کشت را پوشش می‌دهد.",
     "چه چیزهایی را پوشش می‌دهیم؟",
     "اخبار بازار، نرخ‌های تاریخ‌دار، آمار برداشت و گمرک و راهنماهای خرید برای واردکنندگان، توزیع‌کنندگان و تولیدکنندگان مواد غذایی منتشر می‌کنیم.",
     "چطور گزارش می‌کنیم؟",
@@ -26,7 +26,7 @@ COPY = {
   "tr": [
     "Hakkımızda",
     "MEVERDI hakkında",
-    "MEVERDI, alıcıların pazarları karşılaştırabilmesi ve değişimleri anlayabilmesi için dünya genelinde Antep fıstığı fiyatlarını, hasadını ve ticaretini izler.",
+    "MEVERDI, Antep fıstığı fiyatlarını, ticaretini ve yetiştirme bölgelerini konu alan uluslararası bir haber ve piyasa verileri sitesidir.",
     "Neleri takip ediyoruz?",
     "İthalatçılar, distribütörler ve gıda üreticileri için piyasa haberleri, tarihli fiyat verileri, hasat ve gümrük istatistikleri ile satın alma rehberleri yayımlıyoruz.",
     "Nasıl raporluyoruz?",
@@ -37,7 +37,7 @@ COPY = {
   "ar": [
     "من نحن",
     "عن MEVERDI",
-    "يتابع MEVERDI أسعار الفستق ومحاصيله وتجارته عالميًا لمساعدة المشترين على مقارنة الأسواق وفهم تغيراتها.",
+    "MEVERDI موقع دولي لأخبار الفستق وبيانات سوقه، يغطي الأسعار والتجارة ومناطق الزراعة.",
     "ما الذي نغطيه؟",
     "ننشر أخبار السوق والأسعار المؤرخة وبيانات المحاصيل والجمارك وأدلة شراء عملية للمستوردين والموزعين ومصنّعي الأغذية.",
     "كيف نعدّ التقارير؟",
@@ -48,7 +48,7 @@ COPY = {
   "ru": [
     "О нас",
     "О MEVERDI",
-    "MEVERDI отслеживает цены на фисташки, урожаи и мировую торговлю, чтобы покупатели могли сравнивать рынки и понимать, что меняется.",
+    "MEVERDI — международный сайт новостей и данных о рынке фисташек, который освещает цены, торговлю и регионы выращивания.",
     "О чём мы пишем",
     "Мы публикуем новости рынка, цены с указанием даты, данные об урожае и таможенную статистику, а также практические руководства для импортёров, дистрибьюторов и производителей продуктов питания.",
     "Как мы работаем с данными",
@@ -59,7 +59,7 @@ COPY = {
   "zh": [
     "关于我们",
     "关于 MEVERDI",
-    "MEVERDI 跟踪全球开心果价格、收成和贸易，帮助采购商比较市场并了解市场变化。",
+    "MEVERDI 是一家国际开心果新闻与市场数据网站，报道价格、贸易和种植产区。",
     "报道内容",
     "我们面向进口商、分销商和食品生产商发布市场新闻、注明日期的价格、收成和海关数据，以及实用采购指南。",
     "数据发布方式",
@@ -70,7 +70,7 @@ COPY = {
   "it": [
     "Chi siamo",
     "Informazioni su MEVERDI",
-    "MEVERDI segue prezzi, raccolti e scambi di pistacchi nel mondo per aiutare gli acquirenti a confrontare i mercati e capire che cosa sta cambiando.",
+    "MEVERDI è un sito internazionale di notizie e dati sul mercato del pistacchio, dedicato a prezzi, scambi commerciali e aree di coltivazione.",
     "Che cosa pubblichiamo",
     "Pubblichiamo notizie di mercato, prezzi con data di rilevazione, dati sui raccolti e sulle dogane e guide pratiche per importatori, distributori e produttori alimentari.",
     "Come presentiamo i dati",
@@ -81,7 +81,7 @@ COPY = {
   "de": [
     "Über uns",
     "Über MEVERDI",
-    "MEVERDI verfolgt Pistazienpreise, Ernten und den weltweiten Handel, damit Einkäufer Märkte vergleichen und Veränderungen einordnen können.",
+    "MEVERDI ist ein internationales Nachrichten- und Marktdatenportal für Pistazien mit Informationen zu Preisen, Handel und Anbauregionen.",
     "Worüber wir berichten",
     "Wir veröffentlichen Marktnachrichten, datierte Preisangaben, Ernte- und Zolldaten sowie praktische Einkaufsleitfäden für Importeure, Händler und Lebensmittelhersteller.",
     "Wie wir Daten aufbereiten",
