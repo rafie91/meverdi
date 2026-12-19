@@ -463,3 +463,29 @@ th,td{padding:12px 8px}
  .inline-ad-link{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto;row-gap:8px}
  .inline-ad-cta{grid-column:1;grid-row:3;justify-self:start;padding:8px 11px;font-size:13px}
 }
+
+/* Four market snapshots, without hidden horizontal content. */
+.market-overview{padding-block:12px 14px}
+.market-overview .watchtag{display:inline-flex;margin-block-end:8px}
+.market-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.market-cards>a{display:flex;flex-direction:column;gap:3px;min-width:0;padding:9px 12px;border:1px solid #d5dfd1;border-radius:4px;background:var(--paper,#fffdf8);text-align:start}
+.market-cards>a>span{font-size:.77rem;font-weight:700;color:var(--green)}
+.market-cards>a>b{font-size:clamp(1rem,1.8vw,1.38rem);line-height:1.15;color:var(--green);font-variant-numeric:tabular-nums}
+.market-cards small{font-size:.7rem;line-height:1.3}
+.market-cards>a:hover,.market-cards>a:focus-visible{border-color:var(--green);outline-offset:2px}
+.toplayout.single-lead{display:block}
+.single-lead .lead .photo{height:auto;max-height:370px;aspect-ratio:2.4}
+.trade-shortcuts{display:flex;gap:9px;flex-wrap:wrap;margin-block:0 12px}
+.trade-shortcuts a{display:inline-flex;align-items:center;min-height:44px;padding-inline:16px;border:1px solid var(--line);border-radius:4px;background:var(--soft);color:var(--green);font-weight:700}
+.trade-shortcuts a:hover,.trade-shortcuts a:focus-visible{background:var(--green);color:white}
+.price-shortcuts{gap:7px}
+.filters{flex-wrap:wrap}
+.filters select{max-inline-size:100%}
+@media(max-width:680px){
+  .market-cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+  .market-cards>a{padding:7px 8px}
+  .single-lead .lead .photo{aspect-ratio:1.7}
+  [data-tables] th:first-child,[data-tables] td:first-child{position:sticky;inset-inline-start:0;z-index:1;box-shadow:0 0 0 1px var(--line)}
+  [data-tables] td:first-child{background:#fffdf8}
+  [data-tables] th:first-child{background:var(--soft);z-index:2}
+}

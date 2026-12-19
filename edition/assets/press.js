@@ -44,13 +44,13 @@ dialog.addEventListener('click',e=>{
 field.addEventListener('input',showResults);
 field.addEventListener('keydown',e=>{if(e.key==='Enter')$('a',list)?.click()});
 all('[data-filterable]').forEach(panel=>{
-  const q=$('[data-query]',panel), group=$('[data-group]',panel), tables=panel.hasAttribute('data-tables'), pairs=panel.hasAttribute('data-pairs');
+  const q=$('[data-query]',panel), group=$('[data-group]',panel), topic=$('[data-topic]',panel), tables=panel.hasAttribute('data-tables'), pairs=panel.hasAttribute('data-pairs');
   const items=all(tables||pairs?'tbody tr':'[data-item]',panel);
   function update(){
     let count=0;
     items.forEach(el=>{
       const text=pairs ? el.cells[0].textContent+' '+el.cells[1].textContent : tables ? el.cells[0].textContent : el.textContent+' '+(el.dataset.words||'');
-      el.hidden=!matches(text,q.value)||(!!group?.value&&(pairs ? el.cells[0].textContent : el.dataset.key)!==(pairs && locale ? group.selectedOptions[0].textContent : group.value));
+      el.hidden=!matches(text,q.value)||(!!group?.value&&(pairs ? el.cells[0].textContent : el.dataset.key)!==(pairs && locale ? group.selectedOptions[0].textContent : group.value))||(!!topic?.value && el.dataset.topicKey!==topic.value);
       if(!el.hidden)count++;
     });
     if(pairs) $('.scroll',panel).hidden=!count;
@@ -59,6 +59,7 @@ all('[data-filterable]').forEach(panel=>{
     $('[data-empty]',panel).hidden=!!count;
   }
   group?.addEventListener('change',update);
+  topic?.addEventListener('change',update);
   q.addEventListener('input',update);update();
 });
 const copy=$('.copy');

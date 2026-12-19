@@ -274,5 +274,65 @@
     "Imports reported from Uzbekistan",
     "2025",
     "https://wits.worldbank.org/trade/comtrade/en/country/All/year/2025/tradeflow/Imports/partner/UZB/product/080250"
+  ],
+  "ipaArchive": [
+    "Iran Pistachio Association",
+    "Current crop year: inventory and export shipment archive",
+    "Monthly marketing periods; seasonal crop estimates",
+    "https://iranpistachio.org/en/statistical-archive/current-crop-year"
+  ],
+  "mapaArchive": [
+    "Spain · MAPA",
+    "Weekly market price bulletin archive",
+    "Weekly; check dry-nut section",
+    "https://www.mapa.gob.es/es/agricultura/temas/producciones-agricolas/frutas-y-hortalizas/boletin_semanal_precios"
+  ],
+  "rasff": [
+    "European Commission · RASFF Window",
+    "Food safety notices and border rejections",
+    "As issued",
+    "https://webgate.ec.europa.eu/rasff-window/screen/search"
+  ],
+  "euOrganicRules": [
+    "European Commission",
+    "Organic production and products",
+    "EU organic production rules",
+    "https://agriculture.ec.europa.eu/farming/organic-farming/organic-production-and-products_en"
+  ],
+  "euOrganicLogo": [
+    "European Commission",
+    "The EU organic logo",
+    "Labelling and controls",
+    "https://agriculture.ec.europa.eu/farming/organic-farming/organic-logo_en"
+  ],
+  "euOrganicReg": [
+    "European Union · EUR-Lex",
+    "Organic production and labelling: Regulation (EU) 2018/848",
+    "Official legal text",
+    "https://eur-lex.europa.eu/eli/reg/2018/848/oj"
+  ],
+  "iranMarketRates": [
+    "MEVERDI",
+    "Announced Iranian domestic purchase rates",
+    "Published market snapshot",
+    "https://meverdi.com/prices/#iran"
+  ],
+  "tgjuHistory": [
+    "TGJU",
+    "USD free-market rate history",
+    "Historical closing rates quoted in rials",
+    "https://www.tgju.org/profile/price_dollar_rl/history"
+  ],
+  "euAflatoxin": [
+    "European Union · EUR-Lex",
+    "Maximum levels for certain contaminants: Regulation (EU) 2023/915",
+    "Annex I, aflatoxins",
+    "https://eur-lex.europa.eu/eli/reg/2023/915/oj/eng"
+  ],
+  "euSampling": [
+    "European Union · EUR-Lex",
+    "Sampling and analysis for mycotoxins: Implementing Regulation (EU) 2023/2782",
+    "Official sampling methods",
+    "https://eur-lex.europa.eu/eli/reg_impl/2023/2782/oj"
   ]
 }

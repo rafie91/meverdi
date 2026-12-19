@@ -68,9 +68,19 @@ def mast(active):
     <div class="wrap mast">{brand}<span class="tagline">Pistachio news<br>&amp; market data</span>{ad}<div class="mobiletools"><button class="openq" aria-label="Search">{ic('search')}</button><button id="toggle" aria-label="Menu" aria-expanded="false" aria-controls="nav">{ic('menu')}</button></div></div>
     <!--language-picker--><div class="navline"><div class="wrap navrow"><nav id="nav" aria-label="Sections">{navlinks(active)}</nav><button class="openq" aria-label="Search MEVERDI">{ic('search')} Search</button></div></div>
     </header>"""
-watch=[('Nizip · Boz 1','₺1,965.16/kg','18 Dec · HMS','/prices/#nizip'),('Reus · Kerman','€5.60/kg','6 Dec · Quote','/prices/#spain'),('Thessaly · Open','€11.30/kg','4 Dec · Contract','/prices/#greece'),('US exports','33,808 t','Nov · −52.1% YoY','/trade/#shipments')]
 def tape():
-    return '<div class="watch"><div class="wrap tape"><a class="watchtag" href="/prices/">'+ic('data')+' Market watch</a><div class="ticks">'+''.join(f'<a href="{url}"><span>{k}</span> <b>{v}</b> <small>{d}</small></a>' for k,v,d,url in watch)+'</div></div></div>'
+    latest_date, fx_rate = max(IRAN_FX)
+    tr = next(row for row in session if row[:2] == ('Boz kernel · grade 1','HMS'))
+    iran_amount = int(next(row[3] for row in IRAN_ROWS if row[:3] == ['Fandoghi','Open shell','28–30']).replace(',',''))
+    markets = [
+        ('Iran','#iran',f'${iran_amount/fx_rate:,.2f}',latest_date,'Announced rate','Fandoghi 28–30'),
+        ('Türkiye','#nizip',f'${market_usd(tr[4],"TRY",ECB_MARKET_FIXING["nizip"]):,.2f}','2026-12-18','Registered trade','Boz 1'),
+        ('Spain','#spain',f'${market_usd(SPAIN_QUOTES[0][2],"EUR",ECB_MARKET_FIXING["spain"]):,.2f}','2026-12-06','Published quote','Reus · Kerman 20/22'),
+        ('Greece','#greece',f'${market_usd(GREECE_QUOTES[0][2],"EUR",ECB_MARKET_FIXING["greece"]):,.2f}','2026-12-04','Cooperative agreement','Open shell'),
+    ]
+    cards = ''.join(f'<a href="/prices/{anchor}"><span>{esc(country)}</span><b><bdi>{enumber}</bdi> <small>USD/kg</small></b><small>{esc(grade)}</small><small><time datetime="{day}"><bdi>{day}</bdi></time> · {esc(kind)}</small></a>'
+                    for country,anchor,enumber,day,kind,grade in markets)
+    return '<div class="watch market-overview"><div class="wrap"><a class="watchtag" href="/prices/">'+ic('data')+' Market watch</a><div class="market-cards">'+cards+'</div></div></div>'
 def tail():
     return f"""<footer><div class="wrap">
     <div class="footrow">{brand}<nav aria-label="Footer">{navlinks('none')}</nav></div>
@@ -88,8 +98,8 @@ def make(url,heading,sub,body,section=None,labels='',kind='Section'):
 <title>{esc(heading)} | MEVERDI</title><meta name="description" content="{esc(sub)}">
 <!--page-headers--><meta name="theme-color" content="#123e32">
 <link rel="icon" href="/assets/mark.svg" type="image/svg+xml"><link rel="preload" href="/assets/Headline.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/press.css?v=ad-banners"><script type="application/ld+json">{json.dumps(data).replace('<',chr(92)+'u003c')}</script>
-<script defer src="/assets/index.js"></script><script defer src="/assets/press.js"></script></head><body>
+<link rel="stylesheet" href="/assets/press.css?v=market-ui"><script type="application/ld+json">{json.dumps(data).replace('<',chr(92)+'u003c')}</script>
+<script defer src="/assets/index.js"></script><script defer src="/assets/press.js?v=market-ui"></script></head><body>
 {mast(section)}{tape() if url=='/' else ''}<main id="main" class="wrap">{body}</main>{tail()}</body></html>"""
     if url in pages: raise ValueError('Duplicate edition route '+url)
     pages[url]=template
@@ -99,8 +109,8 @@ def headline_area():
     lead=stories['spain-orchards']
     first=f"""<a href="{path(lead)}" class="lead story">{pic('grove')}<div class="blurb">{meta(lead)}<h1>{esc(lead['title'])}</h1><p>{esc(lead['deck'])}</p></div></a>"""
     return f"""<nav class="jump" aria-label="Front page"><a href="#top">Top stories</a><a href="#latest">Latest news</a><a href="#features">Articles</a><a href="/trade/">Trade data</a></nav>
-    <div class="front"><section class="top" id="top">{section("Top stories")}<div class="toplayout">{first}<div class="side">{card("us-exports-november","sub")}{card("sicily-origin","sub")}</div></div></section>
-    <aside id="latest">{section('Latest news','/news/','All news')}{briefList([x for x in news if x["slug"] not in ("spain-orchards","us-exports-november","sicily-origin")][:5])}</aside></div>
+    <div class="front"><section class="top" id="top">{section("Top stories")}<div class="toplayout single-lead">{first}</div></section>
+    <aside id="latest">{section('Latest news','/news/','All news')}{briefList([x for x in news if x["slug"] not in ("spain-orchards",)][:3])}</aside></div>
     <div class="mobilead">{ad}</div>"""
 def inline_ad(placement):
     return (f'<aside class="inline-ad" id="inline-ad-{placement}" aria-label="Advertisement">'
@@ -127,16 +137,27 @@ def home():
     out+=frontdata()
     out+='<section class="sectiongap">'+section('Around the world','/news/','All news')+'<div class="trio">'+''.join(card(s,'feature') for s in ['andalusia-jaen','gafsa-outlook','san-juan-orchards'])+'</div></section>'
     make('/','Pistachio news, prices and global trade','International coverage of pistachio orchards, prices, exports and food ingredients.',out)
-def line_filter(placeholder,options=None):
-    return '<div class="filters"><label>'+ic('search')+f'<input type="search" data-query placeholder="{esc(placeholder)}" aria-label="{esc(placeholder)}"></label>'+('<select data-group aria-label="Filter by category">' + ''.join(f'<option value="{esc(v)}">{esc(t)}</option>' for v,t in options)+'</select>' if options else '')+'<span role="status" data-count></span></div>'
+def line_filter(placeholder,options=None,secondary=None):
+    return '<div class="filters"><label>'+ic('search')+f'<input type="search" data-query placeholder="{esc(placeholder)}" aria-label="{esc(placeholder)}"></label>'+('<select data-group aria-label="Filter by category">' + ''.join(f'<option value="{esc(v)}">{esc(t)}</option>' for v,t in options)+'</select>' if options else '')+('<select data-topic aria-label="Filter by topic">'+''.join(f'<option value="{esc(v)}">{esc(t)}</option>' for v,t in secondary)+'</select>' if secondary else '')+'<span role="status" data-count></span></div>'
+ARTICLE_BUCKETS = {
+    'organic-pistachios': 'Organic',
+    'pistachio-coa': 'Quality',
+    'paste-and-cream': 'Quality',
+}
+
+def archive_bucket(story):
+    return ARTICLE_BUCKETS.get(story['slug'],'Market guides')
+
 def archive(rows,kind):
     isn=kind=='news'
     out=title('Reporting' if isn else 'Research & analysis','Pistachio news' if isn else 'Articles & analysis','Browse news by source date or reporting period. Filter by market to follow a particular origin.' if isn else 'Read practical guides to crop cycles, trade data and the ingredients used by food manufacturers.')
-    tags=sorted({s['region' if isn else 'topic'] for s in rows})
-    out+='<!--published-updates--><section data-filterable>'+line_filter('Search '+kind,[('','All markets' if isn else 'All topics')]+[(t,t) for t in tags])
+    field = (lambda s: s['region']) if isn else archive_bucket
+    tags=sorted({field(s) for s in rows})
+    topics=[('','All topics')]+[(t,t) for t in sorted({s['topic'] for s in rows})] if isn else None
+    opts=[('','All markets' if isn else 'All topics')]+[(t,t) for t in tags]
+    out+='<!--published-updates--><section data-filterable>'+line_filter('Search '+kind,opts,topics)
     for s in rows:
-        tag=s['region' if isn else 'topic']
-        out+=f'<div data-item data-key="{esc(tag)}" data-words="{esc(s["topic"])}">{card(s,"liststory",True)}</div>'
+        out+=f'<div data-item data-key="{esc(field(s))}" data-topic-key="{esc(s["topic"])}" data-words="{esc(s["topic"])}">{card(s,"liststory",True)}</div>'
     out+='<p data-empty hidden>No results. Try a shorter search or choose another category.</p></section>'
     make('/'+kind+'/', 'News' if isn else 'Articles & analysis','Market reporting by origin and topic.',out)
 def story_page(s):
@@ -261,12 +282,13 @@ def iran_export_panel():
              'IPA: 2026 crop annual report</a></p>')
     return '<span id="iran-exports" aria-hidden="true"></span>' + block(
                  'iran-monthly-shipments', 'Monthly shipments and estimate',
-                 "Monthly shipments and estimate",
-                 monthly + '<p class="details">IPA: 2025 crop annual report</p>' + sensitivity + links)
+                 "From Dey 1404 to 28 Azar 1405 (19 December 2026). Reported months are from the Iran Pistachio Association (IPA), based on Iranian customs. Net weights are sums of the reported product forms, rounded in the source; in-shell equivalent is a separate measure.",
+                 monthly + '<p class="details">MEVERDI applies the median historical ratio of Azar shipments to total Mehr and Aban shipments (2022–2025 crops) to the current season, prorated by 28/30 days. Net weight uses the latest two months’ product mix. The range uses the lowest and highest historical ratios; it is not a confidence interval. There is no verified monthly dollar series here.</p>' + sensitivity + links)
 
 def trade_page():
     out=title('Data centre','Pistachio trade','Compare two years of customs returns, follow US monthly shipments and check the global harvest balance. All weights are metric.')
-    out+=toolsbar([('Imports','#imports'),('Exports','#exports'),('Iran exports','#iran-exports'),('By origin','#partners'),('US shipments','#shipments'),('Production','#crop')])
+    out+='<nav class="trade-shortcuts" aria-label="Trade overview"><a href="#exports">Exports</a><a href="#imports">Imports</a></nav>'
+    out+=toolsbar([('Iran exports','#iran-exports'),('By origin','#partners'),('US shipments','#shipments'),('Production','#crop')])
     out+='<div class="callout"><p>Annual tables use HS 080250 for fresh or dried pistachios, including both shells and kernels. USD/kg is a customs unit value. A dash indicates missing data. Swipe wide tables to see all columns.</p>'+customs_csv()+'</div>'
     out+='<div data-filterable data-tables>'+line_filter('Filter annual trade by reporter')
     for d,k in [('Imports','im'),('Exports','ex')]:
@@ -419,7 +441,7 @@ def latest_price_sections(copy=None, varieties=None, nizip_products=None):
 
 def prices_page():
     out=title('Market watch','Pistachio prices','Latest published rates by market. Each list shows its observation date, currency and price basis.')
-    out+=toolsbar([('Nizip trades','#nizip'),('Spain quotes','#spain'),('Greece contract','#greece'),('Iran rates','#iran'),('Unit converter','#units')])
+    out+='<nav class="trade-shortcuts price-shortcuts" aria-label="Choose a market"><a href="#iran">Iran</a><a href="#nizip">Türkiye</a><a href="#spain">Spain</a><a href="#greece">Greece</a><a href="#units">Unit converter</a></nav>'
     out+=latest_price_sections()
     out+=inline_ad('prices')
     out+=block('units','Compare price units','This calculator changes weight units while keeping the currency and product unchanged.',"""<div class="convert"><label>Quoted price<input id="amount" type="number" min="0" step="any" value="11.30" inputmode="decimal"></label>
@@ -440,7 +462,13 @@ def product_page():
 def sources_page():
     out=title('Reference desk','Sources','Open the underlying publications, trade tables and product specifications. Dates refer to source releases or reporting periods.')
     out+='<section data-filterable>'+line_filter('Find a source, country or product')
-    for k,(publisher,item,period,url) in refs.items():
+    out+=section('Primary sources to follow')
+    pinned=('ipaArchive','cali','niz','mapaArchive','rasff')
+    order=[k for k in pinned if k in refs]+[k for k in refs if k not in pinned]
+    for k in order:
+        publisher,item,period,url=refs[k]
+        if k in ('cali','niz'):
+            period='Monthly' if k=='cali' else 'Trading days'
         out+=f'<a rel="noopener noreferrer" target="_blank" data-item class="source" href="{esc(url)}"><b>{esc(publisher)}</b><span>{esc(item)}</span><span>{esc(period)}</span></a>'
     out+='<p data-empty hidden>No matching sources.</p></section>'
     make('/sources/','Sources','Original data providers and reporting references.',out)
