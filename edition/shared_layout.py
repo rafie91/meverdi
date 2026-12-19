@@ -144,6 +144,9 @@ def render_shared(request, lang, page, extra_publications):
         translations.update(EVENT_COPY[lang])
     if page == '/markets/':
         translations.update(HARVEST_COPY[lang])
+    if page == '/':
+        for key in ('In-shell production','Not reported','FAO estimate'):
+            translations[key]=HARVEST_COPY[lang][key]
     # Titles and decks in the original cards remain in the same positions.
     for slug, translation in ed.EDITORIAL[lang].items():
         original=stories[slug]

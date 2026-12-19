@@ -222,13 +222,25 @@ def inline_ad(placement):
 
 def frontdata():
     tr=trade['imfull']; prev=trade['im24']
+    import_markets=('Italy','Spain','Türkiye','Greece','Australia')
+    production_rows=[(name,region,HARVEST.get(name,{}).get('production',(None,'')))
+                      for name,region,*_ in (regions[i] for i in (0,1,4,6,7))]
+    production_rows.sort(key=lambda r: descending_weight(r[2][0],r[0]))
+    growing=[]
+    for name,region,(weight,flag) in production_rows:
+        metric=(f'<strong><bdi>{weight:,.0f}</bdi> t</strong>' if weight is not None
+                else '<strong>Not reported</strong>')
+        if flag in ('E','I'):
+            metric+='<span>FAO estimate</span>'
+        growing.append(f'<a href="/markets/{slug(name)}/"><div><b>{esc(name)}</b><span>{esc(region)}</span></div><div>{metric}</div></a>')
     rows=[]
-    for name in ['Italy','Spain','Türkiye','Greece','Australia']:
+    for name in sorted(import_markets,key=lambda n:descending_weight(tr[n][1],n)):
         v,q=tr[name]
         rows.append([regionlink(name),f'{q/1000:,.0f} t',change(q,prev[name][1]),f'${v/1000:,.1f}m'])
-    return f"""<div class="regiongrid sectiongap"><section>{section('Growing regions','/markets/','All regions')}
-    <div class="around">{''.join(f'<a href="/markets/{slug(n)}/"><div><b>{n}</b><span>{r}</span></div><div><strong>{m}</strong><span>{t}</span></div></a>' for n,r,_,m,t,*_ in [regions[i] for i in (0,1,4,6,7)])}</div>
-    </section><section>{section('Pistachio imports','/trade/','Full data')}
+    return f"""<div class="regiongrid sectiongap"><section id="home-growing-regions">{section('Growing regions','/markets/','All regions')}
+    <p class="small">{YEAR} · <span>In-shell production</span></p>
+    <div class="around">{''.join(growing)}</div>
+    </section><section id="home-pistachio-imports">{section('Pistachio imports','/trade/','Full data')}
     <p class="small">2025 · Fresh or dried · Volume change from 2024</p>
     {table(['Reporter','Weight','YoY','USD'],rows,'Selected annual imports')}
     <p class="small">World Bank WITS · UN Comtrade · HS 080250</p></section></div>"""
