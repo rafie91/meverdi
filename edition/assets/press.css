@@ -406,3 +406,7 @@ th,td{padding:12px 8px}
 .compare+.small{margin-top:-6px}
 @media(max-width:800px){.compare{grid-template-columns:1fr}.marketfact{margin-top:20px}.directory{padding:14px}}
 @media(max-width:365px){.bardata>div{gap:6px;grid-template-columns:38px 1fr 89px;font-size:13px}}
+/* Present the comparison currency first, without hiding the published local price. */
+.price-usd,.price-local{display:block;white-space:nowrap;font-variant-numeric:tabular-nums}
+.price-usd{color:var(--green);font-size:1.23em;font-weight:700;line-height:1.25}
+.price-local{color:var(--muted);font-size:.9em;margin-block-start:.18em}

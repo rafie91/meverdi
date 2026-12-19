@@ -1,5 +1,6 @@
 from pathlib import Path
 from io import StringIO
+from decimal import Decimal
 import json,html,csv,datetime,re,unicodedata
 from .content import NEWS,ARTICLES
 from . import features
@@ -79,7 +80,7 @@ def make(url,heading,sub,body,section=None,labels='',kind='Section'):
 <title>{esc(heading)} | MEVERDI</title><meta name="description" content="{esc(sub)}">
 <!--page-headers--><meta name="theme-color" content="#123e32">
 <link rel="icon" href="/assets/mark.svg" type="image/svg+xml"><link rel="preload" href="/assets/Headline.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/press.css"><script type="application/ld+json">{json.dumps(data).replace('<',chr(92)+'u003c')}</script>
+<link rel="stylesheet" href="/assets/press.css?v=market-usd"><script type="application/ld+json">{json.dumps(data).replace('<',chr(92)+'u003c')}</script>
 <script defer src="/assets/index.js"></script><script defer src="/assets/press.js"></script></head><body>
 {mast(section)}{tape() if url=='/' else ''}<main id="main" class="wrap">{body}</main>{tail()}</body></html>"""
     if url in pages: raise ValueError('Duplicate edition route '+url)
@@ -263,6 +264,42 @@ EN_PRICE_COPY = {
     'dried': 'Dried unripe pistachios', 'open': 'Open shell', 'closed': 'Closed shell',
 }
 
+# ECB reference rates expressed as currency units per EUR. The Spanish
+# weekly quote ends on a Sunday, so use the last preceding ECB fixing.
+ECB_EURO_RATES = {
+    '2026-12-04': {'USD': Decimal('1.0801')},
+    '2026-12-18': {'USD': Decimal('1.0704'), 'TRY': Decimal('55.0372')},
+}
+ECB_USD_SERIES = 'https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/eurofxref-graph-usd.en.html'
+ECB_TRY_SERIES = 'https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/eurofxref-graph-try.en.html'
+ECB_MARKET_FIXING = {'nizip': '2026-12-18', 'spain': '2026-12-04', 'greece': '2026-12-04'}
+
+def market_usd(amount, currency, fixing_date):
+    rates = ECB_EURO_RATES[fixing_date]
+    per_euro = rates[currency] if currency != 'EUR' else Decimal('1')
+    return Decimal(str(amount)) * rates['USD'] / per_euro
+
+def highlighted_price(usd, local):
+    return (f'<strong class="price-usd"><bdi>≈ ${usd} USD</bdi></strong>'
+            f'<small class="price-local"><bdi>{local}</bdi></small>')
+
+def price_with_usd(amount, currency, fixing_date):
+    sign = '€' if currency == 'EUR' else '₺'
+    local = f'{sign}{Decimal(str(amount)):,.2f}'
+    return highlighted_price(f'{market_usd(amount, currency, fixing_date):,.2f}', local)
+
+def ecb_fx_note(fixing_date, include_try=False):
+    rates = ECB_EURO_RATES[fixing_date]
+    usd_source = ('https://www.ecb.europa.eu/stats/exchange/eurofxref/shared/pdf/2026/12/20261204.pdf'
+                  if fixing_date == '2026-12-04' else ECB_USD_SERIES)
+    usd_link = f'<a class="textlink" href="{usd_source}">ECB · EUR/USD</a>'
+    fx = f'1 EUR = {rates["USD"]:.4f} USD'
+    if include_try:
+        usd_link += f' · <a class="textlink" href="{ECB_TRY_SERIES}">EUR/TRY</a>'
+        fx += f' = {rates["TRY"]:.4f} TRY'
+    return (f'<p class="details">{usd_link} · '
+            f'<time datetime="{fixing_date}"><bdi>{fixing_date}</bdi></time> · <bdi>{fx}</bdi></p>')
+
 def latest_price_sections(copy=None, varieties=None, nizip_products=None):
     """Render one latest rate per grade/basis using the same table in every locale."""
     copy = EN_PRICE_COPY if copy is None else copy
@@ -275,13 +312,14 @@ def latest_price_sections(copy=None, varieties=None, nizip_products=None):
         bounds = [int(value.replace(',', '')) for value in raw.split('–')]
         precision = 3 if max(bounds) < fx_rate else 2
         dollars = '–'.join(f'{value/fx_rate:.{precision}f}' for value in bounds)
-        amount = f'<bdi>{esc(raw)} {esc(copy["toman"])}</bdi><br><small><bdi>≈ ${dollars} USD</bdi></small>'
+        amount = highlighted_price(dollars, f'{esc(raw)} {esc(copy["toman"])}')
         iran.append((esc(name), f'{esc(basis)} · <bdi>{esc(size)}</bdi>', amount))
     nizip_products = nizip_products or [row[0] for row in session]
-    tr = [(esc(name), esc(kind), f'<bdi>₺{mean:,.2f}</bdi>')
+    tr = [(esc(name), esc(kind), price_with_usd(mean, 'TRY', ECB_MARKET_FIXING['nizip']))
           for name, (_, kind, _, _, mean, _, _) in zip(nizip_products, session, strict=True)]
-    es = [(esc(product), esc(market), f'<bdi>€{esc(amount)}</bdi>') for market, product, amount in SPAIN_QUOTES]
-    gr = [(esc(copy['open' if kind == 'Open shell' else 'closed']), '—', f'<bdi>€{esc(amount)}</bdi>')
+    es = [(esc(product), esc(market), price_with_usd(amount, 'EUR', ECB_MARKET_FIXING['spain']))
+          for market, product, amount in SPAIN_QUOTES]
+    gr = [(esc(copy['open' if kind == 'Open shell' else 'closed']), '—', price_with_usd(amount, 'EUR', ECB_MARKET_FIXING['greece']))
           for kind, _, amount in GREECE_QUOTES]
     fx_text = f'<p class="details">{esc(copy["fx"])} <a class="textlink" href="https://www.tgju.org/profile/price_dollar_rl/history">TGJU</a> · <bdi>1 USD = {fx_rate:,} {esc(copy["toman"])}</bdi></p>'
     sections = []
@@ -292,8 +330,9 @@ def latest_price_sections(copy=None, varieties=None, nizip_products=None):
         note = esc(copy['notes'][i])
         if key == 'iran':
             note = f'<time datetime="{latest_date}"><bdi>{latest_date}</bdi></time> · ' + note
+        local_fx = fx_text if key == 'iran' else ecb_fx_note(ECB_MARKET_FIXING[key], include_try=key == 'nizip')
         sections.append(block(key, heading, note,
-                              table([esc(h) for h in copy['headings']], rows, copy['titles'][i]) + (fx_text if key == 'iran' else ''), source))
+                              table([esc(h) for h in copy['headings']], rows, copy['titles'][i]) + local_fx, source))
     return ''.join(sections)
 
 def prices_page():
