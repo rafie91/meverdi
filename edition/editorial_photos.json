@@ -207,5 +207,24 @@
     "width": 900,
     "height": 586,
     "file": "editorial-photo-shell-versus-kernel.webp"
+  },
+  "receipt-guide": {
+    "page": "https://commons.wikimedia.org/wiki/File:Pile_of_pistachios.jpg",
+    "artist": "Alexas_Fotos",
+    "license": "CC0 1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "labels": {
+      "en": "Close-up of open-shell pistachios",
+      "fa": "نمای نزدیک پسته‌های خندان با پوست",
+      "de": "Nahaufnahme geöffneter Pistazien in der Schale",
+      "tr": "Açık kabuklu Antep fıstıklarının yakın görünümü",
+      "ar": "لقطة قريبة لحبّات فستق مفتوحة القشرة",
+      "ru": "Фисташки с открытой скорлупой крупным планом",
+      "zh": "开口带壳开心果的特写",
+      "it": "Primo piano di pistacchi dal guscio aperto"
+    },
+    "width": 900,
+    "height": 584,
+    "file": "editorial-photo-pistachio-receipt.webp"
   }
 }

@@ -17,7 +17,7 @@ class BuyerGuidesAndTradeTests(TestCase):
                     self.assertIn(f'href="{href}"', archive)
                     item = self.client.get(href)
                     self.assertContains(item, entry['title'])
-                    self.assertContains(item, 'editorial-photo yield-guide' if slug.startswith('shell-') else 'buyer-illustration receipt-guide')
+                    self.assertContains(item, 'editorial-photo yield-guide' if slug.startswith('shell-') else 'editorial-photo receipt-guide')
         russian = self.client.get('/ru/prices/').content.decode()
         self.assertNotIn('id="price-buyer-title"', russian)
 

@@ -54,3 +54,16 @@ class EditorialSeriesTests(TestCase):
                 self.assertIn(photo['labels'][lang], body)
                 self.assertIn(photo['page'], body)
                 self.assertNotIn('buyer-illustration yield-guide', body)
+
+    def test_stale_pistachio_guide_uses_real_cover(self):
+        photo = EDITORIAL_PHOTOS['receipt-guide']
+        for lang in ('en', 'fa', 'de', 'tr'):
+            with self.subTest(lang=lang):
+                url = localized_url(lang, '/articles/stale-pistachios-goods-receipt/')
+                response = self.client.get(url)
+                self.assertEqual(response.status_code, 200)
+                body = unescape(response.content.decode())
+                self.assertIn(f'src="/assets/{photo["file"]}"', body)
+                self.assertIn(photo['labels'][lang], body)
+                self.assertIn(photo['page'], body)
+                self.assertNotIn('buyer-illustration receipt-guide', body)
