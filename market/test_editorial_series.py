@@ -7,17 +7,19 @@ from edition.editorial_photos import EDITORIAL_PHOTOS
 
 @override_settings(PUBLIC_INDEXING=True)
 class EditorialSeriesTests(TestCase):
-    def test_ten_real_photographs_with_all_locale_editions(self):
-        self.assertEqual(len(SERIES_SLUGS), 10)
-        self.assertEqual(len(set(SERIES_SLUGS)), 10)
-        self.assertEqual(len(set(SERIES_PICTURES.values())), 10)
-        self.assertEqual(len({EDITORIAL_PHOTOS[key]['file'] for key in SERIES_PICTURES.values()}), 10)
-        self.assertEqual(len({EDITORIAL_PHOTOS[key]['page'] for key in SERIES_PICTURES.values()}), 10)
+    def test_unique_real_photographs_with_all_locale_editions(self):
+        self.assertEqual(len(SERIES_SLUGS), 12)
+        self.assertEqual(len(set(SERIES_SLUGS)), 12)
+        self.assertEqual(len(set(SERIES_PICTURES.values())), 12)
+        self.assertEqual(len({EDITORIAL_PHOTOS[key]['file'] for key in SERIES_PICTURES.values()}), 12)
+        self.assertEqual(len({EDITORIAL_PHOTOS[key]['page'] for key in SERIES_PICTURES.values()}), 12)
         for photo in EDITORIAL_PHOTOS.values():
             response = self.client.get('/assets/' + photo['file'])
             self.assertEqual(response.status_code, 200)
             self.assertTrue(response['Content-Type'].startswith('image/'))
             response.close()
+        self.assertIn('eu-bulk-pistachio-import-requirements', SERIES_SLUGS)
+        self.assertIn('compare-pistachio-export-grades', SERIES_SLUGS)
         sitemap = self.client.get('/sitemap.xml').content.decode()
         for lang in LANGUAGES:
             archive = self.client.get(localized_url(lang, '/articles/')).content.decode()

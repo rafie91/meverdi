@@ -11,19 +11,21 @@ SERIES_TEXT = {lang: {} for lang in LANGUAGES}
 SERIES_REFS = {}
 SERIES_SLUGS = tuple(row['slug'] for row in STORIES)
 SERIES_TOPICS = {}
+SERIES_DATES = {}
 SERIES_REF_KEYS = {}
 SERIES_PICTURES = {}
 
 for row in STORIES:
     slug = row['slug']
     SERIES_TOPICS[slug] = row['topic']
+    SERIES_DATES[slug] = row.get('date', SERIES_DATE)
     SERIES_PICTURES[slug] = 'editorial-' + row['theme']
     keys = []
     for i, source in enumerate(row['sources'], 1):
         url = source['url']
         assert urlsplit(url).scheme == 'https' and urlsplit(url).hostname
         key = f'series-{slug}-{i}'
-        SERIES_REFS[key] = (source['label'], 'Article reference', SERIES_DATE, url)
+        SERIES_REFS[key] = (source['label'], 'Article reference', SERIES_DATES[slug], url)
         keys.append(key)
     SERIES_REF_KEYS[slug] = keys
     for lang in LANGUAGES:

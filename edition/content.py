@@ -121,8 +121,8 @@ for _guide, (_art, _sources) in BUYER_GUIDE_SOURCES.items():
     _copy = BUYER_GUIDE_TEXT['en'][_guide]
     article(_guide,'Global','Market guides',_art,_copy['title'],_copy['deck'],_copy['copy'],_sources)
 
-from .editorial_series import SERIES_DATE, SERIES_PICTURES, SERIES_REF_KEYS, SERIES_TEXT, SERIES_TOPICS
+from .editorial_series import SERIES_DATES, SERIES_PICTURES, SERIES_REF_KEYS, SERIES_TEXT, SERIES_TOPICS
 for _slug, _entry in SERIES_TEXT['en'].items():
     article(_slug, 'Global', SERIES_TOPICS[_slug], SERIES_PICTURES[_slug],
             _entry['title'], _entry['deck'], _entry['copy'], ' '.join(SERIES_REF_KEYS[_slug]))
-    ARTICLES[-1]['date'] = SERIES_DATE
+    ARTICLES[-1]['date'] = SERIES_DATES[_slug]

@@ -2,6 +2,406 @@
   "date": "2026-12-19",
   "stories": [
     {
+      "slug": "eu-bulk-pistachio-import-requirements",
+      "topic": "Market guides",
+      "sources": [
+        {
+          "label": "EUR-Lex · Implementing Regulation (EU) 2019/1793, with amendments and consolidated versions",
+          "url": "https://eur-lex.europa.eu/legal-content/EN/ALL/?uri=CELEX%3A32019R1793"
+        },
+        {
+          "label": "EUR-Lex · Regulation (EU) 2023/915, Annex I maximum contaminant levels",
+          "url": "https://eur-lex.europa.eu/legal-content/EN/ALL/?uri=CELEX%3A32023R0915"
+        },
+        {
+          "label": "European Commission · TRACES and the CHED-D workflow",
+          "url": "https://food.ec.europa.eu/horizontal-topics/traces/modules_en"
+        },
+        {
+          "label": "European Commission · Designated border control posts and control points",
+          "url": "https://food.ec.europa.eu/horizontal-topics/official-controls-and-enforcement/imported-products/contact-details-bcps-and-cps-food-and-feed-non-animal-origin_en"
+        }
+      ],
+      "locales": {
+        "en": {
+          "title": "Importing bulk pistachios into the EU: a pre-shipment checklist",
+          "deck": "Work out which border controls and documents apply to the actual consignment before booking transport.",
+          "sections": [
+            [
+              "Identify the shipment before checking the rules",
+              "Give your EU importer or broker the country of origin and the country of dispatch, the product description, and the intended use. Distinguish in-shell nuts, kernels, paste and mixtures: related products may have different EU Combined Nomenclature (CN) codes. Say whether the pistachios are already intended for the final consumer or use as a food ingredient, or are genuinely destined for sorting or other physical treatment first."
+            ],
+            [
+              "Match the product to the current EUR-Lex annexes",
+              "Open Implementing Regulation (EU) 2019/1793 in EUR-Lex, select the latest consolidated text, and review the latest applicable amendments and their dates. Match origin, product description and CN code, including any narrower “ex” entry and footnotes. Annex I lists products subject to a temporary increase in official controls; Annex II lists products subject to special conditions. Also check whether any suspension applies. Do not carry a previous shipment’s inspection frequency or paperwork over to a new origin or product."
+            ],
+            [
+              "For Annex II, agree who prepares and verifies the records",
+              "For a consignment covered by Annex II, arrange the required sampling and analysis results and the official certificate under Articles 10 and 11. A routine supplier CoA does not replace the official certificate or prescribed analysis. For consignments subject to these controls, have the EU operator responsible for the shipment confirm entry routing and pre-notify in TRACES using CHED-D. The authority makes the border decision, not the broker or laboratory."
+            ],
+            [
+              "Keep contaminant limits separate from border routing",
+              "Check the applicable aflatoxin category in Annex I of Regulation (EU) 2023/915, including its conditions for nuts destined for genuine further treatment. Ask your broker and the competent authority to confirm the route and document set before dispatch."
+            ]
+          ]
+        },
+        "fa": {
+          "title": "واردات عمدۀ پسته به اتحادیه اروپا: چک‌لیست پیش از ارسال",
+          "deck": "پیش از رزرو حمل، مشخص کنید برای همان محموله چه کنترل‌های مرزی و مدارکی لازم است.",
+          "sections": [
+            [
+              "اول مشخصات محموله را روشن کنید",
+              "کشور مبدأ، کشور ارسال، شرح کالا و کاربرد نهایی را به واردکننده یا کارگزار گمرکی در اتحادیه اروپا بدهید. پستۀ با پوست، مغز، خمیر و مخلوط‌های حاوی پسته را از هم تفکیک کنید؛ ممکن است کدهای متفاوتی در نام‌گذاری ترکیبی اتحادیه اروپا (CN) داشته باشند. مشخص کنید کالا برای عرضه به مصرف‌کنندۀ نهایی یا مصرف به‌عنوان مادۀ اولیه آماده است یا واقعاً پیش از آن سورت یا فرآوری فیزیکی دیگری می‌شود."
+            ],
+            [
+              "کالا را با پیوست‌های جاری در EUR-Lex تطبیق دهید",
+              "مقررات اجرایی اتحادیه اروپا ۲۰۱۹/۱۷۹۳ را در EUR-Lex باز کنید. تازه‌ترین متن تلفیقی، اصلاحیه‌های قابل‌اجرا و تاریخ اجرای آنها را بررسی کنید. مبدأ، شرح کالا و کد CN، از جمله موارد محدودتر با علامت «ex» و پانوشت‌ها، باید تطبیق داشته باشند. پیوست I افزایش موقت کنترل‌های رسمی و پیوست II شرایط ویژه را مشخص می‌کند. هرگونه تعلیق واردات را هم بررسی کنید. دفعات بازرسی یا مدارک محمولۀ قبلی را به کالای دیگر یا مبدأ جدید تعمیم ندهید."
+            ],
+            [
+              "برای پیوست II مسئولیت مدارک را پیش از بارگیری مشخص کنید",
+              "برای محموله‌های مشمول پیوست II، نتایج لازم نمونه‌برداری و آزمایش و گواهی رسمی طبق مواد ۱۰ و ۱۱ را فراهم کنید. گواهی تحلیل معمولی تأمین‌کننده جای گواهی رسمی یا آزمایش مقرر را نمی‌گیرد. مسئول محموله در اتحادیه اروپا باید در موارد مشمول، مسیر ورود را بررسی و ورود را از پیش در TRACES با فرم CHED-D اعلام کند. تصمیم ورود با مرجع مرزی است، نه کارگزار یا آزمایشگاه."
+            ],
+            [
+              "حد مجاز آفلاتوکسین را جداگانه بررسی کنید",
+              "ردۀ آفلاتوکسین مربوط به کالا را در پیوست I مقررات ۲۰۲۳/۹۱۵، از جمله شرایط سورت یا فرآوری فیزیکی واقعی، بررسی کنید. پیش از ارسال، مسیر و فهرست مدارک را با کارگزار و مرجع صلاحیت‌دار نهایی کنید."
+            ]
+          ]
+        },
+        "tr": {
+          "title": "AB’ye dökme Antep fıstığı ithalatı: sevkiyat öncesi kontrol listesi",
+          "deck": "Taşımayı ayarlamadan önce, sevkiyatın tabi olduğu sınır kontrollerini ve belgeleri belirleyin.",
+          "sections": [
+            [
+              "Önce sevkiyatı tanımlayın",
+              "AB’deki ithalatçınıza veya gümrük müşavirinize menşe ülkeyi, sevk ülkesini, ürünün tanımını ve kullanım amacını bildirin. Kabuklu fıstık, iç fıstık, fıstık ezmesi ve karışımlar farklı AB Kombine Nomanklatür (CN) kodlarına girebilir. Ürünün nihai tüketiciye veya gıda bileşeni olarak kullanıma hazır olup olmadığını, yoksa önce gerçekten ayıklama ya da başka bir fiziksel işleme tabi tutulacağını belirtin."
+            ],
+            [
+              "Ürünü EUR-Lex’teki güncel eklerle eşleştirin",
+              "EUR-Lex’te (AB) 2019/1793 sayılı Uygulama Tüzüğü’nün en güncel konsolide metnini ve uygulanabilir değişikliklerin tarihlerini kontrol edin. Menşeyi, tanımı, CN kodunu, kapsamı daraltan «ex» ibaresini ve dipnotları birlikte değerlendirin. Ek I, resmî kontrolleri geçici olarak artırılan ürünleri; Ek II ise özel koşullara tabi ürünleri listeler. İthalatın askıya alınıp alınmadığını da kontrol edin. Önceki sevkiyatın kontrol sıklığını veya evrakını yeni ürüne ya da menşeye otomatik olarak uygulamayın."
+            ],
+            [
+              "Ek II kapsamındaki belgeler için sorumlulukları belirleyin",
+              "Ek II kapsamındaki sevkiyat için 10. ve 11. maddelerde gereken numune alma ve analiz sonuçları ile resmî sertifikayı hazırlatın. Tedarikçinin rutin analiz sertifikası resmî belge veya öngörülen analiz yerine geçmez. Bu kontrollere tabi gönderilerde, AB’de sevkiyattan sorumlu işletmeci giriş güzergâhını doğrulamalı ve TRACES’te CHED-D ile ön bildirim yapmalıdır. Sınırdaki kararı müşavir veya laboratuvar değil, yetkili makam verir."
+            ],
+            [
+              "Aflatoksin sınırını ayrıca kontrol edin",
+              "(AB) 2023/915 sayılı Tüzük’ün Ek I’inde doğru aflatoksin kategorisini ve gerçekten fiziksel işlem görecek fıstıklar için öngörülen şartları inceleyin. Sevkten önce güzergâhı ve gerekli belgeleri gümrük müşaviriniz ve yetkili makamla teyit edin."
+            ]
+          ]
+        },
+        "ar": {
+          "title": "استيراد الفستق بالجملة إلى الاتحاد الأوروبي: قائمة تحقق قبل الشحن",
+          "deck": "حدّد الرقابة الحدودية والوثائق المطلوبة للشحنة الفعلية قبل حجز النقل.",
+          "sections": [
+            [
+              "حدّد بيانات الشحنة أولًا",
+              "زوّد المستورد أو المخلص الجمركي في الاتحاد الأوروبي ببلد المنشأ وبلد الإرسال ووصف المنتج والغرض من استخدامه. ميّز بين الفستق بقشره واللبّ والمعجون والخلطات، فقد تختلف رموز التصنيف الجمركي الأوروبي الموحّد (CN). وضّح ما إذا كان الفستق سيُطرح للمستهلك النهائي أو يُستخدم مكوّنًا غذائيًا، أم سيخضع بالفعل للفرز أو لمعالجة فيزيائية أخرى قبل ذلك."
+            ],
+            [
+              "طابق المنتج مع الملاحق السارية في EUR-Lex",
+              "افتح اللائحة التنفيذية (الاتحاد الأوروبي) 2019/1793 في EUR-Lex، واطّلع على أحدث نص موحّد والتعديلات الواجبة التطبيق وتواريخها. طابق بلد المنشأ ووصف المنتج ورمز CN، بما في ذلك البنود الأضيق المسبوقة بـ«ex» والحواشي. يتناول الملحق الأول الزيادة المؤقتة في الرقابة الرسمية، ويحدّد الملحق الثاني السلع الخاضعة لشروط خاصة. تحقّق أيضًا من وجود أي تعليق للاستيراد. لا تفترض أن وتيرة الفحص أو أوراق شحنة سابقة تنطبق على منشأ أو منتج جديد."
+            ],
+            [
+              "حدّد المسؤول عن مستندات الملحق الثاني",
+              "بالنسبة للشحنات المشمولة بالملحق الثاني، رتّب الحصول على نتائج أخذ العينات والتحليل المطلوبة والشهادة الرسمية وفق المادتين 10 و11. شهادة التحليل المعتادة من المورد لا تغني عن الشهادة الرسمية أو التحليل المحدد. وعلى المشغّل المسؤول في الاتحاد الأوروبي التأكد من مسار دخول الشحنات الخاضعة لهذه الرقابة والإخطار المسبق بها عبر TRACES باستخدام CHED-D. قرار الدخول من اختصاص السلطات الحدودية."
+            ],
+            [
+              "افصل حدود الأفلاتوكسين عن مسار الدخول",
+              "راجع فئة الأفلاتوكسين المعنية في الملحق الأول للائحة (الاتحاد الأوروبي) 2023/915، مع مراعاة شروط الفستق المخصص فعليًا للفرز أو لمعالجة فيزيائية أخرى. وأكّد مسار الدخول ومجموعة الوثائق مع المخلص والجهة المختصة قبل الإرسال."
+            ]
+          ]
+        },
+        "zh": {
+          "title": "散装开心果进口欧盟：装运前核对清单",
+          "deck": "订舱前，先按实际货批确认适用的边境检查和文件要求。",
+          "sections": [
+            [
+              "先明确货批信息",
+              "向欧盟进口商或报关代理说明原产国、发运国、商品描述和预定用途。区分带壳开心果、果仁、开心果酱和含开心果的混合制品，因为它们可能使用不同的欧盟综合商品目录（CN）编码。明确产品是否直接供应最终消费者或作为食品配料使用，还是确实要先进行分选或其他物理处理。"
+            ],
+            [
+              "在 EUR-Lex 核对现行附件",
+              "在 EUR-Lex 打开欧盟实施条例 2019/1793，查看最新合并文本，以及适用修订和生效日期。逐项比对原产地、货品描述和 CN 编码，并留意以“ex”标示的较窄范围及脚注。附件 I 涉及暂时加强官方检查的产品；附件 II 列出适用特别条件的产品。还应核查有无暂停进口的规定。不要将上一批货的抽检频率或单据要求套用到不同原产地或不同产品。"
+            ],
+            [
+              "落实附件 II 所需文件的责任",
+              "若货批属于附件 II，按第 10 和第 11 条落实规定的抽样与分析结果及官方证书。供应商提供的常规分析证书不能替代官方证书或规定的分析。对于受上述检查的货批，由欧盟境内负责该批货物的经营者确认入境路线，并通过 TRACES 提交 CHED-D 预先通报。边境放行决定由主管机关作出。"
+            ],
+            [
+              "单独核对黄曲霉毒素限量",
+              "查阅欧盟条例 2023/915 附件 I，核对相应的黄曲霉毒素类别，包括确实要接受后续物理处理的开心果所适用的条件。发货前，请报关代理及主管机关确认入境路线和完整单据。"
+            ]
+          ]
+        },
+        "de": {
+          "title": "Pistazien in Großgebinden in die EU einführen: Checkliste vor dem Versand",
+          "deck": "Klären Sie vor der Transportbuchung, welche Grenzkontrollen und Unterlagen für die konkrete Sendung gelten.",
+          "sections": [
+            [
+              "Zuerst die Sendung eindeutig beschreiben",
+              "Teilen Sie dem EU-Importeur oder Zollvertreter das Ursprungsland, das Versandland, die Warenbeschreibung und den Verwendungszweck mit. Pistazien in Schale, Kerne, Paste und Mischungen können unterschiedliche Codes der Kombinierten Nomenklatur (KN) haben. Geben Sie an, ob die Ware für Endverbraucher oder als Lebensmittelzutat vorgesehen ist oder tatsächlich erst sortiert oder anderweitig physikalisch behandelt wird."
+            ],
+            [
+              "Die Ware mit den geltenden Anhängen in EUR-Lex abgleichen",
+              "Öffnen Sie die Durchführungsverordnung (EU) 2019/1793 in EUR-Lex. Prüfen Sie die neueste konsolidierte Fassung und die anwendbaren Änderungen mit ihren Geltungsdaten. Gleichen Sie Ursprung, Warenbeschreibung und KN-Code ab, einschließlich enger gefasster „ex“-Positionen und Fußnoten. Anhang I betrifft vorübergehend verstärkte amtliche Kontrollen; Anhang II enthält Erzeugnisse, für die besondere Bedingungen gelten. Prüfen Sie auch etwaige Aussetzungen. Übertragen Sie Kontrollhäufigkeit und Unterlagen früherer Sendungen nicht ungeprüft auf andere Waren oder Ursprungsländer."
+            ],
+            [
+              "Bei Anhang II Zuständigkeiten für die Nachweise klären",
+              "Veranlassen Sie für erfasste Sendungen die erforderlichen Probenahme- und Analyseergebnisse und die amtliche Bescheinigung nach Artikel 10 und 11. Ein routinemäßiges Analysenzertifikat des Lieferanten ersetzt weder die amtliche Bescheinigung noch die vorgeschriebene Analyse. Bei kontrollpflichtigen Sendungen prüft der zuständige EU-Unternehmer den Einfuhrweg und meldet die Sendung in TRACES mit dem GGED-D vorab an. Über die Einfuhr entscheidet die Grenzbehörde."
+            ],
+            [
+              "Aflatoxin-Höchstgehalte getrennt prüfen",
+              "Prüfen Sie in Anhang I der Verordnung (EU) 2023/915 die zutreffende Aflatoxin-Kategorie, einschließlich der Bedingungen für Pistazien, die tatsächlich noch physikalisch behandelt werden. Lassen Sie Einfuhrweg und Unterlagen vor dem Versand vom Zollvertreter und der zuständigen Behörde bestätigen."
+            ]
+          ]
+        },
+        "it": {
+          "title": "Importare pistacchi sfusi nell’UE: controlli prima della spedizione",
+          "deck": "Prima di prenotare il trasporto, verifica quali controlli di frontiera e quali documenti si applicano alla partita effettiva.",
+          "sections": [
+            [
+              "Identifica la partita",
+              "Indica all’importatore o al rappresentante doganale nell’UE il paese di origine, il paese di spedizione, la descrizione della merce e la destinazione d’uso. Distingui pistacchi con guscio, sgusciati, pasta e miscele: possono avere codici diversi della nomenclatura combinata (NC). Precisa se sono destinati al consumatore finale o a essere usati come ingrediente, oppure se saranno effettivamente sottoposti prima a cernita o ad altro trattamento fisico."
+            ],
+            [
+              "Verifica gli allegati vigenti su EUR-Lex",
+              "Apri il regolamento di esecuzione (UE) 2019/1793 su EUR-Lex. Consulta l’ultimo testo consolidato e controlla le modifiche applicabili e le relative date. Abbina origine, descrizione e codice NC, incluse le voci più ristrette precedute da «ex» e le note. L’allegato I riguarda l’aumento temporaneo dei controlli ufficiali; l’allegato II elenca i prodotti soggetti a condizioni particolari. Controlla anche eventuali sospensioni. Non applicare automaticamente a un prodotto o a un’origine diversi la frequenza dei controlli o i documenti di una spedizione precedente."
+            ],
+            [
+              "Per l’allegato II assegna le responsabilità documentali",
+              "Per le partite coperte dall’allegato II, predisponi i risultati richiesti del campionamento e delle analisi e il certificato ufficiale di cui agli articoli 10 e 11. Un certificato di analisi ordinario del fornitore non sostituisce il certificato ufficiale né le analisi prescritte. Per le partite soggette a questi controlli, l’operatore responsabile nell’UE verifica il percorso d’ingresso e invia la notifica preventiva in TRACES con il DSCE-D. La decisione spetta all’autorità di frontiera."
+            ],
+            [
+              "Verifica separatamente i limiti per le aflatossine",
+              "Consulta l’allegato I del regolamento (UE) 2023/915 per la categoria di aflatossine pertinente, comprese le condizioni per i pistacchi realmente destinati a un ulteriore trattamento fisico. Prima di spedire, conferma percorso e documenti con il rappresentante doganale e l’autorità competente."
+            ]
+          ]
+        },
+        "ru": {
+          "title": "Ввоз фисташек оптом в ЕС: что проверить до отправки",
+          "deck": "До бронирования перевозки уточните, какие пограничные проверки и документы требуются для конкретной партии.",
+          "sections": [
+            [
+              "Сначала опишите партию",
+              "Сообщите импортёру или таможенному представителю в ЕС страну происхождения, страну отправления, описание товара и его назначение. Фисташки в скорлупе, ядра, паста и смеси могут иметь разные коды Комбинированной номенклатуры ЕС (CN). Уточните, предназначен ли продукт для конечного потребителя или использования в качестве пищевого ингредиента либо он действительно сначала пройдёт сортировку или иную физическую обработку."
+            ],
+            [
+              "Проверьте действующие приложения в EUR-Lex",
+              "Откройте Исполнительный регламент (ЕС) 2019/1793 на EUR-Lex. Проверьте последнюю консолидированную редакцию, применимые поправки и даты их вступления в силу. Сопоставьте страну происхождения, описание и код CN, учитывая сноски и позиции с «ex», которые охватывают не весь код. В приложении I перечислены товары с временно усиленным официальным контролем, в приложении II — товары с особыми условиями ввоза. Проверьте, нет ли приостановления ввоза. Частота проверок и документы прошлой партии не обязательно подходят для нового товара или происхождения."
+            ],
+            [
+              "Для приложения II согласуйте, кто оформляет документы",
+              "Для партий из приложения II подготовьте требуемые результаты отбора проб и анализов, а также официальный сертификат по статьям 10 и 11. Обычный сертификат анализа поставщика не заменяет официальный сертификат или предписанный анализ. Для партий, подпадающих под такой контроль, ответственный оператор в ЕС уточняет пункт ввоза и направляет предварительное уведомление через TRACES с использованием CHED-D. Решение на границе принимает компетентный орган."
+            ],
+            [
+              "Проверьте пределы афлатоксинов отдельно",
+              "В приложении I Регламента (ЕС) 2023/915 определите применимую категорию, включая условия для фисташек, действительно предназначенных для дальнейшей физической обработки. До отправки подтвердите маршрут и комплект документов с таможенным представителем и компетентным органом."
+            ]
+          ]
+        }
+      },
+      "theme": "eu-imports",
+      "date": "2026-12-20"
+    },
+    {
+      "slug": "compare-pistachio-export-grades",
+      "topic": "Quality",
+      "sources": [
+        {
+          "label": "USDA AMS — Pistachios in the Shell Grades and Standards",
+          "url": "https://www.ams.usda.gov/grades-standards/pistachios-shell-grades-and-standards"
+        },
+        {
+          "label": "USDA AMS — Shelled Pistachio Nut Grades and Standards",
+          "url": "https://www.ams.usda.gov/grades-standards/shelled-pistachio-nut-grades-and-standards"
+        },
+        {
+          "label": "UNECE — Dry and Dried Produce Standards (DDP-09 and DDP-10)",
+          "url": "https://unece.org/trade/wp7/DDP-Standards"
+        }
+      ],
+      "locales": {
+        "en": {
+          "title": "How to compare pistachio grades in export quotes",
+          "deck": "Separate variety, size and grade, then turn the grade label into an acceptance rule your supplier can show on a specific lot.",
+          "sections": [
+            [
+              "Start with the form, not the grade",
+              "Write down what is being quoted: in-shell pistachios or shelled kernels, and raw or roasted. For in-shell product, specify whether natural splits, artificially opened shells or closed shells are acceptable. For kernels, specify whole kernels, halves or pieces and whether the skin remains. USDA maintains separate standards for in-shell and shelled pistachios. UNECE lists DDP-09 for in-shell nuts and DDP-10 for kernels and peeled kernels. A grade name from one table does not transfer to another."
+            ],
+            [
+              "Translate the label into measurable terms",
+              "Ask what a description such as “Grade 1” means: a named standard and edition, or the supplier’s own specification? Ask for the applicable size unit and method. For a count-based size, record the sample weight used for the count. Names such as Akbari or Kerman identify varieties, not quality grades. A large nut can still fall outside the agreed defect limits."
+            ],
+            [
+              "Make the lot inspection match the quote",
+              "Put the lot code, sampling method, measurement basis and acceptance limits on the specification. For in-shell lots, agree how the inspector reports closed shells, empty shells and visible shell defects, and how kernels will be checked after opening the sample. For kernels, record whole and broken fractions and check for shell fragments, foreign material and other agreed defects. Specify whether results are measured by count or weight; do not compare one basis with the other."
+            ],
+            [
+              "Keep trade grade and border requirements separate",
+              "The grade answers whether the lot matches the agreed commercial specification. It does not replace destination requirements or lot-specific food-safety evidence. Ask for inspection results tied to the lot on offer and verify any required documentation and tests separately before shipment."
+            ]
+          ]
+        },
+        "fa": {
+          "title": "چطور درجه‌بندی پسته را در پیشنهادهای صادراتی مقایسه کنیم؟",
+          "deck": "رقم، اندازه و درجه را از هم جدا کنید؛ بعد عنوان درجه را به معیاری تبدیل کنید که روی همان محموله قابل بررسی باشد.",
+          "sections": [
+            [
+              "اول شکل محصول را مشخص کنید، نه درجه",
+              "بنویسید پیشنهاد برای پسته با پوست سخت است یا مغز، و محصول خام است یا برشته. برای پستهٔ با پوست مشخص کنید خندان طبیعی، بازشده به روش مکانیکی یا دهان‌بسته قابل قبول است یا نه. برای مغز، کامل، نیمه یا خردشده بودن و وضعیت پوست نازک را بنویسید. وزارت کشاورزی آمریکا برای پستهٔ با پوست و مغز دو استاندارد جدا دارد. در فهرست UNECE، کد DDP-09 برای پستهٔ با پوست و DDP-10 برای مغز پسته و مغز پوست‌گرفته است. عنوان درجه را نمی‌شود از یک جدول به جدول دیگر منتقل کرد."
+            ],
+            [
+              "عنوان درجه را به معیار قابل اندازه‌گیری تبدیل کنید",
+              "بپرسید «درجه یک» یعنی کدام استاندارد و ویرایش، یا مشخصات داخلی خود فروشنده؟ واحد و روش تعیین اندازه را بخواهید. اگر اندازه با شمارش تعیین می‌شود، وزن نمونه‌ای را که دانه‌ها در آن شمرده شده‌اند ثبت کنید. اکبری و کرمان نام رقم‌اند، نه درجهٔ کیفی. یک دانهٔ درشت هم ممکن است خارج از حدود توافق‌شدهٔ عیب باشد."
+            ],
+            [
+              "بازرسی محموله را با پیشنهاد هماهنگ کنید",
+              "شناسهٔ بچ، روش نمونه‌گیری، مبنای اندازه‌گیری و حدود پذیرش را در مشخصات سفارش درج کنید. برای پستهٔ با پوست توافق کنید دانه‌های دهان‌بسته، پوک و عیب‌های ظاهری پوست چگونه گزارش شوند و مغزها بعد از باز کردن نمونه چطور بررسی شوند. برای مغز، سهم دانه‌های کامل و شکسته و وجود خرده‌پوست، مواد خارجی و سایر عیب‌های توافق‌شده را ثبت کنید. نتیجه بر مبنای تعداد است یا وزن؟ این دو را مستقیم مقایسه نکنید."
+            ],
+            [
+              "درجهٔ تجاری را با الزامات ورود کالا یکی نگیرید",
+              "درجه نشان می‌دهد بار با مشخصات تجاری توافق‌شده جور است یا نه. جای الزامات مقصد یا مدارک ایمنی غذایی همان بچ را نمی‌گیرد. نتیجهٔ بازرسی را برای همان بچِ پیشنهادی بخواهید و مدارک و آزمون‌های لازم را جداگانه، قبل از حمل، بررسی کنید."
+            ]
+          ]
+        },
+        "tr": {
+          "title": "İhracat tekliflerinde Antep fıstığı kalite sınıfları nasıl karşılaştırılır?",
+          "deck": "Çeşidi, boyutu ve kalite sınıfını ayırın; sınıfı, tedarikçinin teklif edilen partide gösterebileceği bir kabul ölçütüne dönüştürün.",
+          "sections": [
+            [
+              "Önce ürün biçimini netleştirin",
+              "Teklifin kabuklu Antep fıstığı mı yoksa iç fıstık mı olduğunu, ürünün çiğ mi kavrulmuş mu olduğunu yazın. Kabukluda doğal çatlak, yapay olarak açılmış veya kapalı kabukların hangilerinin kabul edildiğini belirtin. İç fıstıkta bütün, yarım veya parça olmasını ve ince zarın kalıp kalmayacağını tanımlayın. USDA kabuklu ve iç fıstık için ayrı standartlar yayımlar. UNECE listesinde DDP-09 kabuklu fıstığa, DDP-10 ise iç fıstığa ve zarı soyulmuş iç fıstığa karşılık gelir. Bir tablodaki sınıf adı başka bir tabloya doğrudan aktarılamaz."
+            ],
+            [
+              "Sınıf adını ölçülebilir ölçütlere çevirin",
+              "“Birinci sınıf” ifadesi hangi standardı ve sürümü gösteriyor, yoksa tedarikçinin kendi şartnamesi mi? Kullanılan boyut birimini ve yöntemini isteyin. Boyut tane sayısıyla belirleniyorsa sayımın yapıldığı numunenin ağırlığını kaydedin. Akbari veya Kerman birer çeşittir, kalite sınıfı değildir. Büyük taneler de kabul edilen kusur sınırlarını aşabilir."
+            ],
+            [
+              "Parti muayenesini teklifle eşleştirin",
+              "Parti kodunu, numune alma yöntemini, ölçüm esasını ve kabul sınırlarını şartnameye yazın. Kabuklu üründe kapalı ve boş kabukların ve gözle görülen kabuk kusurlarının nasıl kaydedileceğini, numune açıldığında içlerin nasıl inceleneceğini belirleyin. İç fıstıkta bütün ve kırık tanelerin oranını, kabuk parçalarını, yabancı maddeleri ve diğer mutabık kalınan kusurları kaydedin. Sonuç tane sayısına mı ağırlığa mı dayanıyor? Farklı esasları doğrudan karşılaştırmayın."
+            ],
+            [
+              "Ticari sınıfı ithalat şartlarından ayırın",
+              "Kalite sınıfı, partinin ticari şartnameyi karşılayıp karşılamadığını gösterir; varış ülkesinin şartlarının veya partiye özgü gıda güvenliği belgelerinin yerini tutmaz. Teklif edilen partiye bağlı muayene sonuçlarını isteyin; gerekli belgeleri ve testleri sevkiyat öncesi ayrıca doğrulayın."
+            ]
+          ]
+        },
+        "ar": {
+          "title": "كيف تقارن درجات جودة الفستق في عروض التصدير؟",
+          "deck": "افصل بين الصنف والحجم ودرجة الجودة، وحوّل اسم الدرجة إلى شرط قبول يمكن التحقق منه في التشغيلة المعروضة.",
+          "sections": [
+            [
+              "ابدأ بشكل المنتج لا باسم الدرجة",
+              "حدّد هل العرض لفستق بقشره الصلب أم للبّ الفستق، وهل المنتج نيّئ أم محمّص. للفستق بقشره، اتفق على قبول القشور المتفتحة طبيعياً أو المفتوحة اصطناعياً أو غير المتفتحة. وللبّ، حدّد إن كنت تريد حبّات كاملة أو أنصافاً أو قطعاً، وإن كان الغشاء الرقيق مطلوباً أو منزوعاً. لوزارة الزراعة الأمريكية معايير منفصلة للفستق بقشره وللبّه. وفي قائمة لجنة الأمم المتحدة الاقتصادية لأوروبا، يخصّ DDP-09 الفستق بقشره، ويخصّ DDP-10 اللبّ بما فيه اللبّ منزوع الغشاء. لا تنقل اسم الدرجة من جدول إلى آخر."
+            ],
+            [
+              "حوّل الاسم التجاري إلى شروط قابلة للقياس",
+              "اسأل ماذا تعني «الدرجة الأولى»: هل تشير إلى معيار محدد وإصدار معلوم أم إلى مواصفة خاصة بالمورّد؟ اطلب وحدة قياس الحجم وطريقة القياس. وإذا كان الحجم يحدّد بعدد الحبات، فدوّن وزن العيّنة التي جرى العدّ فيها. الأكبري وكرمان اسما صنفين، لا درجتا جودة. قد تكون الحبة كبيرة ومع ذلك لا تستوفي الحدود المتفق عليها للعيوب."
+            ],
+            [
+              "اربط فحص التشغيلة بالعرض",
+              "دوّن رمز التشغيلة وطريقة أخذ العيّنات وأساس القياس وحدود القبول في المواصفة. للفستق بقشره، اتفق على طريقة تسجيل القشور غير المتفتحة والحبات الفارغة وعيوب القشرة الظاهرة، وعلى كيفية فحص اللبّ بعد فتح العيّنة. وللبّ، سجّل نسب الحبات الكاملة والمكسورة وافحص شظايا القشر والمواد الغريبة والعيوب المتفق عليها. وضّح إن كانت النتائج بالعدد أم بالوزن؛ لا تقارن نتائج مبنية على أساسين مختلفين."
+            ],
+            [
+              "افصل الدرجة التجارية عن متطلبات الاستيراد",
+              "الدرجة تحدد مطابقة التشغيلة للمواصفة التجارية المتفق عليها، ولا تغني عن متطلبات بلد المقصد أو أدلة سلامة الغذاء الخاصة بالتشغيلة. اطلب نتائج فحص مرتبطة بالتشغيلة المعروضة، وتحقّق بصورة منفصلة من الوثائق والفحوص المطلوبة قبل الشحن."
+            ]
+          ]
+        },
+        "zh": {
+          "title": "如何比较开心果出口报价中的质量等级",
+          "deck": "把品种、规格和等级分开，再将等级名称变成可在拟供批次中查验的验收条件。",
+          "sections": [
+            [
+              "先确定产品形态，再谈等级",
+              "先写明报价针对带壳开心果还是果仁，以及产品是生的还是烘烤的。对于带壳产品，应明确是否接受自然开口、人工开口或不开口的坚果。对于果仁，应注明整仁、半仁或碎仁，以及是否保留种皮。美国农业部对带壳开心果和果仁分别制定标准。联合国欧洲经济委员会的 DDP-09 适用于带壳开心果，DDP-10 适用于开心果仁及去种皮果仁。不要把一个标准中的等级名称直接套到另一个标准。"
+            ],
+            [
+              "把等级名称换成可量化的指标",
+              "问清楚“一级”指的是哪一项标准、哪一版，还是供应商自己的规格。索要尺寸单位和测量方法。如果规格按颗数表示，记录计数所用的样品重量。Akbari 和 Kerman 是品种名，不是质量等级。个头大的坚果也可能不符合约定的缺陷限值。"
+            ],
+            [
+              "让批次验货与报价匹配",
+              "在规格文件中记录批号、抽样方法、计量依据和验收限值。对于带壳坚果，约定如何记录不开口果、空壳和外壳可见缺陷，以及开壳后如何检查种仁。对于果仁，记录整仁与碎仁的比例，并检查壳屑、外来物和双方约定的其他缺陷。验货结果应说明按颗数还是按重量统计，不要直接比较不同口径的结果。"
+            ],
+            [
+              "将商业等级与进口要求分开",
+              "商业等级说明该批货是否符合双方约定的采购规格，不能替代目的地的规定或批次对应的食品安全证据。向供应商索要与拟供批号一致的验货结果，并在发货前另行核实所需文件和检验。"
+            ]
+          ]
+        },
+        "de": {
+          "title": "Wie man Pistazien-Güteklassen in Exportangeboten vergleicht",
+          "deck": "Sorte, Größe und Güteklasse sind nicht dasselbe. Formulieren Sie aus der Klassenangabe ein prüfbares Abnahmekriterium für die angebotene Charge.",
+          "sections": [
+            [
+              "Zuerst die Produktform klären",
+              "Halten Sie fest, ob Pistazien in Schale oder Kerne angeboten werden und ob sie roh oder geröstet sind. Geben Sie bei Ware in Schale an, ob natürlich geöffnete, künstlich geöffnete oder geschlossene Schalen zulässig sind. Legen Sie bei Kernen fest, ob ganze Kerne, Hälften oder Stücke und Ware mit oder ohne Samenhaut gemeint sind. Das USDA verwendet getrennte Standards für Pistazien in Schale und für Kerne. Bei der UNECE steht DDP-09 für Ware in Schale und DDP-10 für Kerne mit oder ohne Samenhaut. Klassenbezeichnungen lassen sich nicht von einer Tabelle in die andere übertragen."
+            ],
+            [
+              "Die Klassenangabe messbar machen",
+              "Fragen Sie, auf welche Norm und Ausgabe sich „Klasse 1“ bezieht oder ob damit eine Lieferantenspezifikation gemeint ist. Verlangen Sie die Einheit und Methode der Größenbestimmung. Wird die Größe über die Stückzahl angegeben, dokumentieren Sie das Gewicht der ausgezählten Probe. Akbari und Kerman sind Sorten, keine Güteklassen. Auch eine große Pistazie kann außerhalb der vereinbarten Fehlertoleranzen liegen."
+            ],
+            [
+              "Die Chargenprüfung am Angebot ausrichten",
+              "Nehmen Sie Chargencode, Probenahme, Messgrundlage und Abnahmegrenzen in die Spezifikation auf. Legen Sie für Ware in Schale fest, wie geschlossene und leere Schalen sowie sichtbare Schalenfehler erfasst und wie die Kerne nach dem Öffnen der Probe geprüft werden. Erfassen Sie bei Kernen ganze und gebrochene Anteile sowie Schalenreste, Fremdstoffe und weitere vereinbarte Fehler. Halten Sie fest, ob Stück oder Gewicht die Grundlage sind; vergleichen Sie die beiden Grundlagen nicht direkt."
+            ],
+            [
+              "Güteklasse und Einfuhrvorgaben getrennt prüfen",
+              "Die Güteklasse sagt, ob eine Charge die vereinbarte Handelsspezifikation erfüllt. Sie ersetzt weder die Anforderungen des Zielmarkts noch chargenbezogene Nachweise zur Lebensmittelsicherheit. Fordern Sie die Prüfergebnisse für die angebotene Charge an und prüfen Sie erforderliche Unterlagen und Tests vor dem Versand gesondert."
+            ]
+          ]
+        },
+        "it": {
+          "title": "Come confrontare le classi di qualità dei pistacchi nelle offerte export",
+          "deck": "Distingui varietà, calibro e classe di qualità, poi trasforma la classe in un criterio di accettazione verificabile sul lotto offerto.",
+          "sections": [
+            [
+              "Definisci il prodotto prima della classe",
+              "Annota se l’offerta riguarda pistacchi in guscio o sgusciati e se sono crudi o tostati. Per quelli in guscio, specifica se accetti gusci aperti naturalmente, aperti artificialmente o chiusi. Per lo sgusciato indica se ti servono semi interi, metà o pezzi e se la pellicina deve rimanere. L’USDA pubblica standard distinti per pistacchi in guscio e sgusciati. L’UNECE elenca il DDP-09 per i pistacchi in guscio e il DDP-10 per gli sgusciati e per gli sgusciati pelati. La classe di una tabella non si trasferisce a un’altra."
+            ],
+            [
+              "Traduci la dicitura in misure",
+              "Chiedi se «prima scelta» si riferisce a uno standard e a un’edizione specifici o a una specifica interna del fornitore. Richiedi l’unità e il metodo di determinazione del calibro. Se il calibro è espresso come numero di semi, registra il peso del campione contato. Akbari e Kerman indicano varietà, non classi qualitative. Anche un pistacchio grande può non rientrare nelle tolleranze concordate per i difetti."
+            ],
+            [
+              "Ispeziona il lotto usando i criteri dell’offerta",
+              "Indica nella specifica il codice del lotto, il metodo di campionamento, il criterio di misura e i limiti di accettazione. Per i pistacchi in guscio, concorda come contare quelli chiusi e vuoti, rilevare i difetti visibili del guscio e controllare il seme dopo l’apertura. Per gli sgusciati, registra la quota di interi e spezzati e controlla frammenti di guscio, corpi estranei e altri difetti concordati. Stabilisci se i risultati sono per numero o per peso; non confrontare direttamente le due basi."
+            ],
+            [
+              "Separa la classe commerciale dagli obblighi di importazione",
+              "La classe indica se il lotto soddisfa la specifica commerciale pattuita. Non sostituisce i requisiti del mercato di destinazione né i riscontri di sicurezza alimentare riferiti al lotto. Chiedi i risultati dell’ispezione abbinati al lotto offerto e verifica separatamente i documenti e le prove richiesti prima della spedizione."
+            ]
+          ]
+        },
+        "ru": {
+          "title": "Как сравнивать классы качества фисташек в экспортных предложениях",
+          "deck": "Отделите сорт и калибр от класса качества и превратите название класса в критерий приёмки, который можно проверить на предлагаемой партии.",
+          "sections": [
+            [
+              "Начните с вида продукта, а не с класса",
+              "Запишите, предлагают ли фисташки в скорлупе или очищенные ядра, сырые или обжаренные. Для фисташек в скорлупе оговорите, допустима ли естественно раскрывшаяся, искусственно раскрытая или закрытая скорлупа. Для ядер уточните, нужны ли целые, половинки или кусочки и следует ли сохранить тонкую кожицу. USDA публикует отдельные стандарты для фисташек в скорлупе и ядер. В перечне ЕЭК ООН DDP-09 относится к фисташкам в скорлупе, а DDP-10 — к ядрам с кожицей и без неё. Названия классов из разных таблиц не взаимозаменяемы."
+            ],
+            [
+              "Замените название класса измеримыми условиями",
+              "Уточните, какая норма и редакция стоят за обозначением «первый класс» или речь идёт о собственной спецификации поставщика. Попросите указать единицу и метод измерения калибра. Если калибр определяют подсчётом, запишите массу образца, в котором считали орехи. Акбари и Керман — названия сортов, а не классов качества. Крупный орех может не уложиться в согласованные пределы по дефектам."
+            ],
+            [
+              "Привяжите проверку партии к предложению",
+              "Внесите в спецификацию код партии, способ отбора проб, основу измерения и пределы приёмки. Для фисташек в скорлупе согласуйте, как учитывают закрытые и пустые орехи, видимые дефекты скорлупы и как проверяют ядра после вскрытия пробы. Для ядер зафиксируйте долю целых и дроблёных, проверьте наличие фрагментов скорлупы, посторонних примесей и других согласованных дефектов. Уточните, приведены ли результаты по количеству или по массе; эти показатели нельзя сравнивать напрямую."
+            ],
+            [
+              "Отделяйте коммерческий класс от требований к ввозу",
+              "Класс показывает, соответствует ли партия согласованной коммерческой спецификации. Он не заменяет требования страны назначения и подтверждения безопасности конкретной партии. Запрашивайте результаты проверки именно предлагаемой партии и отдельно проверяйте обязательные документы и испытания до отгрузки."
+            ]
+          ]
+        }
+      },
+      "theme": "export-grades",
+      "date": "2026-12-20"
+    },
+    {
       "slug": "organic-pistachio-lot-traceability",
       "topic": "Organic",
       "sources": [

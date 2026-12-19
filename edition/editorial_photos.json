@@ -226,5 +226,43 @@
     "width": 900,
     "height": 584,
     "file": "editorial-photo-pistachio-receipt.webp"
+  },
+  "editorial-eu-imports": {
+    "page": "https://commons.wikimedia.org/wiki/File:American_boxes_palletised.jpg",
+    "artist": "SimónK",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "labels": {
+      "en": "Stacked cartons on a pallet in a warehouse",
+      "fa": "کارتن‌های چیده‌شده روی پالت در انبار",
+      "tr": "Depoda palet üzerine dizilmiş karton kutular",
+      "ar": "صناديق كرتونية مكدسة على منصة في مستودع",
+      "ru": "Картонные коробки на поддоне на складе",
+      "zh": "仓库里堆在托盘上的纸箱",
+      "de": "Auf einer Palette gestapelte Kartons im Lager",
+      "it": "Scatole di cartone impilate su un pallet in magazzino"
+    },
+    "width": 900,
+    "height": 599,
+    "file": "editorial-photo-eu-imports.webp"
+  },
+  "editorial-export-grades": {
+    "page": "https://commons.wikimedia.org/wiki/File:Close_up_of_Pistachio_Nuts_(16656177641).jpg",
+    "artist": "Willis Lam",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "labels": {
+      "en": "Pistachio kernel beside an open-shell pistachio",
+      "fa": "مغز پسته کنار یک پستهٔ خندان",
+      "tr": "Açık kabuklu Antep fıstığının yanında bir fıstık içi",
+      "ar": "لبّة فستق إلى جانب حبة بقشرة مفتوحة",
+      "ru": "Ядро фисташки рядом с орехом в раскрытой скорлупе",
+      "zh": "开心果仁与开口带壳开心果",
+      "de": "Pistazienkern neben einer Pistazie mit geöffneter Schale",
+      "it": "Un pistacchio sgusciato accanto a uno nel guscio aperto"
+    },
+    "width": 900,
+    "height": 675,
+    "file": "editorial-photo-export-grades.webp"
   }
 }
