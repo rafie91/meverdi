@@ -205,7 +205,7 @@ def customs(direction):
     for n in countries:
         if iran_estimated and n == 'Iran':
             matrix.append([
-                '<a href="#iran-exports">Iran</a><br><small>MEVERDI estimate</small>',
+                '<a href="#iran-exports">Iran</a>',
                 tonnes(kg24), tonnes(kg25), f'{iran_calendar_yoy:+.1f}%',
                 f'{usd24/1000:,.0f}', f'{usd25/1000:,.0f}', f'{iran_calendar_usd_kg:.1f}',
             ])
