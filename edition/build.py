@@ -189,20 +189,31 @@ def customs_csv():
     return f'<a href="/assets/{filename}" class="btn" download>Download customs data (CSV)</a>'
 def customs(direction):
     now=trade[direction+'full'];then=trade[direction+'24']
-    countries=sorted(set(now)|set(then),key=lambda n:-now.get(n,[0])[0])
+    countries = set(now) | set(then)
+    iran_estimated = direction == 'ex' and 'Iran' not in countries
+    (_, kg24, usd24), (_, kg25, usd25) = iran_calendar_estimate
+    if direction == 'ex':
+        if iran_estimated:
+            countries.add('Iran')
+        countries = sorted(
+            countries,
+            key=lambda n: (-(kg25 if iran_estimated and n == 'Iran' else (now.get(n, [None, None])[1] or 0)), n),
+        )
+    else:
+        countries = sorted(countries, key=lambda n: (-now.get(n, [0])[0], n))
     matrix=[]
     for n in countries:
-        v,q=now.get(n,[None,None]);w,r=then.get(n,[None,None])
-        matrix.append([regionlink(n),tonnes(r),tonnes(q),change(q,r),f'{w:,.2f}' if w else '—',f'{v:,.2f}' if v else '—',unit(v,q)])
-    if direction == 'ex' and 'Iran' not in countries:
-        (_, kg24, usd24), (_, kg25, usd25) = iran_calendar_estimate
-        matrix.append([
-            '<a href="#iran-exports">Iran</a><br><small>MEVERDI estimate</small>',
-            f'≈{tonnes(kg24)}', f'≈{tonnes(kg25)}', f'≈{iran_calendar_yoy:+.1f}%',
-            f'≈{usd24/1000:,.0f}', f'≈{usd25/1000:,.0f}', f'≈{iran_calendar_usd_kg:.1f}',
-        ])
+        if iran_estimated and n == 'Iran':
+            matrix.append([
+                '<a href="#iran-exports">Iran</a><br><small>MEVERDI estimate</small>',
+                tonnes(kg24), tonnes(kg25), f'{iran_calendar_yoy:+.1f}%',
+                f'{usd24/1000:,.0f}', f'{usd25/1000:,.0f}', f'{iran_calendar_usd_kg:.1f}',
+            ])
+        else:
+            v,q=now.get(n,[None,None]);w,r=then.get(n,[None,None])
+            matrix.append([regionlink(n),tonnes(r),tonnes(q),change(q,r),f'{w:,.2f}' if w else '—',f'{v:,.2f}' if v else '—',unit(v,q)])
     rendered = table(['Reporter','2024 t','2025 t','Weight YoY','2024 USD 000','2025 USD 000','2025 USD/kg'],matrix,'International trade')
-    if direction == 'ex' and 'Iran' not in countries:
+    if iran_estimated:
         rendered += ('<p class="details">Iran: 2024 and 2025 are Gregorian-year estimates, not official annual returns. Net weight sums in-shell and kernel shipments from IPA reports, with the December–January boundary month split by calendar days. Values apply the corresponding Iranian customs-period unit values by product form.</p>'
                      '<p class="details"><a href="https://www.iranpistachio.org/en/statistical-archive/previous-years">'
                      'Iran Pistachio Association</a></p>')
@@ -233,16 +244,16 @@ def iran_export_panel():
     product_share = sum(row[1] for row in reported[-2:]) / base_eq
     scenario_eq = [base_eq * ratio * 28/30 for ratio in [ratios[0], (ratios[1]+ratios[2])/2, ratios[-1]]]
     scenario_net = [eq * product_share for eq in scenario_eq]
-    def approximate(value):
-        return f'≈{round(value,-2):,.0f}'
+    def rounded_estimate(value):
+        return f'{round(value,-2):,.0f}'
     def interval(low, high):
         return f'{round(low,-2):,.0f}–{round(high,-2):,.0f}'
     data = [[f'<bdi>{period}</bdi>', f'{net:,}', f'{eq:,}', 'Reported (IPA)'] for period,net,eq in reported]
     net_total, eq_total = (sum(row[i] for row in reported) for i in [1,2])
     data += [
-        ['1405/09 · through day 28', approximate(scenario_net[1]), approximate(scenario_eq[1]), '<strong>Estimated (MEVERDI)</strong>'],
+        ['1405/09 · through day 28', rounded_estimate(scenario_net[1]), rounded_estimate(scenario_eq[1]), '<strong>Estimated (MEVERDI)</strong>'],
         ['Total · 11 reported months', f'{net_total:,}', f'{eq_total:,}', 'Reported (IPA)'],
-        ['Total · including estimate', approximate(net_total+scenario_net[1]), approximate(eq_total+scenario_eq[1]), 'Estimated (MEVERDI)'],
+        ['Total · including estimate', rounded_estimate(net_total+scenario_net[1]), rounded_estimate(eq_total+scenario_eq[1]), 'Estimated (MEVERDI)'],
     ]
     monthly = table(['Period (Solar Hijri)', 'Net weight (t)', 'In-shell equivalent (t)', 'Status'], data, 'Monthly shipments and estimate')
     sensitivity = table(['Period (Solar Hijri)', 'Net weight (t)', 'In-shell equivalent (t)'],
