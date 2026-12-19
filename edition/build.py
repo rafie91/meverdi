@@ -52,7 +52,7 @@ def navlinks(active):
 def regionlink(name):
     return f'<a href="/markets/{slug(name)}/">{name}</a>' if any(r[0]==name for r in regions) else esc(name)
 brand='<a href="/" class="brand" aria-label="MEVERDI home"><img width="39" height="44" src="/assets/mark.svg" alt="">MEVERDI</a>'
-ad='<a class="ad" href="/advertise/"><span class="adtag">Advertisement</span><b>Reach pistachio buyers</b><span class="adbtn">Advertise here</span></a>'
+ad='<a class="ad" href="https://aranikco.com/products/" rel="sponsored" data-promo="aranik"><span class="adtag">Advertisement</span><b>ARANIK · Pistachio kernels, paste &amp; cream</b><span class="adbtn">View ARANIK products</span></a>'
 def mast(active):
     return f"""<a class="skip" href="#main">Skip to content</a>
     <header class="header">
@@ -367,7 +367,7 @@ def sources_page():
     <p>The country selection is partial. A dash means we do not have a usable observation. Where the source lists a positive value with zero weight we leave weight and unit value blank. Percentage changes compare the same measure with its previous period. A bilateral record is attributed to the reporting importer. Adding it to a national total would double count.</p>
     <h2>Contracts, shipments and crops</h2><p>We distinguish exchange registrations, reported contracts and indicative market quotations. A handler shipment may reach customs in another period. Agricultural statistics use their publisher’s reporting season. Forecasts, new plantings and bearing areas each describe a different stage of production.</p>
     <h2>Ingredients</h2><p>The two modern fresh or dried pistachio headings separate in-shell nuts and kernels. Broad processed food headings can include other nuts or formulations. We use named product specifications and individual market reports for derivatives when separate customs data are unavailable.</p>
-    <h2>Editorial policy</h2><p>MEVERDI’s summaries link to the underlying material. Images are AI-generated illustrations. They do not document specific events. Commercial examples describe a supplier’s product. The small slot marked Advertisement is a house promotion.</p>
+    <h2>Editorial policy</h2><p>MEVERDI’s summaries link to the underlying material. Images are AI-generated illustrations. They do not document specific events. Commercial examples describe a supplier’s product. The small slot marked Advertisement currently promotes ARANIK and is separate from editorial coverage.</p>
     <h2>Corrections</h2><p>Send the page link, the disputed figure and its source to <a class="textlink" href="mailto:editor@meverdi.com">editor@meverdi.com</a>.</p></div>"""+toolsbar([('Source directory','/sources/'),('Trade tables','/trade/')])
     make('/methodology/','How to read the data','Reporting periods, price types, trade coverage and corrections.',out)
     out=title('Advertisement','Advertise with MEVERDI','A single, clearly labelled space for businesses in the pistachio trade.')+"""<div class="prose"><h2>Placement</h2><p>On desktop the advertisement sits alongside the masthead. On the mobile front page it follows the headlines. Advertising is separate from editorial coverage and market data.</p><h2>Enquiries</h2><p>Include your business name, destination link, target market and preferred dates.</p><a class="btn" href="mailto:info@meverdi.com?subject=MEVERDI%20advertising">info@meverdi.com</a></div>"""

@@ -27,6 +27,16 @@ EXTRA = {
  'it':('Ultimi prezzi pubblicati per mercato','Quotazioni spagnole','Accordo greco','Scambi di Nizip','Prezzi iraniani','Quotazione','Accordo riportato','Ogni tabella indica la data e la base del prezzo.','Dati commerciali','Pubblicità'),
  'de':('Zuletzt veröffentlichte Preise nach Markt','Spanische Notierungen','Griechische Vereinbarung','Geschäfte in Nizip','Iranische Preise','Notierung','Gemeldete Vereinbarung','Jede Tabelle nennt Datum und Preisgrundlage.','Handelsdaten','Anzeige')}
 TERM_KEYS='prices_intro_title home_title home_intro prices_intro'.split()
+ARANIK_AD = {
+ 'fa': ('ARANIK · مغز، خمیر و کرم پسته', 'محصولات آرانیک'),
+ 'tr': ('ARANIK · Antep fıstığı içi, ezmesi ve kreması', 'ARANIK ürünleri'),
+ 'ar': ('ARANIK · لبّ الفستق ومعجونه وكريمته', 'منتجات أَرانيك'),
+ 'ru': ('ARANIK · Ядра, паста и крем из фисташек', 'Продукция ARANIK'),
+ 'zh': ('ARANIK · 开心果仁、开心果酱及涂抹酱', '查看 ARANIK 产品'),
+ 'it': ('ARANIK · Pistacchi sgusciati, pasta e crema', 'Prodotti ARANIK'),
+ 'de': ('ARANIK · Pistazienkerne, Paste und Creme', 'ARANIK-Produkte'),
+}
+
 
 class PageTranslator(HTMLParser):
     SENSITIVE_TEXT=('script','style')
@@ -85,6 +95,7 @@ def render_shared(request, lang, page, extra_publications):
       'Pistachio news, prices and global trade':t['home_title'],
       'International coverage of pistachio orchards, prices, exports and food ingredients.':t['home_intro'],
       'Pistachio prices':t['prices_intro_title'],
+      'ARANIK · Pistachio kernels, paste & cream':ARANIK_AD[lang][0], 'View ARANIK products':ARANIK_AD[lang][1],
       'Latest published prices for Spain, Türkiye, Greece and Iran.':extra[0],
       'Latest published rates by market. Each list shows its observation date, currency and price basis.':t['prices_intro'],
       'Market reporting by origin and topic.':ed.UI[lang][0 if page=='/news/' else 1],
@@ -108,6 +119,8 @@ def render_shared(request, lang, page, extra_publications):
         if mi is not None:
             translations[date(iso)]=f'{year}年{int(iso[5:7])}月{int(day)}日' if lang=='zh' else f'{day} {d[mi]} {year}'
     def link(url):
+        if url == 'https://aranikco.com/products/' and lang in ('ar', 'de'):
+            return f'https://aranikco.com/{lang}/products/'
         if not url.startswith('/') or url.startswith('//'):
             return None
         parsed=urlsplit(url)
