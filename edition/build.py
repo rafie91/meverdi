@@ -88,7 +88,7 @@ def make(url,heading,sub,body,section=None,labels='',kind='Section'):
 <title>{esc(heading)} | MEVERDI</title><meta name="description" content="{esc(sub)}">
 <!--page-headers--><meta name="theme-color" content="#123e32">
 <link rel="icon" href="/assets/mark.svg" type="image/svg+xml"><link rel="preload" href="/assets/Headline.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/press.css?v=aranik-banner"><script type="application/ld+json">{json.dumps(data).replace('<',chr(92)+'u003c')}</script>
+<link rel="stylesheet" href="/assets/press.css?v=ad-placements"><script type="application/ld+json">{json.dumps(data).replace('<',chr(92)+'u003c')}</script>
 <script defer src="/assets/index.js"></script><script defer src="/assets/press.js"></script></head><body>
 {mast(section)}{tape() if url=='/' else ''}<main id="main" class="wrap">{body}</main>{tail()}</body></html>"""
     if url in pages: raise ValueError('Duplicate edition route '+url)
@@ -102,6 +102,12 @@ def headline_area():
     <div class="front"><section class="top" id="top">{section("Top stories")}<div class="toplayout">{first}<div class="side">{card("us-exports-november","sub")}{card("sicily-origin","sub")}</div></div></section>
     <aside id="latest">{section('Latest news','/news/','All news')}{briefList([x for x in news if x["slug"] not in ("spain-orchards","us-exports-november","sicily-origin")][:5])}</aside></div>
     <div class="mobilead">{ad}</div>"""
+def inline_ad(placement):
+    return (f'<aside class="inline-ad" id="inline-ad-{placement}" aria-label="Advertisement">'
+            '<a class="inline-ad-link" href="/advertise/">'
+            '<span class="adtag">Advertisement</span><b>Reach pistachio buyers</b>'
+            '<span class="inline-ad-cta">Advertise here</span></a></aside>')
+
 def frontdata():
     tr=trade['imfull']; prev=trade['im24']
     rows=[]
@@ -115,7 +121,7 @@ def frontdata():
     {table(['Reporter','Weight','YoY','USD'],rows,'Selected annual imports')}
     <p class="small">World Bank WITS · UN Comtrade · HS 080250</p></section></div>"""
 def home():
-    out=headline_area()+'<!--published-updates-->'
+    out=headline_area()+'<!--published-updates-->'+inline_ad('home')
     out+='<section class="sectiongap" id="features">'+section('Articles & analysis','/articles/','All articles')+'<div class="trio">'+''.join(card(a,'feature') for a in [ARTICLES[0],ARTICLES[2],ARTICLES[1]])+'</div></section>'
     out+='<div class="directory"><a href="/products/">Pistachios &amp; derivatives</a>'+toolsbar([(esc(n),'/products/#'+slug(n)) for n,*_ in products])+'</div>'
     out+=frontdata()
@@ -347,6 +353,7 @@ def prices_page():
     out=title('Market watch','Pistachio prices','Latest published rates by market. Each list shows its observation date, currency and price basis.')
     out+=toolsbar([('Nizip trades','#nizip'),('Spain quotes','#spain'),('Greece contract','#greece'),('Iran rates','#iran'),('Unit converter','#units')])
     out+=latest_price_sections()
+    out+=inline_ad('prices')
     out+=block('units','Compare price units','This calculator changes weight units while keeping the currency and product unchanged.',"""<div class="convert"><label>Quoted price<input id="amount" type="number" min="0" step="any" value="11.30" inputmode="decimal"></label>
     <label>Currency<select id="currency"><option>EUR</option><option>USD</option><option>TRY</option><option>IRR</option><option>AUD</option><option>GBP</option><option>CNY</option></select></label>
     <label>Per<select id="weight"><option value="1">Kilogram</option><option value="0.45359237">Pound</option><option value="1000">Tonne</option></select></label>
@@ -378,7 +385,7 @@ def sources_page():
     <h2>Editorial policy</h2><p>MEVERDI’s summaries link to the underlying material. Images are AI-generated illustrations. They do not document specific events. Commercial examples describe a supplier’s product. The small slot marked Advertisement currently promotes ARANIK and is separate from editorial coverage.</p>
     <h2>Corrections</h2><p>Send the page link, the disputed figure and its source to <a class="textlink" href="mailto:editor@meverdi.com">editor@meverdi.com</a>.</p></div>"""+toolsbar([('Source directory','/sources/'),('Trade tables','/trade/')])
     make('/methodology/','How to read the data','Reporting periods, price types, trade coverage and corrections.',out)
-    out=title('Advertisement','Advertise with MEVERDI','A single, clearly labelled space for businesses in the pistachio trade.')+"""<div class="prose"><h2>Placement</h2><p>On desktop the advertisement sits alongside the masthead. On the mobile front page it follows the headlines. Advertising is separate from editorial coverage and market data.</p><h2>Enquiries</h2><p>Include your business name, destination link, target market and preferred dates.</p><a class="btn" href="mailto:info@meverdi.com?subject=MEVERDI%20advertising">info@meverdi.com</a></div>"""
+    out=title('Advertisement','Advertise with MEVERDI','Clearly labelled placements for businesses in the pistachio trade.')+"""<div class="prose"><h2>Placement</h2><p>The main banner sits alongside the masthead on desktop and follows the headlines on the mobile front page. Additional placements are available between news and articles on the home page, and below the market tables before the converter on the prices page. Advertising is labelled and separate from editorial coverage and market data.</p><h2>Enquiries</h2><p>Include your business name, destination link, target market and preferred dates.</p><a class="btn" href="mailto:info@meverdi.com?subject=MEVERDI%20advertising">info@meverdi.com</a></div>"""
     make('/advertise/','Advertise with MEVERDI','Advertising enquiries for companies in the pistachio industry.',out)
 def compile_edition():
     home()
