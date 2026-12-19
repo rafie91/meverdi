@@ -112,7 +112,7 @@ def make(url,heading,sub,body,section=None,labels='',kind='Section'):
 <title>{esc(heading)} | MEVERDI</title><meta name="description" content="{esc(sub)}">
 <!--page-headers--><meta name="theme-color" content="#123e32">
 <link rel="icon" href="/assets/mark.svg" type="image/svg+xml"><link rel="preload" href="/assets/Headline.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/press.css?v=monthly-events"><script type="application/ld+json">{json.dumps(data).replace('<',chr(92)+'u003c')}</script>
+<link rel="stylesheet" href="/assets/press.css?v=aranik-banner-130"><script type="application/ld+json">{json.dumps(data).replace('<',chr(92)+'u003c')}</script>
 <script defer src="/assets/index.js?v=events-2027"></script><script defer src="/assets/press.js?v=harvest-2024"></script></head><body>
 {mast(section)}<main id="main" class="wrap{' home-edition' if url=='/' else ''}">{body}</main>{tail()}</body></html>"""
     if url in pages: raise ValueError('Duplicate edition route '+url)
