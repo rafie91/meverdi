@@ -43,11 +43,7 @@ def asset(request, name):
 
 def additional_publications(url):
     """Retain the data-driven public links. Never include drafts or the discovery queue."""
-    if url == '/prices/':
-        entries = market.visible_series().order_by('origin', 'title')
-        heading = 'Published price history'
-        items = ((s.get_absolute_url(), s.origin, s.title) for s in entries)
-    elif url in ('/', '/news/', '/articles/'):
+    if url in ('/', '/news/', '/articles/'):
         entries = market.visible_articles().order_by('-published_at')
         if url == '/articles/':
             entries = entries.exclude(category='news')

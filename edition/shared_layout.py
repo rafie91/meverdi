@@ -19,13 +19,13 @@ DATE_TEXT = {
  'it':('dic','nov','ott','set','ago','lug','mag','19 dicembre 2026'),
  'de':('Dez.','Nov.','Okt.','Sept.','Aug.','Juli','Mai','19. Dezember 2026')}
 EXTRA = {
- 'fa':('تاریخچه و نرخ‌ها به تفکیک بازار','نرخ‌های اسپانیا','توافق یونان','معاملات نیزیپ','نرخ‌های ایران','نرخ اعلامی','شرایط توافق','تاریخ و مبنای نرخ روی هر جدول درج شده‌اند.','آمار تجارت','آگهی'),
- 'tr':('Pazara göre fiyatlar ve geçmiş veriler','İspanya fiyatları','Yunanistan anlaşması','Nizip işlemleri','İran fiyatları','Açıklanan fiyat','Bildirilen anlaşma','Her tabloda tarih ve fiyatın dayanağı belirtilmiştir.','Ticaret verileri','Reklam'),
- 'ar':('الأسعار وسجلها بحسب السوق','أسعار إسبانيا','اتفاق اليونان','معاملات نيزيب','أسعار إيران','السعر المعلن','الاتفاق المبلّغ عنه','يوضّح كل جدول التاريخ وأساس السعر.','بيانات التجارة','إعلان'),
- 'ru':('Цены и история по рынкам','Котировки Испании','Соглашение в Греции','Сделки в Низипе','Цены в Иране','Котировка','Цена соглашения','Дата и основа цены приведены в каждой таблице.','Торговые данные','Реклама'),
- 'zh':('各市场价格与历史数据','西班牙报价','希腊协议价','尼济普成交','伊朗价格','公布报价','报告的协议价','各表均标明日期与价格口径。','贸易数据','广告'),
- 'it':('Prezzi e storico per mercato','Quotazioni spagnole','Accordo greco','Scambi di Nizip','Prezzi iraniani','Quotazione','Accordo riportato','Ogni tabella indica la data e la base del prezzo.','Dati commerciali','Pubblicità'),
- 'de':('Preise und Verlauf nach Markt','Spanische Notierungen','Griechische Vereinbarung','Geschäfte in Nizip','Iranische Preise','Notierung','Gemeldete Vereinbarung','Jede Tabelle nennt Datum und Preisgrundlage.','Handelsdaten','Anzeige')}
+ 'fa':('آخرین نرخ‌های اعلام‌شده به تفکیک بازار','نرخ‌های اسپانیا','توافق یونان','معاملات نیزیپ','نرخ‌های ایران','نرخ اعلامی','شرایط توافق','تاریخ و مبنای نرخ روی هر جدول درج شده‌اند.','آمار تجارت','آگهی'),
+ 'tr':('Pazarlara göre en son yayımlanan fiyatlar','İspanya fiyatları','Yunanistan anlaşması','Nizip işlemleri','İran fiyatları','Açıklanan fiyat','Bildirilen anlaşma','Her tabloda tarih ve fiyatın dayanağı belirtilmiştir.','Ticaret verileri','Reklam'),
+ 'ar':('أحدث الأسعار المنشورة بحسب السوق','أسعار إسبانيا','اتفاق اليونان','معاملات نيزيب','أسعار إيران','السعر المعلن','الاتفاق المبلّغ عنه','يوضّح كل جدول التاريخ وأساس السعر.','بيانات التجارة','إعلان'),
+ 'ru':('Последние опубликованные цены по рынкам','Котировки Испании','Соглашение в Греции','Сделки в Низипе','Цены в Иране','Котировка','Цена соглашения','Дата и основа цены приведены в каждой таблице.','Торговые данные','Реклама'),
+ 'zh':('各市场最新公布的价格','西班牙报价','希腊协议价','尼济普成交','伊朗价格','公布报价','报告的协议价','各表均标明日期与价格口径。','贸易数据','广告'),
+ 'it':('Ultimi prezzi pubblicati per mercato','Quotazioni spagnole','Accordo greco','Scambi di Nizip','Prezzi iraniani','Quotazione','Accordo riportato','Ogni tabella indica la data e la base del prezzo.','Dati commerciali','Pubblicità'),
+ 'de':('Zuletzt veröffentlichte Preise nach Markt','Spanische Notierungen','Griechische Vereinbarung','Geschäfte in Nizip','Iranische Preise','Notierung','Gemeldete Vereinbarung','Jede Tabelle nennt Datum und Preisgrundlage.','Handelsdaten','Anzeige')}
 TERM_KEYS='prices_intro_title home_title home_intro prices_intro'.split()
 
 class PageTranslator(HTMLParser):
@@ -76,7 +76,7 @@ class PageTranslator(HTMLParser):
     def close(self): super().close(); self.flush()
 
 def render_shared(request, lang, page, extra_publications):
-    from .localized import LOCALES, LABELS, LANG_TAG, localized_url, language_picker, alternates, price_tables, VARIETIES, TR_PRODUCTS, DATES
+    from .localized import LOCALES, LABELS, LANG_TAG, localized_url, language_picker, alternates, price_tables
     t=LOCALES[lang]
     extra=EXTRA[lang]
     common={
@@ -85,8 +85,8 @@ def render_shared(request, lang, page, extra_publications):
       'Pistachio news, prices and global trade':t['home_title'],
       'International coverage of pistachio orchards, prices, exports and food ingredients.':t['home_intro'],
       'Pistachio prices':t['prices_intro_title'],
-      'Local prices and exchange trades in Spain, Türkiye, Greece and Iran. Compare prices by weight.':extra[0],
-      'Compare the same grade, market and unit. Each observation carries its original date, currency and reporting basis.':t['prices_intro'],
+      'Latest published prices for Spain, Türkiye, Greece and Iran.':extra[0],
+      'Latest published rates by market. Each list shows its observation date, currency and price basis.':t['prices_intro'],
       'Market reporting by origin and topic.':ed.UI[lang][0 if page=='/news/' else 1],
       'Greece contract':extra[2],'Nizip trades':extra[3],'Spain quotes':extra[1],'Iran rates':extra[4],
       'Nizip · Boz 1':t['turkey'],'Reus · Kerman':t['spain'],'Thessaly · Open':t['greece'],
