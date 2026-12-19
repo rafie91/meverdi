@@ -9,13 +9,19 @@ class HomepageRankingsTests(TestCase):
             with self.subTest(lang=lang):
                 page=self.client.get(localized_url(lang, '/')).content.decode()
                 production=page.split('id="home-growing-regions">',1)[1].split('</section>',1)[0]
-                self.assertEqual(re.findall(r'href="/markets/([a-z-]+)/"', production),
-                                 ['iran','spain','australia','italy','argentina'])
+                self.assertEqual(re.findall(r'href="/(?:[a-z]{2}/)?markets/(?:#harvest-)?([a-z-]+)(?:/)?"', production),
+                                 ['united-states','turkiye','iran','syria','china'])
                 self.assertEqual(re.findall(r'<strong><bdi>([^<]+)</bdi> t</strong>',production),
-                                 ['316,142','24,201','4,450','4,119'])
-                self.assertNotIn('10,000 ha', production)
+                                 ['498,950','383,000','316,142','83,796','78,986'])
+                self.assertIn(f'{localized_url(lang, "/markets/")}#harvest-china', production)
                 imports=page.split('id="home-pistachio-imports">',1)[1].split('</section>',1)[0]
                 self.assertEqual(re.findall(r'href="/markets/([a-z-]+)/"', imports),
-                                 ['italy','turkiye','spain','australia','greece'])
+                                 ['italy','turkiye'])
                 self.assertEqual(re.findall(r'<td>([0-9,]+) t</td>', imports),
-                                 ['47,460','38,894','23,477','2,404','1,822'])
+                                 ['62,054','47,460','41,822','38,894','35,226'])
+
+    def test_china_home_link_has_a_market_anchor(self):
+        for lang in ('en', *LOCALES):
+            with self.subTest(lang=lang):
+                page = self.client.get(localized_url(lang, '/markets/')).content.decode()
+                self.assertIn('id="harvest-china"', page)

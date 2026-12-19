@@ -145,7 +145,17 @@ def render_shared(request, lang, page, extra_publications):
     if page == '/markets/':
         translations.update(HARVEST_COPY[lang])
     if page == '/':
-        for key in ('In-shell production','Not reported','FAO estimate'):
+        rankings = {
+          'fa': ("آلمان", "هند", "پنج واردکننده با بیشترین وزن ثبت‌شده", "فقط کشورهای گزارش‌دهنده"),
+          'tr': ("Almanya", "Hindistan", "Bildirilen ağırlığa göre ilk beş ithalatçı", "Yalnızca bildirim yapan ülkeler"),
+          'ar': ("ألمانيا", "الهند", "أكبر خمسة مستوردين حسب الوزن المُبلّغ عنه", "البلدان المُبلّغة فقط"),
+          'ru': ("Германия", "Индия", "Пять крупнейших импортёров по заявленному весу", "Только страны, подавшие данные"),
+          'zh': ("德国", "印度", "按申报重量排名前五的进口国", "仅含已报告数据的国家"),
+          'it': ("Germania", "India", "Primi cinque importatori per peso dichiarato", "Solo paesi dichiaranti"),
+          'de': ("Deutschland", "Indien", "Die fünf größten Importeure nach gemeldetem Gewicht", "Nur meldende Länder"),
+        }
+        translations.update(zip(('Germany','India','Top reported imports by weight','Reporting countries only'), rankings[lang], strict=True))
+        for key in ('In-shell production','FAO estimate','INC estimate','Asia','China','Iran','Syria','Türkiye'):
             translations[key]=HARVEST_COPY[lang][key]
     # Titles and decks in the original cards remain in the same positions.
     for slug, translation in ed.EDITORIAL[lang].items():

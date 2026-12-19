@@ -222,28 +222,36 @@ def inline_ad(placement):
 
 def frontdata():
     tr=trade['imfull']; prev=trade['im24']
-    import_markets=('Italy','Spain','Türkiye','Greece','Australia')
-    production_rows=[(name,region,HARVEST.get(name,{}).get('production',(None,'')))
-                      for name,region,*_ in (regions[i] for i in (0,1,4,6,7))]
-    production_rows.sort(key=lambda r: descending_weight(r[2][0],r[0]))
+    country_profiles={name:region for name,region,*_ in regions}
+    production_rows=sorted(
+        ((name, stats['production']) for name,stats in HARVEST.items()
+         if stats.get('production', (None,''))[0] is not None),
+        key=lambda row: descending_weight(row[1][0], row[0]),
+    )[:5]
     growing=[]
-    for name,region,(weight,flag) in production_rows:
-        metric=(f'<strong><bdi>{weight:,.0f}</bdi> t</strong>' if weight is not None
-                else '<strong>Not reported</strong>')
+    for name,(weight,flag) in production_rows:
+        region=country_profiles.get(name,EXTRA_REGIONS.get(name,''))
+        href=f'/markets/{slug(name)}/' if name in country_profiles else f'/markets/#harvest-{slug(name)}'
+        metric=f'<strong><bdi>{weight:,.0f}</bdi> t</strong>'
         if flag in ('E','I'):
             metric+='<span>FAO estimate</span>'
-        growing.append(f'<a href="/markets/{slug(name)}/"><div><b>{esc(name)}</b><span>{esc(region)}</span></div><div>{metric}</div></a>')
+        elif flag == 'INC':
+            metric+='<span>INC estimate</span>'
+        growing.append(f'<a href="{href}"><div><b>{esc(name)}</b><span>{esc(region)}</span></div><div>{metric}</div></a>')
+    import_markets=sorted((name for name,(_, weight) in tr.items()
+                           if weight is not None and name not in ('World','European Union')),
+                          key=lambda name: descending_weight(tr[name][1], name))[:5]
     rows=[]
-    for name in sorted(import_markets,key=lambda n:descending_weight(tr[n][1],n)):
+    for name in import_markets:
         v,q=tr[name]
-        rows.append([regionlink(name),f'{q/1000:,.0f} t',change(q,prev[name][1]),f'${v/1000:,.1f}m'])
+        rows.append([regionlink(name),f'{q/1000:,.0f} t',change(q,prev.get(name,(None,None))[1]),f'${v/1000:,.1f}m'])
     return f"""<div class="regiongrid sectiongap"><section id="home-growing-regions">{section('Growing regions','/markets/','All regions')}
     <p class="small">{YEAR} · <span>In-shell production</span></p>
     <div class="around">{''.join(growing)}</div>
     </section><section id="home-pistachio-imports">{section('Pistachio imports','/trade/','Full data')}
     <p class="small">2025 · Fresh or dried · Volume change from 2024</p>
-    {table(['Reporter','Weight','YoY','USD'],rows,'Selected annual imports')}
-    <p class="small">World Bank WITS · UN Comtrade · HS 080250</p></section></div>"""
+    {table(['Reporter','Weight','YoY','USD'],rows,'Top reported imports by weight')}
+    <p class="small"><a href="{esc(refs['imfull'][-1])}">World Bank WITS</a> · UN Comtrade · HS 080250 · <span>Reporting countries only</span></p></section></div>"""
 def home():
     out=headline_area()+inline_ad('home')
     out+='<section class="sectiongap" id="features">'+section('Articles & analysis','/articles/','All articles')+'<div class="trio">'+''.join(card(a,'feature') for a in [stories[key] for key in ('organic-pistachios','iran-announced-rates','pistachio-coa')])+'</div></section>'
@@ -486,7 +494,7 @@ def markets():
         tag='a' if has_profile else 'article'
         href=f' href="/markets/{key}/"' if has_profile else ''
         extra=aliases.get(name,'') + ' ' + locs.get(name,'')
-        out+=(f'<{tag}{href} class="harvest-card" data-item data-key="{esc(area)}" data-words="{esc(name+" "+extra)}" '
+        out+=(f'<{tag}{href} class="harvest-card" id="harvest-{key}" data-item data-key="{esc(area)}" data-words="{esc(name+" "+extra)}" '
               f'data-area="{amount(name,"area")}" data-production="{amount(name,"production")}">'
               f'<span class="kicker">{esc(area)}</span><h2>{esc(name)}</h2>{harvest_stats(name)}</{tag}>')
     for name,loc,area,metric,period,r,paragraph,r2,related in regions:
