@@ -106,6 +106,10 @@ def render_shared(request, lang, page, extra_publications):
     }
     from .harvest import HARVEST_COPY
     translations={**ed.TRADE[lang],**UI[lang],**common,'Growing regions':HARVEST_COPY[lang]['Growing regions']}
+    from .events import COPY as EVENT_COPY
+    translations['2027 exhibitions']=EVENT_COPY[lang]['2027 exhibitions']
+    if page == '/events/':
+        translations.update(EVENT_COPY[lang])
     if page == '/markets/':
         translations.update(HARVEST_COPY[lang])
     # Titles and decks in the original cards remain in the same positions.

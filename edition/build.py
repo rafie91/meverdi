@@ -5,6 +5,7 @@ import json,html,csv,datetime,re,unicodedata
 from .content import NEWS,ARTICLES
 from . import features
 from .figures import regions,session,shipments,forms,crop,products
+from .events import calendar_markup, TITLE as EVENTS_TITLE, INTRO as EVENTS_INTRO
 from .harvest import YEAR, HARVEST, HARVEST_SOURCE, HARVEST_INTRO, HARVEST_NOTE, EXTRA_REGIONS, SUPPLEMENTARY_SOURCES
 base=Path(__file__).resolve().parent
 pages = {}
@@ -100,7 +101,7 @@ def make(url,heading,sub,body,section=None,labels='',kind='Section'):
 <!--page-headers--><meta name="theme-color" content="#123e32">
 <link rel="icon" href="/assets/mark.svg" type="image/svg+xml"><link rel="preload" href="/assets/Headline.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/press.css?v=harvest-2024"><script type="application/ld+json">{json.dumps(data).replace('<',chr(92)+'u003c')}</script>
-<script defer src="/assets/index.js"></script><script defer src="/assets/press.js?v=harvest-2024"></script></head><body>
+<script defer src="/assets/index.js?v=events-2027"></script><script defer src="/assets/press.js?v=harvest-2024"></script></head><body>
 {mast(section)}{tape() if url=='/' else ''}<main id="main" class="wrap">{body}</main>{tail()}</body></html>"""
     if url in pages: raise ValueError('Duplicate edition route '+url)
     pages[url]=template
@@ -109,7 +110,7 @@ def make(url,heading,sub,body,section=None,labels='',kind='Section'):
 def headline_area():
     lead=stories['spain-orchards']
     first=f"""<a href="{path(lead)}" class="lead story">{pic('grove')}<div class="blurb">{meta(lead)}<h1>{esc(lead['title'])}</h1><p>{esc(lead['deck'])}</p></div></a>"""
-    return f"""<nav class="jump" aria-label="Front page"><a href="#top">Top stories</a><a href="#latest">Latest news</a><a href="#features">Articles</a><a href="/trade/">Trade data</a></nav>
+    return f"""<nav class="jump" aria-label="Front page"><a href="#top">Top stories</a><a href="#latest">Latest news</a><a href="#features">Articles</a><a href="/trade/">Trade data</a><a href="/events/">2027 exhibitions</a></nav>
     <div class="front"><section class="top" id="top">{section("Top stories")}<div class="toplayout single-lead">{first}</div></section>
     <aside id="latest">{section('Latest news','/news/','All news')}{briefList([x for x in news if x["slug"] not in ("spain-orchards",)][:3])}</aside></div>
     <div class="mobilead">{ad}</div>"""
@@ -152,6 +153,8 @@ def archive_bucket(story):
 def archive(rows,kind):
     isn=kind=='news'
     out=title('Reporting' if isn else 'Research & analysis','Pistachio news' if isn else 'Articles & analysis','Browse news by source date or reporting period. Filter by market to follow a particular origin.' if isn else 'Read practical guides to crop cycles, trade data and the ingredients used by food manufacturers.')
+    if isn:
+        out+=toolsbar([('2027 exhibitions','/events/')])
     field = (lambda s: s['region']) if isn else archive_bucket
     tags=sorted({field(s) for s in rows})
     topics=[('','All topics')]+[(t,t) for t in sorted({s['topic'] for s in rows})] if isn else None
@@ -534,6 +537,7 @@ def compile_edition():
     archive(sorted(ARTICLES, key=lambda a: a['slug'] not in ('organic-pistachios','iran-announced-rates','pistachio-coa')),'articles')
     for s in news+ARTICLES:story_page(s)
     markets()
+    make('/events/', EVENTS_TITLE, EVENTS_INTRO, calendar_markup(title, line_filter), labels='pistachio exhibitions fairs food trade calendar 2027')
     trade_page()
     prices_page()
     product_page()

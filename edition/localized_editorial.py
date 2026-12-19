@@ -13,7 +13,7 @@ TRADE_TITLE='Pistachio trade and production'
 TRADE_DESC='Annual imports and exports, selected bilateral flows and monthly shipment data.'
 
 def available(lang, page):
-    if page in ('/','/prices/','/markets/'):
+    if page in ('/','/prices/','/markets/','/events/'):
         return True
     if not lang or lang == 'en':
         return page in TOP or (page.strip('/').split('/')[-1] in stories and page in pages)
@@ -26,7 +26,7 @@ def available(lang, page):
 
 def public_paths(languages):
     originals=TOP+tuple(f'/{s["kind"]}/{slug}/' for slug,s in stories.items())
-    return [(lang,p) for lang in languages for p in ('/','/prices/','/markets/',*originals) if available(lang,p)]
+    return [(lang,p) for lang in languages for p in ('/','/prices/','/markets/','/events/',*originals) if available(lang,p)]
 
 def linked_title(lang, kind, t):
     return t.get(kind,kind)

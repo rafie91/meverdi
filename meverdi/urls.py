@@ -30,7 +30,7 @@ def public_sitemap(request):
 route_names = {'/': 'home', '/prices/': 'prices', '/news/': 'news',
                '/sources/': 'sources', '/methodology/': 'methodology',
                '/articles/': 'articles', '/trade/': 'trade', '/markets/': 'markets',
-               '/products/': 'products', '/advertise/': 'advertise'}
+               '/products/': 'products', '/events/': 'events', '/advertise/': 'advertise'}
 urlpatterns = [
     path(url.lstrip("/"), edition.edition_page, name=route_names.get(url))
     for url in edition.pages

@@ -1,5 +1,8 @@
 from datetime import timedelta
 from html.parser import HTMLParser
+from urllib.parse import urlsplit
+from edition.localized import LOCALES, localized_url
+from edition.localized_editorial import public_paths
 from django.test import TestCase, override_settings
 from django.utils import timezone
 from market.models import Article
@@ -26,7 +29,8 @@ class EditionTests(TestCase):
     @override_settings(PUBLIC_INDEXING=False, SITE_URL='https://meverdi.com')
     def test_all_pages_and_links(self):
         parsed = {}
-        for url in pages:
+        routes = set(pages) | {localized_url(lang, page) for lang, page in public_paths(LOCALES)}
+        for url in sorted(routes):
             res = self.client.get(url)
             self.assertContains(res, 'noindex,nofollow', count=1)
             self.assertContains(res, 'rel="canonical" href="https://meverdi.com' + url + '"')
@@ -35,13 +39,13 @@ class EditionTests(TestCase):
             parsed[url].feed(res.content.decode())
         for url, parser in parsed.items():
             for target in parser.targets:
-                route, _, fragment = target.partition('#')
+                route, fragment = urlsplit(target).path, urlsplit(target).fragment
                 if route.startswith('/assets/'):
                     self.assertIn(route[8:], assets)
                     continue
-                self.assertIn(route or url, pages)
+                self.assertIn(route or url, routes)
                 if fragment:
-                    self.assertIn(fragment, parsed[route or url].ids)
+                    self.assertIn(fragment, parsed[route or url].ids, f'{url} links to {target}')
 
     def test_assets_and_csv(self):
         for name, (data, mime) in assets.items():
