@@ -203,7 +203,7 @@ def customs(direction):
         ])
     rendered = table(['Reporter','2024 t','2025 t','Weight YoY','2024 USD 000','2025 USD 000','2025 USD/kg'],matrix,'International trade')
     if direction == 'ex' and 'Iran' not in countries:
-        rendered += ('<p class="details">Iran: 2024 and 2025 are Gregorian-year estimates, not official annual returns. Net weight sums in-shell and kernel shipments from IPA reports, with the December–January boundary month split by calendar days. Values apply the corresponding Iranian customs-period unit values by product form. The original Solar Hijri customs records are listed below.</p>'
+        rendered += ('<p class="details">Iran: 2024 and 2025 are Gregorian-year estimates, not official annual returns. Net weight sums in-shell and kernel shipments from IPA reports, with the December–January boundary month split by calendar days. Values apply the corresponding Iranian customs-period unit values by product form.</p>'
                      '<p class="details"><a href="https://www.iranpistachio.org/en/statistical-archive/previous-years">'
                      'Iran Pistachio Association</a></p>')
     return rendered
@@ -220,17 +220,6 @@ def route_finder():
 def comparison(data,what,a,b):
     return table([what,a,b,'Change'],[[k,f'{x:,.2f}' if data is not crop else f'{x:,}',f'{y:,.2f}' if data is not crop else f'{y:,}',change(y,x)] for k,x,y in data],what+' comparison','total' if data is not shipments else '')
 def iran_export_panel():
-    official = [
-        ('1402', 92697283, 73305622, 19391661, 679260619),
-        ('1403', 175699516, 144240225, 31459291, 1620038699),
-        ('1404 · first 10 months', 107330261, 76852799, 30477462, 791288319),
-    ]
-    assert all(total == shell + kernel for _, total, shell, kernel, _ in official)
-    annual = table(
-        ['Period (Solar Hijri)', 'Net weight (t)', 'In-shell (t)', 'Kernels (t)', 'Customs value (USD million)'],
-        [[period, f'{total/1000:,.3f}', f'{shell/1000:,.3f}', f'{kernel/1000:,.3f}', f'{usd/1000000:,.2f}']
-         for period, total, shell, kernel, usd in official],
-        'Iran pistachio exports: customs records')
     # IPA crop years begin in Mehr. Product weights sum the five reported shipment forms.
     reported = [
         ('1404/10', 10092, 13531), ('1404/11', 13273, 18481), ('1404/12', 6935, 8756),
@@ -263,8 +252,7 @@ def iran_export_panel():
              'IPA: 2025 crop annual report</a> · '
              '<a href="https://www.iranpistachio.org/en/images/stat/2026/annual_report2_2026.pdf">'
              'IPA: 2026 crop annual report</a></p>')
-    return block('iran-exports', 'Iran pistachio exports: customs records',
-                 "Solar Hijri reporting periods. Net product weight; customs values in USD. HS 080251 and 080252 exclude processed pistachio products. The 1404 file ends in Dey (month 10). These rows cannot be added to the monthly series below.", annual) + block(
+    return '<span id="iran-exports" aria-hidden="true"></span>' + block(
                  'iran-monthly-shipments', 'Monthly shipments and estimate',
                  "Monthly shipments and estimate",
                  monthly + '<p class="details">IPA: 2025 crop annual report</p>' + sensitivity + links)

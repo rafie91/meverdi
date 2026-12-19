@@ -857,14 +857,8 @@
       "European Union": "اتحادیهٔ اروپا",
       "World": "جهان",
       "Iran exports": "صادرات ایران",
-      "Iran pistachio exports: customs records": "صادرات پسته ایران: آمار گمرک",
-      "Solar Hijri reporting periods. Net product weight; customs values in USD. HS 080251 and 080252 exclude processed pistachio products. The 1404 file ends in Dey (month 10). These rows cannot be added to the monthly series below.": "دوره‌ها شمسی، وزن خالص کالای صادرشده و ارزش گمرکی به دلار آمریکاست. کدهای ۰۸۰۲۵۱ و ۰۸۰۲۵۲، فرآورده‌های پسته را دربر نمی‌گیرند. فایل ۱۴۰۴ تا پایان دی است. این ارقام را نباید با جدول ماهانهٔ پایین جمع کرد.",
       "Period (Solar Hijri)": "دوره (شمسی)",
       "Net weight (t)": "وزن خالص (تن)",
-      "In-shell (t)": "پسته با پوست (تن)",
-      "Kernels (t)": "مغز پسته (تن)",
-      "Customs value (USD million)": "ارزش گمرکی (میلیون دلار)",
-      "1404 · first 10 months": "۱۴۰۴ · ده‌ماههٔ اول",
       "Monthly shipments and estimate": "صادرات ماهانه و برآورد",
       "From Dey 1404 to 28 Azar 1405 (19 December 2026). Reported months are from the Iran Pistachio Association (IPA), based on Iranian customs. Net weights are sums of the reported product forms, rounded in the source; in-shell equivalent is a separate measure.": "از دی ۱۴۰۴ تا ۲۸ آذر ۱۴۰۵ (۱۹ دسامبر ۲۰۲۶). ماه‌های گزارش‌شده از انجمن پسته ایران، بر پایهٔ آمار گمرک ایران، هستند. وزن خالص از جمع وزن گروه‌های محصول به دست آمده که در منبع گرد شده‌اند. وزن معادل پستهٔ خشک با پوست شاخص جداگانه‌ای است.",
       "In-shell equivalent (t)": "معادل پستهٔ خشک با پوست (تن)",
@@ -879,7 +873,7 @@
       "IPA: 2026 crop annual report": "انجمن پسته: گزارش سالانهٔ محصول ۲۰۲۶",
       "1405/09 · through day 28": "۱۴۰۵/۰۹ · تا روز ۲۸",
       "MEVERDI estimate": "برآورد مِوِردی",
-      "Iran: 2024 and 2025 are Gregorian-year estimates, not official annual returns. Net weight sums in-shell and kernel shipments from IPA reports, with the December–January boundary month split by calendar days. Values apply the corresponding Iranian customs-period unit values by product form. The original Solar Hijri customs records are listed below.": "ایران: ارقام ۲۰۲۴ و ۲۰۲۵ برآورد سال میلادی‌اند، نه آمار رسمی سالانه. وزن خالص از مجموع محموله‌های پسته با پوست و مغز در گزارش‌های انجمن پسته به دست آمده و ماه مشترک دسامبر و ژانویه به نسبت روزها تقسیم شده است. ارزش دلاری با میانگین ارزش گمرکی هر کیلو برای همان گروه محصول و دورهٔ شمسی برآورد شده است. آمار اصلی گمرک به تقویم شمسی در پایین آمده است."
+      "Iran: 2024 and 2025 are Gregorian-year estimates, not official annual returns. Net weight sums in-shell and kernel shipments from IPA reports, with the December–January boundary month split by calendar days. Values apply the corresponding Iranian customs-period unit values by product form.": "ایران: ارقام ۲۰۲۴ و ۲۰۲۵ برآورد سال میلادی‌اند، نه آمار رسمی سالانه. وزن خالص از مجموع محموله‌های پسته با پوست و مغز در گزارش‌های انجمن پسته به دست آمده و ماه مشترک دسامبر و ژانویه به نسبت روزها تقسیم شده است. ارزش دلاری با میانگین ارزش گمرکی هر کیلو برای همان گروه محصول و دورهٔ شمسی برآورد شده است."
     },
     "tr": {
       "Data centre": "Veri merkezi",
@@ -971,14 +965,8 @@
       "European Union": "Avrupa Birliği",
       "World": "Dünya",
       "Iran exports": "İran ihracatı",
-      "Iran pistachio exports: customs records": "İran’ın Antep fıstığı ihracatı: gümrük kayıtları",
-      "Solar Hijri reporting periods. Net product weight; customs values in USD. HS 080251 and 080252 exclude processed pistachio products. The 1404 file ends in Dey (month 10). These rows cannot be added to the monthly series below.": "İran güneş takvimine göre net ürün ağırlığı ve ABD doları cinsinden gümrük değeri. 080251 ve 080252 kodları işlenmiş ürünleri kapsamaz. 1404 dosyası 10. ayın sonunda biter. Bu verileri aşağıdaki aylık seriyle toplamayın.",
       "Period (Solar Hijri)": "Dönem (İran takvimi)",
       "Net weight (t)": "Net ağırlık (ton)",
-      "In-shell (t)": "Kabuklu (ton)",
-      "Kernels (t)": "İç (ton)",
-      "Customs value (USD million)": "Gümrük değeri (milyon USD)",
-      "1404 · first 10 months": "1404 · ilk 10 ay",
       "Monthly shipments and estimate": "Aylık sevkiyat ve tahmin",
       "From Dey 1404 to 28 Azar 1405 (19 December 2026). Reported months are from the Iran Pistachio Association (IPA), based on Iranian customs. Net weights are sums of the reported product forms, rounded in the source; in-shell equivalent is a separate measure.": "1404’ün 10. ayından 1405’in 9. ayının 28. gününe (19 Aralık 2026). Gerçekleşen aylar İran gümrüklerine dayanan İran Antep Fıstığı Birliği (IPA) verisidir. Net ağırlık yuvarlanmış ürün gruplarının toplamıdır; kabuklu eşdeğer ayrı bir ölçüdür.",
       "In-shell equivalent (t)": "Kabuklu eşdeğer (ton)",
@@ -993,7 +981,7 @@
       "IPA: 2026 crop annual report": "IPA: 2026 sezonu yıllık raporu",
       "1405/09 · through day 28": "1405/09 · 28. güne kadar",
       "MEVERDI estimate": "MEVERDI tahmini",
-      "Iran: 2024 and 2025 are Gregorian-year estimates, not official annual returns. Net weight sums in-shell and kernel shipments from IPA reports, with the December–January boundary month split by calendar days. Values apply the corresponding Iranian customs-period unit values by product form. The original Solar Hijri customs records are listed below.": "İran: 2024 ve 2025 rakamları resmî yıllık veri değil, miladi yıl tahminidir. Net ağırlık IPA’nın kabuklu ve iç fıstık sevkiyatlarının toplamıdır; aralık ve ocak arasındaki ay gün sayısına göre bölünmüştür. Değerler, ürün bazında ilgili İran gümrük döneminin birim değerleriyle hesaplanmıştır. İran takvimine göre resmî veriler aşağıdadır."
+      "Iran: 2024 and 2025 are Gregorian-year estimates, not official annual returns. Net weight sums in-shell and kernel shipments from IPA reports, with the December–January boundary month split by calendar days. Values apply the corresponding Iranian customs-period unit values by product form.": "İran: 2024 ve 2025 rakamları resmî yıllık veri değil, miladi yıl tahminidir. Net ağırlık IPA’nın kabuklu ve iç fıstık sevkiyatlarının toplamıdır; aralık ve ocak arasındaki ay gün sayısına göre bölünmüştür. Değerler, ürün bazında ilgili İran gümrük döneminin birim değerleriyle hesaplanmıştır."
     },
     "ar": {
       "Data centre": "مركز البيانات",
@@ -1085,14 +1073,8 @@
       "European Union": "الاتحاد الأوروبي",
       "World": "العالم",
       "Iran exports": "صادرات إيران",
-      "Iran pistachio exports: customs records": "صادرات الفستق الإيراني: سجلات الجمارك",
-      "Solar Hijri reporting periods. Net product weight; customs values in USD. HS 080251 and 080252 exclude processed pistachio products. The 1404 file ends in Dey (month 10). These rows cannot be added to the monthly series below.": "الفترات بالتقويم الهجري الشمسي. الوزن الصافي للمنتج والقيمة الجمركية بالدولار الأمريكي. لا يشمل الرمزان 080251 و080252 منتجات الفستق المصنّعة. ينتهي ملف 1404 بنهاية الشهر العاشر. لا تُجمع هذه الأرقام مع السلسلة الشهرية أدناه.",
       "Period (Solar Hijri)": "الفترة (هجري شمسي)",
       "Net weight (t)": "الوزن الصافي (طن)",
-      "In-shell (t)": "بقشره (طن)",
-      "Kernels (t)": "لب الفستق (طن)",
-      "Customs value (USD million)": "القيمة الجمركية (مليون دولار)",
-      "1404 · first 10 months": "1404 · أول 10 أشهر",
       "Monthly shipments and estimate": "الشحنات الشهرية والتقدير",
       "From Dey 1404 to 28 Azar 1405 (19 December 2026). Reported months are from the Iran Pistachio Association (IPA), based on Iranian customs. Net weights are sums of the reported product forms, rounded in the source; in-shell equivalent is a separate measure.": "من الشهر العاشر من 1404 حتى اليوم 28 من الشهر التاسع من 1405 (19 ديسمبر 2026). الأشهر المنشورة من جمعية الفستق الإيرانية (IPA) استنادًا إلى بيانات الجمارك الإيرانية. الوزن الصافي مجموع الفئات المدوّرة في المصدر، والوزن المكافئ للفستق بقشره مقياس منفصل.",
       "In-shell equivalent (t)": "المكافئ بقشره (طن)",
@@ -1107,7 +1089,7 @@
       "IPA: 2026 crop annual report": "IPA: التقرير السنوي لمحصول 2026",
       "1405/09 · through day 28": "1405/09 · حتى اليوم 28",
       "MEVERDI estimate": "تقدير MEVERDI",
-      "Iran: 2024 and 2025 are Gregorian-year estimates, not official annual returns. Net weight sums in-shell and kernel shipments from IPA reports, with the December–January boundary month split by calendar days. Values apply the corresponding Iranian customs-period unit values by product form. The original Solar Hijri customs records are listed below.": "إيران: رقما 2024 و2025 تقديران بالتقويم الميلادي وليسا حصيلة جمركية سنوية رسمية. الوزن الصافي مجموع شحنات الفستق بقشره ولبّه في تقارير الجمعية، مع تقسيم الشهر الممتد عبر ديسمبر ويناير بحسب الأيام. تقدير القيمة مبني على القيم الجمركية للوحدة حسب فئة المنتج والفترة الإيرانية. السجلات الرسمية بالتقويم الهجري الشمسي أدناه."
+      "Iran: 2024 and 2025 are Gregorian-year estimates, not official annual returns. Net weight sums in-shell and kernel shipments from IPA reports, with the December–January boundary month split by calendar days. Values apply the corresponding Iranian customs-period unit values by product form.": "إيران: رقما 2024 و2025 تقديران بالتقويم الميلادي وليسا حصيلة جمركية سنوية رسمية. الوزن الصافي مجموع شحنات الفستق بقشره ولبّه في تقارير الجمعية، مع تقسيم الشهر الممتد عبر ديسمبر ويناير بحسب الأيام. تقدير القيمة مبني على القيم الجمركية للوحدة حسب فئة المنتج والفترة الإيرانية."
     },
     "ru": {
       "Data centre": "Центр данных",
@@ -1199,14 +1181,8 @@
       "European Union": "Европейский союз",
       "World": "Мир",
       "Iran exports": "Экспорт Ирана",
-      "Iran pistachio exports: customs records": "Экспорт фисташек Ирана: данные таможни",
-      "Solar Hijri reporting periods. Net product weight; customs values in USD. HS 080251 and 080252 exclude processed pistachio products. The 1404 file ends in Dey (month 10). These rows cannot be added to the monthly series below.": "Периоды по иранскому солнечному календарю. Масса нетто и таможенная стоимость в долларах США. Коды 080251 и 080252 не охватывают переработанную продукцию. Файл за 1404 год заканчивается 10-м месяцем. Не суммируйте эти данные с месячным рядом ниже.",
       "Period (Solar Hijri)": "Период (иранский календарь)",
       "Net weight (t)": "Масса нетто (т)",
-      "In-shell (t)": "В скорлупе (т)",
-      "Kernels (t)": "Ядра (т)",
-      "Customs value (USD million)": "Таможенная стоимость (млн долл.)",
-      "1404 · first 10 months": "1404 · первые 10 месяцев",
       "Monthly shipments and estimate": "Ежемесячные отгрузки и оценка",
       "From Dey 1404 to 28 Azar 1405 (19 December 2026). Reported months are from the Iran Pistachio Association (IPA), based on Iranian customs. Net weights are sums of the reported product forms, rounded in the source; in-shell equivalent is a separate measure.": "С 10-го месяца 1404 года по 28-й день 9-го месяца 1405 года (19 декабря 2026 г.). Опубликованные месяцы взяты из отчётов Иранской ассоциации производителей фисташек (IPA) на основе таможенных данных. Масса нетто суммирует округлённые товарные группы; эквивалент в скорлупе — отдельный показатель.",
       "In-shell equivalent (t)": "В пересчёте на орехи в скорлупе (т)",
@@ -1221,7 +1197,7 @@
       "IPA: 2026 crop annual report": "IPA: годовой отчёт урожая 2026",
       "1405/09 · through day 28": "1405/09 · по 28-й день",
       "MEVERDI estimate": "Оценка MEVERDI",
-      "Iran: 2024 and 2025 are Gregorian-year estimates, not official annual returns. Net weight sums in-shell and kernel shipments from IPA reports, with the December–January boundary month split by calendar days. Values apply the corresponding Iranian customs-period unit values by product form. The original Solar Hijri customs records are listed below.": "Иран: показатели за 2024 и 2025 годы — оценки по григорианскому календарю, а не официальные годовые итоги. Масса нетто суммирует отгрузки орехов в скорлупе и ядер из отчётов IPA; пограничный месяц распределён по дням декабря и января. Стоимость рассчитана по удельным таможенным стоимостям соответствующих иранских периодов по видам продукции. Официальные данные в иранском календаре приведены ниже."
+      "Iran: 2024 and 2025 are Gregorian-year estimates, not official annual returns. Net weight sums in-shell and kernel shipments from IPA reports, with the December–January boundary month split by calendar days. Values apply the corresponding Iranian customs-period unit values by product form.": "Иран: показатели за 2024 и 2025 годы — оценки по григорианскому календарю, а не официальные годовые итоги. Масса нетто суммирует отгрузки орехов в скорлупе и ядер из отчётов IPA; пограничный месяц распределён по дням декабря и января. Стоимость рассчитана по удельным таможенным стоимостям соответствующих иранских периодов по видам продукции."
     },
     "zh": {
       "Data centre": "数据中心",
@@ -1313,14 +1289,8 @@
       "European Union": "欧盟",
       "World": "全球",
       "Iran exports": "伊朗出口",
-      "Iran pistachio exports: customs records": "伊朗开心果出口：海关数据",
-      "Solar Hijri reporting periods. Net product weight; customs values in USD. HS 080251 and 080252 exclude processed pistachio products. The 1404 file ends in Dey (month 10). These rows cannot be added to the monthly series below.": "统计期采用伊朗太阳历。重量为产品净重，海关货值以美元计。HS 080251 和 080252 不含深加工产品。1404 年文件仅覆盖前 10 个月。此表请勿与下方月度数据相加。",
       "Period (Solar Hijri)": "期间（伊朗太阳历）",
       "Net weight (t)": "净重（吨）",
-      "In-shell (t)": "带壳（吨）",
-      "Kernels (t)": "果仁（吨）",
-      "Customs value (USD million)": "海关货值（百万美元）",
-      "1404 · first 10 months": "1404 年 · 前 10 个月",
       "Monthly shipments and estimate": "月度出货量与估算",
       "From Dey 1404 to 28 Azar 1405 (19 December 2026). Reported months are from the Iran Pistachio Association (IPA), based on Iranian customs. Net weights are sums of the reported product forms, rounded in the source; in-shell equivalent is a separate measure.": "从 1404 年第 10 月至 1405 年第 9 月第 28 天（2026 年 12 月 19 日）。已公布月份来自伊朗开心果协会（IPA）整理的伊朗海关数据。净重为各产品类别公布的取整重量之和；带壳等量是另一项指标。",
       "In-shell equivalent (t)": "折合带壳重量（吨）",
@@ -1335,7 +1305,7 @@
       "IPA: 2026 crop annual report": "IPA：2026 产季年度报告",
       "1405/09 · through day 28": "1405/09 · 截至第 28 天",
       "MEVERDI estimate": "MEVERDI 估算",
-      "Iran: 2024 and 2025 are Gregorian-year estimates, not official annual returns. Net weight sums in-shell and kernel shipments from IPA reports, with the December–January boundary month split by calendar days. Values apply the corresponding Iranian customs-period unit values by product form. The original Solar Hijri customs records are listed below.": "伊朗 2024 年和 2025 年为公历年度估算，并非官方年度报表。净重合计 IPA 报告中的带壳果与果仁出货，跨 12 月和 1 月的月份按天数分摊。金额采用对应伊朗海关统计期内各产品的单位货值估算。伊朗太阳历官方海关记录见下表。"
+      "Iran: 2024 and 2025 are Gregorian-year estimates, not official annual returns. Net weight sums in-shell and kernel shipments from IPA reports, with the December–January boundary month split by calendar days. Values apply the corresponding Iranian customs-period unit values by product form.": "伊朗 2024 年和 2025 年为公历年度估算，并非官方年度报表。净重合计 IPA 报告中的带壳果与果仁出货，跨 12 月和 1 月的月份按天数分摊。金额采用对应伊朗海关统计期内各产品的单位货值估算。"
     },
     "it": {
       "Data centre": "Centro dati",
@@ -1427,14 +1397,8 @@
       "European Union": "Unione europea",
       "World": "Mondo",
       "Iran exports": "Export iraniano",
-      "Iran pistachio exports: customs records": "Export iraniano di pistacchi: dati doganali",
-      "Solar Hijri reporting periods. Net product weight; customs values in USD. HS 080251 and 080252 exclude processed pistachio products. The 1404 file ends in Dey (month 10). These rows cannot be added to the monthly series below.": "Periodi del calendario solare iraniano, peso netto e valore doganale in dollari USA. Le voci HS 080251 e 080252 non includono i derivati trasformati. Il file del 1404 termina al decimo mese. Non sommare questi dati alla serie mensile qui sotto.",
       "Period (Solar Hijri)": "Periodo (calendario iraniano)",
       "Net weight (t)": "Peso netto (t)",
-      "In-shell (t)": "Con guscio (t)",
-      "Kernels (t)": "Sgusciati (t)",
-      "Customs value (USD million)": "Valore doganale (milioni USD)",
-      "1404 · first 10 months": "1404 · primi 10 mesi",
       "Monthly shipments and estimate": "Spedizioni mensili e stima",
       "From Dey 1404 to 28 Azar 1405 (19 December 2026). Reported months are from the Iran Pistachio Association (IPA), based on Iranian customs. Net weights are sums of the reported product forms, rounded in the source; in-shell equivalent is a separate measure.": "Dal decimo mese del 1404 al giorno 28 del nono mese del 1405 (19 dicembre 2026). I mesi pubblicati provengono dall’Iran Pistachio Association (IPA), sulla base dei dati doganali iraniani. Il peso netto somma le categorie arrotondate nella fonte; l’equivalente con guscio è una misura distinta.",
       "In-shell equivalent (t)": "Equivalente con guscio (t)",
@@ -1449,7 +1413,7 @@
       "IPA: 2026 crop annual report": "IPA: rapporto annuale 2026",
       "1405/09 · through day 28": "1405/09 · fino al giorno 28",
       "MEVERDI estimate": "Stima MEVERDI",
-      "Iran: 2024 and 2025 are Gregorian-year estimates, not official annual returns. Net weight sums in-shell and kernel shipments from IPA reports, with the December–January boundary month split by calendar days. Values apply the corresponding Iranian customs-period unit values by product form. The original Solar Hijri customs records are listed below.": "Iran: i dati 2024 e 2025 sono stime per anno gregoriano, non totali annuali ufficiali. Il peso netto somma le spedizioni in guscio e sgusciate dei rapporti IPA, ripartendo a giorni il mese a cavallo tra dicembre e gennaio. I valori sono stimati con il valore doganale unitario del corrispondente periodo iraniano per forma di prodotto. I dati doganali ufficiali secondo il calendario iraniano sono riportati sotto."
+      "Iran: 2024 and 2025 are Gregorian-year estimates, not official annual returns. Net weight sums in-shell and kernel shipments from IPA reports, with the December–January boundary month split by calendar days. Values apply the corresponding Iranian customs-period unit values by product form.": "Iran: i dati 2024 e 2025 sono stime per anno gregoriano, non totali annuali ufficiali. Il peso netto somma le spedizioni in guscio e sgusciate dei rapporti IPA, ripartendo a giorni il mese a cavallo tra dicembre e gennaio. I valori sono stimati con il valore doganale unitario del corrispondente periodo iraniano per forma di prodotto."
     },
     "de": {
       "Data centre": "Datenzentrum",
@@ -1541,14 +1505,8 @@
       "European Union": "Europäische Union",
       "World": "Welt",
       "Iran exports": "Irans Exporte",
-      "Iran pistachio exports: customs records": "Irans Pistazienexporte: Zolldaten",
-      "Solar Hijri reporting periods. Net product weight; customs values in USD. HS 080251 and 080252 exclude processed pistachio products. The 1404 file ends in Dey (month 10). These rows cannot be added to the monthly series below.": "Zeiträume nach iranischem Sonnenkalender. Nettogewicht und Zollwert in US-Dollar. Die HS-Codes 080251 und 080252 erfassen keine weiterverarbeiteten Produkte. Die Datei für 1404 endet nach dem 10. Monat. Die Werte dürfen nicht mit der Monatsreihe unten addiert werden.",
       "Period (Solar Hijri)": "Zeitraum (iranischer Kalender)",
       "Net weight (t)": "Nettogewicht (t)",
-      "In-shell (t)": "Mit Schale (t)",
-      "Kernels (t)": "Kerne (t)",
-      "Customs value (USD million)": "Zollwert (Mio. USD)",
-      "1404 · first 10 months": "1404 · erste 10 Monate",
       "Monthly shipments and estimate": "Monatliche Lieferungen und Schätzung",
       "From Dey 1404 to 28 Azar 1405 (19 December 2026). Reported months are from the Iran Pistachio Association (IPA), based on Iranian customs. Net weights are sums of the reported product forms, rounded in the source; in-shell equivalent is a separate measure.": "Vom 10. Monat 1404 bis zum 28. Tag des 9. Monats 1405 (19. Dezember 2026). Die veröffentlichten Monate stammen von der Iran Pistachio Association (IPA) und basieren auf iranischen Zolldaten. Das Nettogewicht summiert die gerundeten Produktgruppen; das Schalenäquivalent ist eine eigene Kennzahl.",
       "In-shell equivalent (t)": "Äquivalent mit Schale (t)",
@@ -1563,7 +1521,7 @@
       "IPA: 2026 crop annual report": "IPA: Jahresbericht Ernte 2026",
       "1405/09 · through day 28": "1405/09 · bis zum 28. Tag",
       "MEVERDI estimate": "MEVERDI-Schätzung",
-      "Iran: 2024 and 2025 are Gregorian-year estimates, not official annual returns. Net weight sums in-shell and kernel shipments from IPA reports, with the December–January boundary month split by calendar days. Values apply the corresponding Iranian customs-period unit values by product form. The original Solar Hijri customs records are listed below.": "Iran: Die Zahlen für 2024 und 2025 sind Schätzungen nach gregorianischem Kalender, keine amtlichen Jahressummen. Das Nettogewicht basiert auf IPA-Lieferdaten für Pistazien mit Schale und Kerne; der Monat über den Jahreswechsel wird tageweise aufgeteilt. Die Werte beruhen auf den Zollwerten je kg der jeweiligen iranischen Zeiträume und Produktformen. Die amtlichen Zolldaten nach iranischem Kalender stehen unten."
+      "Iran: 2024 and 2025 are Gregorian-year estimates, not official annual returns. Net weight sums in-shell and kernel shipments from IPA reports, with the December–January boundary month split by calendar days. Values apply the corresponding Iranian customs-period unit values by product form.": "Iran: Die Zahlen für 2024 und 2025 sind Schätzungen nach gregorianischem Kalender, keine amtlichen Jahressummen. Das Nettogewicht basiert auf IPA-Lieferdaten für Pistazien mit Schale und Kerne; der Monat über den Jahreswechsel wird tageweise aufgeteilt. Die Werte beruhen auf den Zollwerten je kg der jeweiligen iranischen Zeiträume und Produktformen."
     }
   }
 }
