@@ -197,14 +197,65 @@ def route_finder():
     return '<div data-filterable data-pairs>'+line_filter('Search origin or importer',countries)+routes()+'<p data-empty hidden>No matching route in this selection.</p></div>'
 def comparison(data,what,a,b):
     return table([what,a,b,'Change'],[[k,f'{x:,.2f}' if data is not crop else f'{x:,}',f'{y:,.2f}' if data is not crop else f'{y:,}',change(y,x)] for k,x,y in data],what+' comparison','total' if data is not shipments else '')
+def iran_export_panel():
+    official = [
+        ('1402', 92697283, 73305622, 19391661, 679260619),
+        ('1403', 175699516, 144240225, 31459291, 1620038699),
+        ('1404 · first 10 months', 107330261, 76852799, 30477462, 791288319),
+    ]
+    assert all(total == shell + kernel for _, total, shell, kernel, _ in official)
+    annual = table(
+        ['Period (Solar Hijri)', 'Net weight (t)', 'In-shell (t)', 'Kernels (t)', 'Customs value (USD million)'],
+        [[period, f'{total/1000:,.3f}', f'{shell/1000:,.3f}', f'{kernel/1000:,.3f}', f'{usd/1000000:,.2f}']
+         for period, total, shell, kernel, usd in official],
+        'Iran pistachio exports: customs records')
+    # IPA crop years begin in Mehr. Product weights sum the five reported shipment forms.
+    reported = [
+        ('1404/10', 10092, 13531), ('1404/11', 13273, 18481), ('1404/12', 6935, 8756),
+        ('1405/01', 5364, 6866), ('1405/02', 7033, 9132), ('1405/03', 4339, 6438),
+        ('1405/04', 3600, 5307), ('1405/05', 5383, 7275), ('1405/06', 6702, 9220),
+        ('1405/07', 10653, 12794), ('1405/08', 12979, 15255),
+    ]
+    # 2022–2025 crop seasons: month 3 divided by the first two months' total.
+    ratios = sorted(a/b for a,b in [(10031,16508), (15624,30400), (25061,57712), (16019,45459)])
+    base_eq = sum(row[2] for row in reported[-2:])
+    product_share = sum(row[1] for row in reported[-2:]) / base_eq
+    scenario_eq = [base_eq * ratio * 28/30 for ratio in [ratios[0], (ratios[1]+ratios[2])/2, ratios[-1]]]
+    scenario_net = [eq * product_share for eq in scenario_eq]
+    def approximate(value):
+        return f'≈{round(value,-2):,.0f}'
+    def interval(low, high):
+        return f'{round(low,-2):,.0f}–{round(high,-2):,.0f}'
+    data = [[f'<bdi>{period}</bdi>', f'{net:,}', f'{eq:,}', 'Reported (IPA)'] for period,net,eq in reported]
+    net_total, eq_total = (sum(row[i] for row in reported) for i in [1,2])
+    data += [
+        ['1405/09 · through day 28', approximate(scenario_net[1]), approximate(scenario_eq[1]), '<strong>Estimated (MEVERDI)</strong>'],
+        ['Total · 11 reported months', f'{net_total:,}', f'{eq_total:,}', 'Reported (IPA)'],
+        ['Total · including estimate', approximate(net_total+scenario_net[1]), approximate(eq_total+scenario_eq[1]), 'Estimated (MEVERDI)'],
+    ]
+    monthly = table(['Period (Solar Hijri)', 'Net weight (t)', 'In-shell equivalent (t)', 'Status'], data, 'Monthly shipments and estimate')
+    sensitivity = table(['Period (Solar Hijri)', 'Net weight (t)', 'In-shell equivalent (t)'],
+                        [['Azar 1405 estimate through day 28', interval(scenario_net[0], scenario_net[-1]), interval(scenario_eq[0], scenario_eq[-1])]],
+                        'Azar 1405 estimate through day 28')
+    links = ('<p class="details"><a href="https://www.iranpistachio.org/en/images/stat/2025/annual_report12_2025.pdf">'
+             'IPA: 2025 crop annual report</a> · '
+             '<a href="https://www.iranpistachio.org/en/images/stat/2026/annual_report2_2026.pdf">'
+             'IPA: 2026 crop annual report</a></p>')
+    return block('iran-exports', 'Iran pistachio exports: customs records',
+                 "Solar Hijri reporting periods. Net product weight; customs values in USD. HS 080251 and 080252 exclude processed pistachio products. The 1404 file ends in Dey (month 10). These rows cannot be added to the monthly series below.", annual) + block(
+                 'iran-monthly-shipments', 'Monthly shipments and estimate',
+                 "Monthly shipments and estimate",
+                 monthly + '<p class="details">IPA: 2025 crop annual report</p>' + sensitivity + links)
+
 def trade_page():
     out=title('Data centre','Pistachio trade','Compare two years of customs returns, follow US monthly shipments and check the global harvest balance. All weights are metric.')
-    out+=toolsbar([('Imports','#imports'),('Exports','#exports'),('By origin','#partners'),('US shipments','#shipments'),('Production','#crop')])
+    out+=toolsbar([('Imports','#imports'),('Exports','#exports'),('Iran exports','#iran-exports'),('By origin','#partners'),('US shipments','#shipments'),('Production','#crop')])
     out+='<div class="callout"><p>Annual tables use HS 080250 for fresh or dried pistachios, including both shells and kernels. USD/kg is a customs unit value. A dash indicates missing data. Swipe wide tables to see all columns.</p>'+customs_csv()+'</div>'
     out+='<div data-filterable data-tables>'+line_filter('Filter annual trade by reporter')
     for d,k in [('Imports','im'),('Exports','ex')]:
         out+=block(d.lower(),d+' by country','Selected reporters · All trading partners · Value in thousands of US dollars',customs(k),k+'full '+k+'24')
     out+='<p data-empty hidden>No matching reporter. Check the selected bilateral routes below.</p></div>'
+    out+=iran_export_panel()
     out+=block('partners','Imports by origin · 2025','Selected routes as reported by the importing country. These figures overlap with national totals and cover only selected destinations. Import and export reports can differ because of valuation, timing and transit.',route_finder(),' '.join(mirror.values()))
     out+=block('shipments','US export shipments','November 2026 compared with the same month a year earlier. The Administrative Committee for Pistachios tracks handler shipments. The total covers all destinations.',comparison(forms,'Product form','Nov 2025 t','Nov 2026 t')+'<h3>Selected destinations</h3>'+comparison(shipments,'Destination','Nov 2025 t','Nov 2026 t'),'nov novlb cali')
     out+=block('crop','Pistachio production','In-shell tonnes by marketing year, USDA’s October 2026 assessment. The EU aggregate includes Spain, Italy and Greece.',comparison(crop,'Market','2024/25 t','2025/26 t'),'usdanew')
