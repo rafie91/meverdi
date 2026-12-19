@@ -11,8 +11,8 @@ class EditorialSeriesTests(TestCase):
         self.assertEqual(len(SERIES_SLUGS), 10)
         self.assertEqual(len(set(SERIES_SLUGS)), 10)
         self.assertEqual(len(set(SERIES_PICTURES.values())), 10)
-        self.assertEqual(len({photo['file'] for photo in EDITORIAL_PHOTOS.values()}), 10)
-        self.assertEqual(len({photo['page'] for photo in EDITORIAL_PHOTOS.values()}), 10)
+        self.assertEqual(len({EDITORIAL_PHOTOS[key]['file'] for key in SERIES_PICTURES.values()}), 10)
+        self.assertEqual(len({EDITORIAL_PHOTOS[key]['page'] for key in SERIES_PICTURES.values()}), 10)
         for photo in EDITORIAL_PHOTOS.values():
             response = self.client.get('/assets/' + photo['file'])
             self.assertEqual(response.status_code, 200)
@@ -41,3 +41,16 @@ class EditorialSeriesTests(TestCase):
                     self.assertGreaterEqual(len(re.findall(r'hreflang=', html)), len(LANGUAGES))
                     self.assertTrue(any(url in unescape(html) for key, (_, _, _, url) in SERIES_REFS.items()
                                         if key.startswith(f'series-{slug}-')))
+
+    def test_shell_and_kernel_guide_uses_real_cover(self):
+        photo = EDITORIAL_PHOTOS['yield-guide']
+        for lang in ('en', 'fa', 'de', 'tr'):
+            with self.subTest(lang=lang):
+                url = localized_url(lang, '/articles/shell-vs-kernel-buying-price/')
+                response = self.client.get(url)
+                self.assertEqual(response.status_code, 200)
+                body = unescape(response.content.decode())
+                self.assertIn(f'src="/assets/{photo["file"]}"', body)
+                self.assertIn(photo['labels'][lang], body)
+                self.assertIn(photo['page'], body)
+                self.assertNotIn('buyer-illustration yield-guide', body)

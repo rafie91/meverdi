@@ -188,5 +188,24 @@
     "width": 960,
     "height": 720,
     "file": "editorial-photo-sorting.webp"
+  },
+  "yield-guide": {
+    "page": "https://commons.wikimedia.org/wiki/File:CSIRO_ScienceImage_3512_Pistachio_nuts.jpg",
+    "artist": "Carl Davies / CSIRO",
+    "license": "CC BY 3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0",
+    "labels": {
+      "en": "Open pistachio shells next to a shelled green kernel",
+      "fa": "پسته با پوستِ باز در کنار مغز سبز پسته",
+      "de": "Offene Pistazienschalen neben einem grünen Pistazienkern",
+      "tr": "Yeşil Antep fıstığı içinin yanında açık kabuklu fıstıklar",
+      "ar": "فستق بقشر مفتوح بجوار لبّة فستق خضراء",
+      "ru": "Раскрытые скорлупки рядом с зелёным ядром фисташки",
+      "zh": "开口带壳开心果旁的绿色果仁",
+      "it": "Pistacchi con guscio aperto accanto a un seme verde sgusciato"
+    },
+    "width": 900,
+    "height": 586,
+    "file": "editorial-photo-shell-versus-kernel.webp"
   }
 }
