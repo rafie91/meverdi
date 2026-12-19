@@ -507,7 +507,7 @@ EN_PRICE_COPY = {
 # weekly quote ends on a Sunday, so use the last preceding ECB fixing.
 ECB_EURO_RATES = {
     '2026-12-04': {'USD': Decimal('1.0801')},
-    '2026-12-18': {'USD': Decimal('1.0704'), 'TRY': Decimal('55.0372')},
+    '2026-12-18': {'USD': Decimal('1.0704'), 'TRY': Decimal('55.0372'), 'CNY': Decimal('7.1757')},
 }
 ECB_USD_SERIES = 'https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/eurofxref-graph-usd.en.html'
 ECB_TRY_SERIES = 'https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/eurofxref-graph-try.en.html'
@@ -574,10 +574,36 @@ def latest_price_sections(copy=None, varieties=None, nizip_products=None):
                               table([esc(h) for h in copy['headings']], rows, copy['titles'][i]) + local_fx, source))
     return ''.join(sections)
 
+# Daily published range from Shuangfu's own market bulletin (开心果, 公斤).
+CHINA_QUOTE = ('2026-12-18', '82', '84', 'https://www.sfgjnm.com/')
+CHINA_FIXING = '2026-12-18'
+
+def china_price_section():
+    day, low, high, url = CHINA_QUOTE
+    fixing = CHINA_FIXING
+    factors = ECB_EURO_RATES[fixing]
+    bounds = [Decimal(x) for x in (low, high)]
+    usd = '–'.join(f'{market_usd(value,"CNY",fixing):,.2f}' for value in bounds)
+    cny = '–'.join(f'{value:g}' for value in bounds)
+    market=(f'<a class="textlink" href="{esc(url)}">Shuangfu wholesale market · Chongqing</a> · '
+            f'<time datetime="{esc(day)}"><bdi>{esc(day)}</bdi></time>')
+    fx=(f'<p class="details">{ecb_reference("CNY")} · '
+        f'<time datetime="{esc(fixing)}"><bdi>{esc(fixing)}</bdi></time> · '
+        f'<bdi>1 EUR = {factors["USD"]:.4f} USD = {factors["CNY"]:.4f} CNY</bdi></p>')
+    return block('cn','China','Local wholesale quotation, not a national average.',
+                 table(['Product','Market and date','Latest price per kg'],
+                       [('Pistachios · grade and origin not specified', market,
+                         highlighted_price(usd, f'{cny} CNY/kg'))],'China')+fx)
+
+def ecb_reference(currency):
+    ccy=esc(currency)
+    return ('<a class="textlink" href="https://www.ecb.europa.eu/stats/policy_and_exchange_rates/'
+            f'euro_reference_exchange_rates/html/eurofxref-graph-{ccy.lower()}.en.html">ECB · EUR/{ccy}</a>')
+
 def prices_page():
     out=title('Market watch','Pistachio prices','Latest published rates by market. Each list shows its observation date, currency and price basis.')
-    out+='<nav class="trade-shortcuts price-shortcuts" aria-label="Choose a market"><a href="#iran">Iran</a><a href="#nizip">Türkiye</a><a href="#spain">Spain</a><a href="#greece">Greece</a><a href="#us">United States</a><a href="#it">Italy</a><a href="#units">Unit converter</a></nav>'
-    out+=latest_price_sections()+western_price_sections()
+    out+='<nav class="trade-shortcuts price-shortcuts" aria-label="Choose a market"><a href="#iran">Iran</a><a href="#nizip">Türkiye</a><a href="#spain">Spain</a><a href="#greece">Greece</a><a href="#us">United States</a><a href="#it">Italy</a><a href="#cn">China</a><a href="#units">Unit converter</a></nav>'
+    out+=latest_price_sections()+western_price_sections()+china_price_section()
     out+=inline_ad('prices')
     out+=block('units','Compare price units','This calculator changes weight units while keeping the currency and product unchanged.',"""<div class="convert"><label>Quoted price<input id="amount" type="number" min="0" step="any" value="11.30" inputmode="decimal"></label>
     <label>Currency<select id="currency"><option>EUR</option><option>USD</option><option>TRY</option><option>IRR</option><option>AUD</option><option>GBP</option><option>CNY</option></select></label>

@@ -49,6 +49,17 @@ MARKET_ROTATION_COPY = {
     "de": ["Veröffentlichte Preise wechseln alle 10 Minuten. Es sind keine Echtzeitpreise.","Großhandel Boston · USDA","Kalifornien · 1-lb-Packungen","Großhandel Rom · CAR","Kalifornien · 18–20","Kalifornien · geschält","Markt und Datum","Letzter Preis / kg"],
 }
 
+CHINA_PRICE_KEYS = ["China","Shuangfu wholesale market · Chongqing","Pistachios · grade and origin not specified","Local wholesale quotation, not a national average."]
+CHINA_PRICE_COPY = {
+    "fa": ["چین","بازار عمده‌فروشی شوانگ‌فو · چونگ‌چینگ","پسته · گرید و مبدأ اعلام نشده","نرخ اعلامی یک بازار عمده‌فروشی است، نه میانگین چین."],
+    "tr": ["Çin","Shuangfu toptan pazarı · Chongqing","Antep fıstığı · Sınıf ve menşe belirtilmedi","Yerel toptan fiyat; ulusal ortalama değildir."],
+    "ar": ["الصين","سوق شوانغفو للجملة · تشونغتشينغ","فستق · لم تُذكر الدرجة أو المنشأ","سعر معلن في سوق جملة محلي، وليس متوسطًا وطنيًا."],
+    "ru": ["Китай","Оптовый рынок Шуанфу · Чунцин","Фисташки · класс и происхождение не указаны","Местная оптовая котировка, не средняя по стране."],
+    "zh": ["中国","双福国际农贸城 · 重庆","开心果 · 规格及产地未注明","当地批发市场报价，并非全国均价。"],
+    "it": ["Cina","Mercato all’ingrosso Shuangfu · Chongqing","Pistacchi · Categoria e origine non indicate","Quotazione all’ingrosso locale, non una media nazionale."],
+    "de": ["China","Großmarkt Shuangfu · Chongqing","Pistazien · Güteklasse und Herkunft nicht angegeben","Lokale Großhandelsnotierung, kein Landesdurchschnitt."],
+}
+
 class PageTranslator(HTMLParser):
     SENSITIVE_TEXT=('script','style')
     def __init__(self, mapping, link):
@@ -119,6 +130,8 @@ def render_shared(request, lang, page, extra_publications):
     translations={**ed.TRADE[lang],**UI[lang],**common,'Growing regions':HARVEST_COPY[lang]['Growing regions']}
     if page in ('/', '/prices/'):
         translations.update(zip(MARKET_ROTATION_KEYS, MARKET_ROTATION_COPY[lang], strict=True))
+    if page == '/prices/':
+        translations.update(zip(CHINA_PRICE_KEYS, CHINA_PRICE_COPY[lang], strict=True))
     if page == '/':
         translations.update(VARIETIES.get(lang, {}))
         translations.update(zip((row[0] for row in session), TR_PRODUCTS[lang], strict=True))

@@ -29,14 +29,24 @@ class MarketWatchTests(TestCase):
                     self.assertEqual(len(set(values)), len(values))
                 self.assertIn(localized_url(lang, '/prices/')+'#iran', body)
 
-    def test_price_list_has_all_six_markets(self):
+    def test_price_list_has_all_seven_markets(self):
         for lang in ('en', *LOCALES):
             with self.subTest(lang=lang):
                 body = self.client.get(localized_url(lang, '/prices/')).content.decode()
-                for key in ('iran', 'nizip', 'spain', 'greece', 'us', 'it'):
+                for key in ('iran', 'nizip', 'spain', 'greece', 'us', 'it', 'cn'):
                     self.assertIn(f'<section class="datablock" id="{key}">', body)
                     self.assertIn(f'href="#{key}"', body)
                 for rate in ('$20.67', '$17.14', '$32.13'):
                     self.assertIn(rate, body)
                 for ref in ('ams_2288_01705.pdf', 'O.17.12.2026.pdf'):
                     self.assertIn(ref, body)
+
+    def test_china_shows_original_range_and_dated_conversion_only_on_prices_page(self):
+        for lang in ('en', *LOCALES):
+            with self.subTest(lang=lang):
+                home = self.client.get(localized_url(lang, '/')).content.decode()
+                self.assertNotIn('data-market="cn"', home)
+                body = self.client.get(localized_url(lang, '/prices/')).content.decode()
+                china = body.split('id="cn">', 1)[1].split('</section>', 1)[0]
+                for field in ('2026-12-18', '82–84 CNY/kg', '$12.23–12.53', 'sfgjnm.com', '7.1757 CNY'):
+                    self.assertIn(field, china)
