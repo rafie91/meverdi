@@ -1,0 +1,1851 @@
+{
+  "date": "2026-12-19",
+  "stories": [
+    {
+      "slug": "organic-pistachio-lot-traceability",
+      "topic": "Organic",
+      "sources": [
+        {
+          "label": "EU organic regulation, Article 35",
+          "url": "https://eur-lex.europa.eu/eli/reg/2018/848/oj/eng"
+        },
+        {
+          "label": "European Commission: trade in organic products and TRACES",
+          "url": "https://agriculture.ec.europa.eu/farming/organic-farming/trade_en"
+        },
+        {
+          "label": "EU food traceability, Article 18",
+          "url": "https://eur-lex.europa.eu/eli/reg/2002/178/oj/eng"
+        },
+        {
+          "label": "EU maximum levels for contaminants in food",
+          "url": "https://eur-lex.europa.eu/eli/reg/2023/915/oj/eng"
+        }
+      ],
+      "locales": {
+        "en": {
+          "title": "How to verify an organic pistachio lot before buying",
+          "deck": "Follow the paperwork from the certified supplier to the pallet you receive, and keep quality checks separate.",
+          "sections": [
+            [
+              "Check the scope of the certificate",
+              "Ask for the current organic certificate and any schedules that clarify what it covers. Match the legal entity on the quotation to the certificate holder, and check the validity dates, certifier, product category and covered activities. If a different company shells, packs or stores the pistachios, identify that company and ask how the activity is covered. An orchard certificate alone does not tell you who packed the kernels on offer."
+            ],
+            [
+              "Follow the lot code, not just the supplier name",
+              "Ask for a specimen label and agree which lot codes will appear on the pallet labels, packing list and commercial paperwork. Match weights and quantities as well as codes. If the supplier splits, blends or repacks lots, ask for a record that links the incoming lots to the new code; an internal code can change, but the link should not disappear. For an organic shipment entering the EU, check with the importer that the electronic certificate of inspection for that consignment is handled in TRACES."
+            ],
+            [
+              "Keep organic status and lot acceptance separate",
+              "Ask for the grade specification and lot-specific test evidence separately. For pistachios, agree how aflatoxin results will be documented for the intended market and use. An organic certificate concerns compliance with the organic standard; it is not a grade report or proof of a particular aflatoxin result. At receipt, record which lots arrived. If the codes, quantities or documents disagree, keep the affected pallets aside and resolve the discrepancy before releasing them as organic."
+            ]
+          ]
+        },
+        "fa": {
+          "title": "ردیابی پستهٔ ارگانیک در خرید عمده؛ از گواهی تا پالت",
+          "deck": "قبل از خرید، زنجیرهٔ اسناد را تا شمارهٔ بچ دنبال کنید و ارگانیک‌بودن را جدا از کیفیت بسنجید.",
+          "sections": [
+            [
+              "دامنهٔ گواهی را بخوانید",
+              "گواهی معتبر ارگانیک و هر پیوستی را که دامنه‌اش را روشن می‌کند بخواهید. نام حقوقی روی پیش‌فاکتور را با دارندهٔ گواهی تطبیق دهید و مرجع صادرکننده، تاریخ اعتبار، گروه محصول و فعالیت‌های تحت پوشش را کنترل کنید. اگر مغزکردن، بسته‌بندی یا انبارداری را شرکت دیگری انجام می‌دهد، نام آن را بگیرید و بپرسید آن فعالیت تحت پوشش کدام گواهی یا سازوکار کنترلی است. گواهی باغ به‌تنهایی نشان نمی‌دهد چه کسی مغز پسته‌ای را که برایتان قیمت داده‌اند بسته‌بندی کرده است."
+            ],
+            [
+              "کد بچ را تا بار تحویلی دنبال کنید",
+              "نمونهٔ برچسب بگیرید و مشخص کنید کد کدام بچ روی پالت، فهرست بسته‌بندی و مدارک تجاری درج می‌شود. کنار کدها، وزن و تعداد بسته‌ها را هم تطبیق دهید. اگر بچ‌ها تفکیک، مخلوط یا دوباره بسته‌بندی شدند، مدرکی بخواهید که کد جدید را به بچ‌های ورودی وصل کند. کد داخلی می‌تواند تغییر کند، اما ارتباط دو طرف باید مستند بماند. برای محموله‌ای که به‌عنوان ارگانیک وارد اتحادیهٔ اروپا می‌شود، از واردکننده بخواهید وضعیت گواهی الکترونیکی بازرسی همان محموله را در TRACES بررسی کند."
+            ],
+            [
+              "گواهی ارگانیک جای پذیرش کیفی را نمی‌گیرد",
+              "مشخصات درجه‌بندی و نتایج آزمون همان بچ را جداگانه بخواهید. از قبل توافق کنید نتیجهٔ آفلاتوکسین برای بازار مقصد و کاربرد مدنظر چطور مستند شود. گواهی ارگانیک انطباق با استاندارد تولید ارگانیک را پوشش می‌دهد؛ نه تأیید درجهٔ کیفی است و نه نتیجهٔ آزمایش آفلاتوکسین. هنگام تحویل، بچ‌های دریافتی را ثبت کنید. اگر کد، وزن یا مدرک نمی‌خواند، پالت‌های مربوط را جدا نگه دارید تا مغایرت پیش از عرضهٔ ارگانیک رفع شود."
+            ]
+          ]
+        },
+        "de": {
+          "title": "Bio-Pistazien im Großhandel: So prüfen Sie die Rückverfolgbarkeit",
+          "deck": "Vom Bio-Zertifikat bis zum Palettenetikett: So ordnen Sie die Unterlagen der angebotenen Partie zu.",
+          "sections": [
+            [
+              "Prüfen Sie den Geltungsbereich des Zertifikats",
+              "Fordern Sie das aktuelle Bio-Zertifikat und gegebenenfalls die zugehörigen Anlagen an. Vergleichen Sie den Firmennamen im Angebot mit dem Zertifikatsinhaber. Achten Sie auf die Gültigkeitsdauer, die Kontrollstelle, die Produktkategorie und die erfassten Tätigkeiten. Übernimmt ein anderes Unternehmen das Schälen, Verpacken oder Lagern, fragen Sie, wie seine Tätigkeit abgedeckt ist. Das Zertifikat eines Anbaubetriebs verrät noch nicht, wer die angebotenen Kerne verpackt hat."
+            ],
+            [
+              "Verfolgen Sie den Chargencode",
+              "Bitten Sie um ein Musteretikett und vereinbaren Sie, welche Chargencodes auf Palettenetiketten, Packliste und Handelspapieren stehen sollen. Gleichen Sie auch Gewichte und Stückzahlen ab. Wird eine Charge geteilt, mit einer anderen gemischt oder umgepackt, lassen Sie sich die Zuordnung der ursprünglichen Chargen zum neuen Code zeigen. Für Bio-Einfuhren in die EU klären Sie mit dem Importeur, ob die elektronische Kontrollbescheinigung für genau diese Sendung in TRACES erfasst ist."
+            ],
+            [
+              "Trennen Sie Bio-Status und Warenfreigabe",
+              "Vereinbaren Sie die Qualitätsspezifikation und die chargenbezogenen Prüfnachweise getrennt. Legen Sie vorher fest, wie Aflatoxin-Befunde für den vorgesehenen Markt und Verwendungszweck dokumentiert werden. Das Bio-Zertifikat bestätigt die Einhaltung der Bio-Vorgaben im bescheinigten Umfang. Es ist weder ein Gütezeugnis noch ein Aflatoxin-Befund. Erfassen Sie beim Wareneingang die tatsächlich gelieferten Chargen. Stellen Sie betroffene Paletten zurück, wenn Codes, Mengen oder Unterlagen voneinander abweichen."
+            ]
+          ]
+        },
+        "tr": {
+          "title": "Organik Antep fıstığında parti izlenebilirliği nasıl doğrulanır?",
+          "deck": "Toptan alımda organik sertifikadan palet etiketine uzanan belge zincirini takip edin.",
+          "sections": [
+            [
+              "Sertifikanın kapsamını kontrol edin",
+              "Güncel organik sertifikayı ve kapsamı açıklayan ekleri isteyin. Teklifteki ticari unvanı sertifika sahibiyle karşılaştırın. Sertifika kuruluşunu, geçerlilik süresini, ürün kategorisini ve kapsanan faaliyetleri kontrol edin. Kabuk kırma, paketleme veya depolamayı başka bir firma yapıyorsa bu firmanın faaliyetinin nasıl kapsandığını sorun. Üreticinin sertifikası tek başına teklif edilen iç fıstığı kimin paketlediğini göstermez."
+            ],
+            [
+              "Parti kodunu palete kadar takip edin",
+              "Örnek etiket isteyin. Palet etiketlerinde, çeki listesinde ve ticari belgelerde hangi parti kodlarının bulunacağını netleştirin; kodların yanı sıra ağırlıkları ve miktarları da eşleştirin. Parti bölünür, karıştırılır ya da yeniden paketlenirse giriş partilerini yeni koda bağlayan kaydı isteyin. AB’ye organik olarak giren bir sevkiyat için ithalatçıyla görüşüp o sevkiyata ait elektronik kontrol sertifikasının TRACES üzerinden takip edildiğini doğrulayın."
+            ],
+            [
+              "Organik statü ile kalite kabulünü ayırın",
+              "Kalite şartnamesini ve partiye ait test belgelerini ayrı isteyin. Hedef pazar ve kullanım için aflatoksin sonucunun nasıl belgeleneceğini baştan kararlaştırın. Organik sertifika organik kurallara uygunluğu kapsar; kalite sınıfını veya belirli bir aflatoksin sonucunu kanıtlamaz. Mal kabulünde gelen partileri kaydedin. Kodlar, miktarlar veya belgeler uyuşmazsa ilgili paletleri ayırın ve ürünleri organik olarak serbest bırakmadan önce farkı giderin."
+            ]
+          ]
+        },
+        "ar": {
+          "title": "كيف تتحقق من تتبّع دفعة الفستق العضوي قبل شرائها؟",
+          "deck": "راجع سلسلة المستندات من شهادة المورّد إلى ملصق المنصّة التي تستلمها، وافصل التحقق العضوي عن فحص الجودة.",
+          "sections": [
+            [
+              "اقرأ نطاق الشهادة",
+              "اطلب شهادة عضوية سارية وأي ملاحق توضّح نطاقها. طابق الاسم القانوني الوارد في العرض مع اسم حامل الشهادة، وتحقق من جهة الإصدار وفترة الصلاحية وفئة المنتجات والأنشطة المشمولة. اسأل إن كانت شركة مختلفة تتولى التقشير أو التعبئة أو التخزين وكيف يشملها نظام الرقابة. شهادة المزرعة وحدها لا تحدد من عبّأ اللب المعروض للبيع."
+            ],
+            [
+              "تتبّع رمز الدفعة حتى الاستلام",
+              "اطلب نموذج ملصق واتفق على رموز الدفعات التي ستظهر على المنصّات وقائمة التعبئة والمستندات التجارية. طابق الأوزان والكميات أيضًا. وإذا قُسّمت الدفعة أو خُلِطت أو أُعيدت تعبئتها، فاطلب سجلًا يربط رمزها الجديد بالدفعات الواردة. وعند دخول شحنة عضوية إلى الاتحاد الأوروبي، تحقق مع المستورد من وضع شهادة الفحص الإلكترونية الخاصة بتلك الشحنة في نظام TRACES."
+            ],
+            [
+              "افصل الصفة العضوية عن قبول الجودة",
+              "اطلب مواصفات الدرجة ونتائج الاختبار الخاصة بالدفعة كلًا على حدة. اتفق مسبقًا على طريقة توثيق نتائج الأفلاتوكسين وفق السوق المستهدفة والاستخدام المقصود. شهادة العضوية تثبت الامتثال للمعيار العضوي ضمن نطاقها؛ فهي ليست شهادة درجة جودة ولا نتيجة فحص أفلاتوكسين. سجّل الدفعات التي تسلّمتها فعلًا، واعزل المنصّات المعنية عند تعارض الرموز أو الكميات أو المستندات حتى يُحل التعارض."
+            ]
+          ]
+        },
+        "ru": {
+          "title": "Как проверить прослеживаемость партии органических фисташек",
+          "deck": "Проследите документы от сертификата поставщика до маркировки палеты и проверяйте качество отдельно.",
+          "sections": [
+            [
+              "Проверьте область действия сертификата",
+              "Запросите действующий органический сертификат вместе с приложениями, если в них уточняется область действия. Сверьте юридическое лицо в предложении с держателем сертификата. Проверьте срок действия, орган сертификации, категорию продукции и охваченные операции. Если фисташки очищает, упаковывает или хранит другая компания, узнайте, как контролируется её деятельность. Сертификат хозяйства сам по себе не показывает, кто упаковал предложенные вам ядра."
+            ],
+            [
+              "Проследите код партии до палеты",
+              "Запросите образец этикетки и согласуйте, какие коды будут указаны на палетах, в упаковочном листе и в коммерческих документах. Сверьте также вес и количество упаковок. При разделении, смешивании или переупаковке попросите запись, которая связывает исходные партии с новым кодом. Если груз ввозится в ЕС как органический, уточните у импортёра, оформляется ли электронный сертификат проверки этой поставки в TRACES."
+            ],
+            [
+              "Разделяйте органический статус и приёмку качества",
+              "Запрашивайте спецификацию сорта и результаты испытаний конкретной партии отдельно. Заранее согласуйте, как будут документированы результаты по афлатоксинам с учётом рынка и назначения продукции. Органический сертификат подтверждает соблюдение органических требований в пределах своей области действия. Он не заменяет ни отчёт о товарном сорте, ни лабораторный протокол. При приёмке запишите фактические партии; при расхождениях отложите соответствующие палеты до их устранения."
+            ]
+          ]
+        },
+        "zh": {
+          "title": "批量采购有机开心果，怎样核对批次追溯？",
+          "deck": "从供应商证书追查到收货托盘，把有机资质核验与质量验收分开。",
+          "sections": [
+            [
+              "先核对证书覆盖范围",
+              "索取现行有机证书及说明认证范围的附件，对照报价单上的法人名称和持证人，并核查有效期、发证机构、产品类别及获认证的业务环节。若去壳、包装或仓储由另一企业负责，应问清该环节如何纳入认证或监管。只有果园的证书，不能说明报价里的开心果仁由谁包装。"
+            ],
+            [
+              "让单据对得上实物批号",
+              "请供应商提供标签样本，事先约定哪些批号会出现在托盘标签、装箱单和商业单据上。除批号外，还要核对重量和件数。遇到拆批、拼批或重新包装，应索取能把新批号追溯到原批次的记录。作为有机产品进口欧盟时，应向进口商核对本票货物在 TRACES 系统中的电子检查证书，而不是只看供应商的有机证书。"
+            ],
+            [
+              "把有机身份和质量放行分开",
+              "分别索取等级规格和对应本批货物的检测资料。事先约定如何依据目标市场和产品用途记录黄曲霉毒素检测结果。有机证书只说明其认证范围内符合有机规则，既不是等级报告，也不能证明某批货的黄曲霉毒素检测结果。到货时记录实际收到的批次；如果批号、数量或单证不一致，先隔离有关托盘，解决差异后再按有机产品放行。"
+            ]
+          ]
+        },
+        "it": {
+          "title": "Pistacchi biologici all’ingrosso: come verificare la tracciabilità del lotto",
+          "deck": "Collega il certificato bio alla merce che ricevi, senza confonderlo con i controlli di qualità.",
+          "sections": [
+            [
+              "Controlla l’ambito del certificato",
+              "Richiedi il certificato biologico in corso di validità e gli eventuali allegati. Verifica che la ragione sociale dell’offerta corrisponda al titolare e controlla organismo di certificazione, validità, categorie di prodotto e attività coperte. Se sgusciatura, confezionamento o stoccaggio sono affidati a un altro operatore, chiedi come rientrano nel sistema dei controlli. Il certificato dell’azienda agricola, da solo, non dice chi ha confezionato i pistacchi sgusciati dell’offerta."
+            ],
+            [
+              "Segui il codice del lotto fino al pallet",
+              "Chiedi un esempio di etichetta e concorda quali codici compariranno sui pallet, sulla lista dei colli e sui documenti commerciali. Verifica anche pesi e quantità. Se il lotto viene diviso, miscelato o riconfezionato, chiedi un registro che colleghi i lotti di partenza al nuovo codice. Per una spedizione che entra nell’UE come biologica, verifica con l’importatore il certificato elettronico di ispezione riferito a quella partita nel sistema TRACES."
+            ],
+            [
+              "Tieni separati lo status biologico e l’accettazione della merce",
+              "Richiedi a parte le specifiche di qualità e i risultati delle analisi del lotto. Stabilisci in anticipo come documentare i risultati sulle aflatossine per il mercato e l’uso previsti. Il certificato biologico attesta il rispetto delle norme bio entro il suo ambito; non è un rapporto sulla categoria qualitativa né un risultato analitico. Registra i lotti ricevuti e separa i pallet interessati da eventuali discrepanze fino alla loro risoluzione."
+            ]
+          ]
+        }
+      },
+      "theme": "traceability"
+    },
+    {
+      "slug": "organic-pistachio-orchard-soil-health",
+      "topic": "Organic",
+      "sources": [
+        {
+          "label": "USDA NRCS · Healthy soils on organic farms",
+          "url": "https://www.nrcs.usda.gov/getting-assistance/other-topics/organic/nrcs-assistance-for-organic-farmers/healthy-soils"
+        },
+        {
+          "label": "UC Davis · Cover crops and water in pistachio orchards",
+          "url": "https://watermanagement.ucdavis.edu/application/files/1617/1665/5570/Sustaibale_Conservation_2024_Cover-Crop-SGMA-Report.pdf#page=24"
+        },
+        {
+          "label": "Washington State University Extension · Orchard soil sampling",
+          "url": "https://treefruit.wsu.edu/soils-and-nutrition/soil-sampling-for-tree-fruit-orchards/"
+        },
+        {
+          "label": "USDA NRCS · Soil health assessment",
+          "url": "https://www.nrcs.usda.gov/conservation-basics/soil/soil-health/soil-health-assessment"
+        }
+      ],
+      "locales": {
+        "en": {
+          "title": "Soil health in organic pistachio orchards: what buyers can check",
+          "deck": "A cover crop is a practice, not a measured result. Ask for records that connect what the grower does to the condition of the soil.",
+          "sections": [
+            [
+              "Start with what happens between the rows",
+              "One grower may sow winter cover crops; another may retain existing vegetation or leave some areas open for operations. USDA’s Natural Resources Conservation Service recommends keeping soil covered, limiting disturbance and maintaining living roots where feasible. In an orchard, what matters is where and when a practice is applied. Ask which rows are covered, how often the soil is worked and when vegetation is mown or terminated. A photo of one green strip says little about the whole orchard."
+            ],
+            [
+              "Ask about water as well as soil cover",
+              "Living cover can protect soil and help water enter it, but plants also use water. University of California research in young pistachio orchards illustrates why timing matters: the water balance can differ while the cover is actively growing and after it has been terminated. Ask how the grower adjusts for rainfall, irrigation and the timing of mowing in a dry year. A single comparison does not establish the water savings of another orchard."
+            ],
+            [
+              "Compare like-for-like samples",
+              "For a buying review, request dated results from the supplying orchard blocks, with the sampling depth, location and method. Ask whether the samples came from under the trees, between the rows or from both tested separately. Soil organic matter helps track change over time; an infiltration test or a field note on surface crusting addresses a different question. Values from different depths or methods should not be treated as a trend."
+            ],
+            [
+              "Make one practical request",
+              "Ask for a block map, a season’s cover and cultivation records and two comparable soil reports, if available. If there is only one report, treat it as a baseline, not proof of improvement. An organic certificate cannot replace these measurements."
+            ]
+          ]
+        },
+        "fa": {
+          "title": "سلامت خاک در باغ پستهٔ ارگانیک: خریدار چه چیزی را بررسی کند؟",
+          "deck": "کشت گیاه پوششی یک روش مدیریتی است، نه نتیجهٔ اندازه‌گیری. از باغدار مدارکی بخواهید که روش کار را به وضعیت خاک ربط بدهد.",
+          "sections": [
+            [
+              "از فضای بین ردیف‌ها شروع کنید",
+              "یک باغدار ممکن است گیاه پوششی زمستانه بکارد؛ دیگری پوشش گیاهی موجود را نگه می‌دارد یا بخش‌هایی را برای رفت‌وآمد ماشین‌آلات باز می‌گذارد. ادارهٔ حفاظت از منابع طبیعی وزارت کشاورزی آمریکا توصیه می‌کند تا حد امکان خاک پوشیده بماند، کمتر به هم بخورد و ریشهٔ زنده در آن حضور داشته باشد. در باغ، محل و زمان اجرای این کارها مهم است. بپرسید کدام ردیف‌ها پوشش دارند، خاک هر چند وقت زیرورو می‌شود و پوشش چه زمانی کوتاه می‌شود یا رشدش را متوقف می‌کنند. عکس یک نوار سبز نمایندهٔ کل باغ نیست."
+            ],
+            [
+              "دربارهٔ آب هم بپرسید",
+              "پوشش زنده می‌تواند از خاک محافظت کند و به نفوذ آب کمک کند، اما خودش هم آب مصرف می‌کند. پژوهش دانشگاه کالیفرنیا در باغ‌های جوان پسته نشان می‌دهد چرا زمان‌بندی مهم است: تراز آب در دورهٔ رشد پوشش و بعد از توقف رشد آن لزوماً یکسان نیست. بپرسید باغدار در سال خشک چطور بارندگی، آبیاری و زمان زدن پوشش را در نظر می‌گیرد. یک مقایسه، صرفه‌جویی آب در باغی دیگر را ثابت نمی‌کند."
+            ],
+            [
+              "نمونه‌های قابل مقایسه را کنار هم بگذارید",
+              "برای ارزیابی تأمین‌کننده، نتیجهٔ تاریخ‌دار آزمایش خاکِ قطعات تأمین‌کننده را با عمق، محل و روش نمونه‌برداری بخواهید. بپرسید نمونه‌ها زیر درخت، بین ردیف‌ها یا از هر دو ناحیه به‌صورت جداگانه گرفته شده‌اند. مادهٔ آلی خاک برای دنبال‌کردن تغییرات در زمان مفید است؛ آزمون نفوذ آب یا مشاهدهٔ سلهٔ سطحی سؤال دیگری را جواب می‌دهد. اعداد به‌دست‌آمده با عمق یا روش متفاوت را به‌عنوان روند تفسیر نکنید."
+            ],
+            [
+              "یک درخواست مشخص داشته باشید",
+              "نقشهٔ قطعات، سوابق پوشش گیاهی و عملیات خاک‌ورزی یک فصل و، در صورت وجود، دو گزارش قابل مقایسه را بخواهید. اگر تنها یک گزارش وجود دارد، آن را نقطهٔ شروع بدانید، نه مدرک بهبود. گواهی ارگانیک جای این اندازه‌گیری‌ها را نمی‌گیرد."
+            ]
+          ]
+        },
+        "de": {
+          "title": "Bodengesundheit im Bio-Pistazienanbau: Was Einkäufer prüfen können",
+          "deck": "Eine Begrünung ist eine Maßnahme, kein Messergebnis. Fragen Sie nach Unterlagen, die Bewirtschaftung und Bodenzustand miteinander verbinden.",
+          "sections": [
+            [
+              "Zwischen den Baumreihen anfangen",
+              "Manche Betriebe säen eine Winterbegrünung, andere lassen vorhandenen Aufwuchs stehen oder halten einzelne Bereiche für Maschinen frei. Der US-Bodenschutzdienst NRCS empfiehlt, den Boden möglichst bedeckt zu halten, Störungen zu begrenzen und lebende Wurzeln zu erhalten. Im Obstgarten kommt es darauf an, wo und wann eine Maßnahme umgesetzt wird. Fragen Sie, welche Reihen begrünt sind, wie oft der Boden bearbeitet wird und wann der Aufwuchs gemäht oder beendet wird. Ein Foto von einem grünen Streifen sagt wenig über die ganze Anlage aus."
+            ],
+            [
+              "Auch nach dem Wasser fragen",
+              "Lebender Bewuchs kann den Boden schützen und das Einsickern von Wasser erleichtern, verbraucht aber selbst Wasser. Untersuchungen der University of California in jungen Pistazienanlagen zeigen, warum der Zeitpunkt zählt: Die Wasserbilanz kann während des aktiven Wachstums anders ausfallen als danach. Lassen Sie erklären, wie der Betrieb in einem trockenen Jahr Niederschläge, Bewässerung und Mähzeitpunkt berücksichtigt. Ein einzelner Vergleich belegt keine Wassereinsparung in einer anderen Anlage."
+            ],
+            [
+              "Vergleichbare Proben nebeneinanderlegen",
+              "Fordern Sie datierte Ergebnisse der liefernden Parzellen an, einschließlich Entnahmetiefe, Probenort und Methode. Wurde unter den Bäumen, in der Fahrgasse oder getrennt an beiden Stellen beprobt? Organische Bodensubstanz eignet sich für die Beobachtung über die Zeit. Ein Versickerungstest oder eine Notiz zur Oberflächenverkrustung beantwortet eine andere Frage. Werte aus unterschiedlichen Tiefen oder Verfahren ergeben keinen belastbaren Trend."
+            ],
+            [
+              "Eine konkrete Anfrage stellen",
+              "Bitten Sie um einen Parzellenplan, Aufzeichnungen zur Begrünung und Bodenbearbeitung aus einer Saison sowie, falls vorhanden, zwei vergleichbare Bodenberichte. Ein einzelner Bericht ist ein Ausgangswert, kein Beleg für eine Verbesserung. Ein Bio-Zertifikat ersetzt diese Messungen nicht."
+            ]
+          ]
+        },
+        "tr": {
+          "title": "Organik Antep fıstığı bahçelerinde toprak sağlığı: Alıcı neyi kontrol edebilir?",
+          "deck": "Örtü bitkisi bir uygulamadır, ölçüm sonucu değil. Yetiştiricinin uygulamalarıyla toprağın durumunu ilişkilendiren kayıtları isteyin.",
+          "sections": [
+            [
+              "Ağaç sıralarının arasından başlayın",
+              "Bir üretici kışlık örtü bitkisi ekerken bir başkası mevcut bitki örtüsünü koruyabilir veya makinelerin çalıştığı alanları açık bırakabilir. ABD Doğal Kaynakları Koruma Servisi, mümkün olduğunca toprağı örtülü tutmayı, işlemenin yarattığı bozulmayı sınırlamayı ve canlı kökleri korumayı öneriyor. Bahçede önemli olan uygulamanın nerede ve ne zaman yapıldığıdır. Hangi sıraların örtülü olduğunu, toprağın ne sıklıkla işlendiğini ve örtünün ne zaman biçildiğini ya da gelişiminin sonlandırıldığını sorun. Tek bir yeşil şeridin fotoğrafı bütün bahçeyi temsil etmez."
+            ],
+            [
+              "Örtü kadar suyu da sorun",
+              "Canlı örtü toprağı koruyabilir ve suyun toprağa girişini kolaylaştırabilir; ancak kendisi de su tüketir. Kaliforniya Üniversitesi’nin genç fıstık bahçelerindeki çalışmaları zamanlamanın önemini gösteriyor. Örtü aktif olarak büyürken ve gelişimi sonlandırıldıktan sonra su dengesi farklı olabilir. Üreticinin kurak bir yılda yağışı, sulamayı ve biçim tarihini nasıl birlikte değerlendirdiğini sorun. Tek bir karşılaştırma başka bir bahçede ne kadar su tasarrufu sağlanacağını göstermez."
+            ],
+            [
+              "Yalnızca karşılaştırılabilir örnekleri kıyaslayın",
+              "Ürünün geldiği parsellerin tarihli toprak sonuçlarını, örnek derinliği, konumu ve yöntemiyle birlikte isteyin. Numuneler ağaç altından mı, sıra arasından mı, yoksa her ikisinden ayrı ayrı mı alındı? Toprak organik maddesi zaman içindeki değişimi izlemeye yardımcı olur; infiltrasyon testi veya yüzeyde kabuklaşma gözlemi başka bir soruyu yanıtlar. Farklı derinliklerden ya da yöntemlerden gelen değerleri değişim eğilimi olarak okumayın."
+            ],
+            [
+              "Tek ve somut bir talep iletin",
+              "Parsel haritasını, bir sezonun örtü ve toprak işleme kayıtlarını ve varsa karşılaştırılabilir iki toprak raporunu isteyin. Tek rapor, iyileşmenin kanıtı değil başlangıç değeridir. Organik sertifika bu ölçümlerin yerine geçmez."
+            ]
+          ]
+        },
+        "ar": {
+          "title": "صحة التربة في بساتين الفستق العضوي: ما الذي يمكن للمشتري التحقق منه؟",
+          "deck": "المحصول الغطائي ممارسة زراعية وليس نتيجة قياس. اطلب سجلات تربط طريقة الإدارة بحالة التربة.",
+          "sections": [
+            [
+              "ابدأ بما يجري بين صفوف الأشجار",
+              "قد يزرع أحد المنتجين محصولاً غطائياً شتوياً، فيما يحافظ آخر على الغطاء النباتي الموجود أو يترك بعض المساحات مكشوفة لتشغيل الآلات. توصي هيئة حماية الموارد الطبيعية الأمريكية بإبقاء التربة مغطاة وتقليل اضطرابها والحفاظ على الجذور الحية حيثما أمكن. المهم في البستان هو مكان تطبيق الممارسة وتوقيتها. اسأل عن الصفوف المغطاة ونسبة تكرار حراثة التربة وموعد جز الغطاء أو إنهاء نموه. صورة شريط أخضر واحد لا تمثل البستان كله."
+            ],
+            [
+              "اسأل عن الماء أيضاً",
+              "قد يحمي الغطاء الحي التربة ويحسّن تسرب الماء إليها، لكنه يستهلك الماء كذلك. وتوضح أبحاث جامعة كاليفورنيا في بساتين فستق فتية أهمية التوقيت: قد يختلف الميزان المائي أثناء نمو الغطاء وبعد إنهاء نموه. اسأل كيف يوازن المنتج بين الأمطار والري وتوقيت الجز في السنة الجافة. لا تكفي مقارنة واحدة لإثبات توفير الماء في بستان آخر."
+            ],
+            [
+              "قارن عينات جُمعت على نحو متماثل",
+              "اطلب نتائج مؤرخة من القطع التي ورد منها المحصول، مع عمق أخذ العينات ومواقعها وطريقة جمعها. هل أُخذت تحت الأشجار أم بين الصفوف أم من الموقعين كلٌّ على حدة؟ تفيد المادة العضوية في تتبع التغير بمرور الوقت. أما اختبار تسرب الماء أو ملاحظة تصلّب سطح التربة فيجيب عن سؤال آخر. لا تقرأ قياسات من أعماق أو طرق مختلفة على أنها اتجاه زمني."
+            ],
+            [
+              "قدّم طلباً عملياً واحداً",
+              "اطلب خريطة القطع وسجلات الغطاء النباتي وخدمة التربة لموسم واحد وتقريرين قابلين للمقارنة إن توفرا. إذا لم يوجد سوى تقرير واحد فاعتبره خط أساس لا دليلاً على التحسن. شهادة الإنتاج العضوي لا تحل محل هذه القياسات."
+            ]
+          ]
+        },
+        "ru": {
+          "title": "Здоровье почвы в органических фисташковых садах: что проверить покупателю",
+          "deck": "Покровные культуры — это приём ухода, а не результат измерения. Запросите записи, которые связывают работу хозяйства с состоянием почвы.",
+          "sections": [
+            [
+              "Посмотрите, что делают в междурядьях",
+              "Одни хозяйства сеют зимние покровные культуры, другие сохраняют имеющуюся растительность или оставляют часть площадей открытой для техники. Служба охраны природных ресурсов США рекомендует по возможности сохранять покров и живые корни, ограничивая нарушение почвы. В саду важно, где и когда применяется этот приём. Уточните, в каких рядах есть покров, как часто обрабатывают почву и когда растительность скашивают или прекращают её рост. Снимок одной зелёной полосы не даёт представления обо всём саде."
+            ],
+            [
+              "Спросите и о воде",
+              "Живой покров может защищать почву и улучшать впитывание воды, но растения сами расходуют воду. Исследования Калифорнийского университета в молодых фисташковых садах показывают, почему важны сроки: водный баланс во время активного роста покровных культур может отличаться от баланса после прекращения их роста. Уточните, как хозяйство учитывает осадки, полив и сроки скашивания в засушливый год. Один опыт не позволяет утверждать, что другой сад сэкономит воду."
+            ],
+            [
+              "Сравнивайте сопоставимые пробы",
+              "Запросите датированные результаты с участков, откуда поступает продукция, и попросите указать глубину, место и способ отбора. Пробы взяли под деревьями, в междурядьях или отдельно в обоих местах? Содержание органического вещества помогает отслеживать изменение во времени, а скорость впитывания воды или наличие почвенной корки отвечает на другой вопрос. Не принимайте значения, полученные на разной глубине или разными методами, за динамику."
+            ],
+            [
+              "Сформулируйте конкретный запрос",
+              "Попросите карту участков, записи об уходе за покровом и обработке почвы за сезон и, если они есть, два сопоставимых отчёта. Единственный отчёт даёт исходное значение, но не доказывает улучшение. Органический сертификат не заменяет эти измерения."
+            ]
+          ]
+        },
+        "zh": {
+          "title": "有机开心果果园的土壤健康：采购方可以查什么？",
+          "deck": "种了覆盖作物，不等于已经测出成效。向种植者索取能把管理措施与土壤状况联系起来的记录。",
+          "sections": [
+            [
+              "先看树行之间怎么管理",
+              "有的种植者播种冬季覆盖作物，有的保留自然生长的植被，也有人为机械作业留出裸地。美国农业部自然资源保护局建议，在条件允许时保持地表覆盖、减少土壤扰动并维持活根。对果园而言，关键在于措施用在哪里、什么时候用。可以问清哪些行间有覆盖、多久耕作一次，以及何时刈割或终止覆盖作物的生长。一张绿带照片不能代表整个果园。"
+            ],
+            [
+              "除了覆盖，还要问水分",
+              "活植被可以保护土壤、帮助水分下渗，但自身也会耗水。加州大学在幼龄开心果果园的研究说明，覆盖作物生长期间与终止生长之后的水分平衡可能不同。采购方可询问种植者在干旱年份如何统筹降雨、灌溉和刈割时间。单次试验的对比结果，不能拿来证明另一座果园节省了多少水。"
+            ],
+            [
+              "只对比口径相同的样本",
+              "索取供货地块有日期的结果，并确认采样深度、位置和方法。是在树下取样、在行间取样，还是两处分别取样？有机质含量可用于跟踪长期变化；入渗试验或地表结皮记录回答的是另一类问题。不同深度或用不同方法得到的数值，不宜直接当成变化趋势。"
+            ],
+            [
+              "把要求落到几份文件上",
+              "向供应商要地块图、一个生产季的覆盖与耕作记录，以及两份口径一致的土壤报告（如果有）。只有一份报告时，把它视为基线，而不是改善的证据。有机认证不能替代这些测量。"
+            ]
+          ]
+        },
+        "it": {
+          "title": "Salute del suolo nei pistacchieti biologici: che cosa verificare",
+          "deck": "Una coltura di copertura è una pratica, non un risultato misurato. Chiedete documenti che colleghino la gestione allo stato del terreno.",
+          "sections": [
+            [
+              "Partire dallo spazio tra i filari",
+              "Un produttore può seminare una coltura di copertura invernale; un altro può conservare la vegetazione esistente o lasciare libero qualche tratto per il passaggio dei mezzi. Il servizio statunitense NRCS raccomanda di mantenere il suolo coperto, ridurre le perturbazioni e preservare radici vive dove possibile. Nel pistacchieto conta dove e quando si interviene. Chiedete quali interfilari sono coperti, con quale frequenza si lavora il terreno e quando si sfalcia o si interrompe la crescita della copertura. La foto di una striscia verde non rappresenta l’intero appezzamento."
+            ],
+            [
+              "Verificare anche la gestione dell’acqua",
+              "Una copertura viva può proteggere il terreno e facilitare le infiltrazioni, ma consuma a sua volta acqua. Ricerche dell’Università della California su pistacchieti giovani mostrano perché è importante il calendario: il bilancio idrico può cambiare tra la fase di crescita attiva e quella successiva alla sua interruzione. Chiedete come il produttore tiene conto di pioggia, irrigazione e data dello sfalcio in un’annata siccitosa. Un singolo confronto non dimostra un risparmio idrico in un altro pistacchieto."
+            ],
+            [
+              "Confrontare campioni raccolti allo stesso modo",
+              "Richiedete risultati datati dai lotti agricoli di provenienza, indicando profondità, posizione e metodo di prelievo. I campioni vengono da sotto gli alberi, dall’interfila o da entrambe le zone separatamente? La sostanza organica aiuta a seguire l’evoluzione del suolo. Un test d’infiltrazione o l’osservazione di una crosta superficiale risponde a un’altra domanda. Valori ottenuti con profondità o metodi diversi non descrivono una tendenza."
+            ],
+            [
+              "Fare una richiesta concreta",
+              "Chiedete la mappa degli appezzamenti, i registri di inerbimento e lavorazione di una stagione e, se ci sono, due rapporti confrontabili. Un solo rapporto stabilisce un riferimento iniziale, non prova un miglioramento. La certificazione biologica non sostituisce queste misure."
+            ]
+          ]
+        }
+      },
+      "theme": "soil"
+    },
+    {
+      "slug": "organic-pistachio-kernels-chocolate-gelato",
+      "topic": "Quality",
+      "sources": [
+        {
+          "label": "USDA AMS · Shelled pistachio grades and size classes",
+          "url": "https://www.ams.usda.gov/grades-standards/shelled-pistachio-nut-grades-and-standards"
+        },
+        {
+          "label": "UC Davis · Pistachio quality and maturity",
+          "url": "https://postharvest.ucdavis.edu/produce-facts-sheets/pistachio"
+        },
+        {
+          "label": "EUR-Lex · EU organic production and labelling, Article 30",
+          "url": "https://eur-lex.europa.eu/eli/reg/2018/848/oj"
+        }
+      ],
+      "locales": {
+        "en": {
+          "title": "How to specify organic pistachio kernels for chocolate and gelato",
+          "deck": "Write the specification for how the ingredient will look, taste and perform in your recipe, not just for a grade or a shade of green.",
+          "sections": [
+            [
+              "Start with the role of the pistachio",
+              "For visible inclusions in chocolate, specify whether you need whole kernels, halves or pieces, and agree the size range and acceptable fines. If you grind kernels for a smooth chocolate filling or gelato, decide whether skin removal matters and set a target for how fine the resulting paste must be. Whole kernels are not automatically better for milling. The USDA shelled-kernel standard provides common terminology for kernel forms; its grades do not specify how an ingredient behaves in your machine."
+            ],
+            [
+              "Agree what ‘green’ and ‘roasted’ mean",
+              "Evaluate samples under the same neutral light and in the same prepared state: raw against raw, or roasted against roasted. Agree whether the color target applies to whole kernels, paste or the finished food; a photo of bright kernels is not a reliable predictor of color after refining or mixing. Write down the roast profile or require raw kernels if you roast them yourself. Record which descriptors matter for the recipe: intensity of pistachio flavor, roast character and any bitterness."
+            ],
+            [
+              "Run a trial on a sample from the lot offered",
+              "Ask for a coded sample drawn from more than one case of the lot on offer, rather than a hand-picked sample with no batch identity. Keep the recipe and settings unchanged while comparing candidates. For chocolate, check piece distribution after forming or texture after refining; for gelato, check the finished product after freezing at its intended serving temperature. Keep a reference sample and record acceptable differences. Verify organic documentation separately: certified kernels alone do not establish that the final food can be sold as organic."
+            ]
+          ]
+        },
+        "fa": {
+          "title": "مشخصات خرید مغز پستهٔ ارگانیک برای شکلات و جلاتو",
+          "deck": "مشخصات خرید را بر اساس ظاهر، طعم و عملکرد پسته در محصول نهایی بنویسید، نه فقط بر اساس درجه یا یک طیف سبز.",
+          "sections": [
+            [
+              "اول کاربرد پسته را مشخص کنید",
+              "اگر قرار است پسته در شکلات دیده شود، تعیین کنید که مغز کامل، نیمه یا خردشده می‌خواهید. محدودهٔ اندازه و میزان قابل‌قبول خرده‌های ریز را هم بنویسید. اگر قرار است مغز را برای مغزی شکلات یا جلاتوی صاف آسیاب کنید، مشخص کنید جدا کردن پوست نازک لازم است یا نه و خمیر باید تا چه حد نرم و ریز شود. مغز کامل لزوماً برای آسیاب بهتر نیست. استاندارد مغز پستهٔ وزارت کشاورزی آمریکا برای نام‌گذاری فرم‌ها مفید است، اما عملکرد محصول روی خط شما را تضمین نمی‌کند."
+            ],
+            [
+              "معنای «سبز» و «برشته» را دقیق کنید",
+              "نمونه‌ها را زیر نور خنثی و در حالت یکسان مقایسه کنید: خام با خام یا برشته با برشته. معلوم کنید رنگ مدنظر را برای مغز، خمیر یا محصول نهایی می‌خواهید. عکس یک مغز سبزِ درخشان رنگ محصول پس از آسیاب و اختلاط را به‌خوبی پیش‌بینی نمی‌کند. اگر برشته‌کاری را خودتان انجام می‌دهید، مغز خام بخواهید. شدت طعم پسته، میزان حس برشتگی و تلخی احتمالی را در فرم ارزیابی ثبت کنید."
+            ],
+            [
+              "نمونهٔ همان محموله را روی خط امتحان کنید",
+              "نمونهٔ کددار را از چند کارتن همان بچ پیشنهادی بگیرید، نه از چند مغز دست‌چین‌شده که معلوم نیست از کدام بار آمده‌اند. دستور و تنظیمات دستگاه را در مقایسه ثابت نگه دارید. در شکلات، پخش قطعه‌ها پس از قالب‌گیری یا بافت پس از آسیاب را بسنجید. در جلاتو، بعد از انجماد و در دمای سرو ارزیابی کنید. نمونهٔ مرجع و دامنهٔ تفاوت پذیرفتنی را ثبت کنید. مدارک ارگانیک را جداگانه کنترل کنید؛ گواهی مغز پسته به‌تنهایی کافی نیست تا محصول نهایی را ارگانیک بفروشید."
+            ]
+          ]
+        },
+        "de": {
+          "title": "Bio-Pistazienkerne für Schokolade und Gelato spezifizieren",
+          "deck": "Eine gute Einkaufsspezifikation beschreibt, wie sich die Kerne im fertigen Produkt verhalten sollen – nicht nur Handelsklasse und Grünton.",
+          "sections": [
+            [
+              "Vom Verwendungszweck ausgehen",
+              "Für sichtbare Stücke in Schokolade legen Sie fest, ob ganze Kerne, Hälften oder Stücke gefragt sind. Vereinbaren Sie die Größenverteilung und wie viel Feinbruch zulässig ist. Wenn Sie die Kerne für eine glatte Pralinenfüllung oder für Gelato mahlen, entscheiden Sie, ob die dünne Samenhaut entfernt sein soll und welche Feinheit die Paste erreichen muss. Ganze Kerne sind nicht automatisch besser zum Mahlen. Die USDA-Norm liefert eine gemeinsame Sprache für die Kernformen, beschreibt aber nicht, wie die Ware auf Ihrer Anlage läuft."
+            ],
+            [
+              "Farbe und Röstung konkret beschreiben",
+              "Vergleichen Sie unter demselben neutralen Licht und im gleichen Zustand: roh mit roh, geröstet mit geröstet. Halten Sie fest, ob die Farbvorgabe für Kerne, Paste oder das fertige Produkt gilt. Ein Foto leuchtend grüner Kerne sagt wenig über die Farbe nach dem Mahlen und Mischen aus. Definieren Sie den gewünschten Röstcharakter oder bestellen Sie Rohware, wenn Sie selbst rösten. Notieren Sie, welche Geschmacksmerkmale zählen: Pistazienintensität, Röstnoten und gegebenenfalls Bitterkeit."
+            ],
+            [
+              "Mit einer Probe aus der angebotenen Partie testen",
+              "Bitten Sie um eine codierte Probe aus mehreren Kartons der angebotenen Partie statt um eine handverlesene Probe ohne Chargenbezug. Halten Sie Rezeptur und Maschineneinstellungen beim Vergleich konstant. Prüfen Sie bei Schokolade die Verteilung der Stücke nach dem Formen oder die Textur nach dem Raffinieren, bei Gelato das gefrorene Produkt bei vorgesehener Serviertemperatur. Bewahren Sie ein Referenzmuster auf und dokumentieren Sie zulässige Abweichungen. Die Bio-Nachweise prüfen Sie separat: Zertifizierte Kerne allein berechtigen nicht dazu, das Endprodukt als Bio zu vermarkten."
+            ]
+          ]
+        },
+        "tr": {
+          "title": "Çikolata ve gelato için organik Antep fıstığı içi şartnamesi",
+          "deck": "Alım şartnamesini yalnızca sınıfa veya yeşilin tonuna göre değil, fıstığın tarifteki görünümüne, tadına ve işleme performansına göre hazırlayın.",
+          "sections": [
+            [
+              "Önce kullanım biçimini belirleyin",
+              "Çikolatanın içinde görünecek fıstık için bütün iç, yarım iç veya parça istediğinizi belirtin. Boyut aralığı ile kabul edilebilir ince kırıntı miktarında anlaşın. Pürüzsüz dolgu veya gelato için öğütme yapacaksanız ince zarın ayrılması gerekip gerekmediğini ve ezmenin hedef inceliğini belirleyin. Bütün içler öğütmeye her zaman daha uygun değildir. USDA standardındaki tanımlar, fıstık biçimleri için ortak bir dil sağlar ancak sizin hattınızdaki performansı tarif etmez."
+            ],
+            [
+              "Yeşil rengin ve kavurmanın anlamını netleştirin",
+              "Numuneleri aynı nötr ışıkta, çiğ ürünü çiğle, kavrulmuş ürünü kavrulmuşla karşılaştırın. Renk hedefinin fıstık içi, ezme veya bitmiş ürün için mi geçerli olduğunu yazın. Canlı yeşil içlerin fotoğrafı, öğütme ve karıştırmadan sonraki rengi güvenilir biçimde göstermez. Kavurmayı kendiniz yapıyorsanız çiğ iç isteyin; aksi durumda aradığınız kavurma profilini tarif edin. Fıstık aromasının yoğunluğu, kavruk tat ve olası acılık gibi sizin için önemli özellikleri kaydedin."
+            ],
+            [
+              "Teklif edilen partiden alınan numuneyi deneyin",
+              "Parti kimliği olmayan, elle seçilmiş bir numune yerine aynı lotun farklı kolilerinden alınmış kodlu bir numune isteyin. Adayları karşılaştırırken reçeteyi ve makine ayarlarını değiştirmeyin. Çikolatada kalıplama sonrası parça dağılımına veya rafinasyon sonrası dokuya, gelatoda ise dondurulmuş ürünün servis sıcaklığındaki durumuna bakın. Bir referans numuneyi saklayıp kabul edilebilir farkları yazın. Organik belgeleri ayrıca kontrol edin: Sertifikalı fıstık içi, bitmiş gıdanın tek başına organik olarak satılabileceğini göstermez."
+            ]
+          ]
+        },
+        "ar": {
+          "title": "كيف تحدد مواصفات لبّ الفستق العضوي للشوكولاتة والجيلاتو؟",
+          "deck": "اكتب مواصفة شراء تصف مظهر الفستق وطعمه وأداءه في وصفتك، لا درجته التجارية أو درجة خضرته فقط.",
+          "sections": [
+            [
+              "ابدأ بدور الفستق في المنتج",
+              "إذا أردت قطعاً ظاهرة في الشوكولاتة، فحدّد ما إذا كنت تحتاج إلى حبات كاملة أو أنصاف أو قطع، واتفق على نطاق الحجم والكمية المسموح بها من الفتات. وإذا كنت ستطحن اللب لحشوة ناعمة أو جيلاتو، فحدّد هل يلزم نزع القشرة الرقيقة وما درجة نعومة المعجون المطلوبة. الحبات الكاملة ليست دائماً أفضل للطحن. توفر مواصفة وزارة الزراعة الأمريكية أسماء مشتركة لأشكال اللب، لكنها لا تصف أداءه في معداتك."
+            ],
+            [
+              "اضبط وصف اللون والتحميص",
+              "قارن العينات تحت إضاءة محايدة واحدة وفي الحالة نفسها: نيئة مع نيئة أو محمصة مع محمصة. حدّد هل اللون المطلوب يخص اللب أم المعجون أم المنتج النهائي. لا تكفي صورة اللب الأخضر لتوقّع اللون بعد الطحن والخلط. صف درجة التحميص المطلوبة، أو اطلب لباً نيئاً إذا كنت ستحمّصه بنفسك. دوّن خصائص النكهة المهمة كالحدة وطابع التحميص وأي مرارة."
+            ],
+            [
+              "اختبر عينة من الدفعة المعروضة",
+              "اطلب عينة مرمّزة من أكثر من صندوق من الدفعة، لا حبات منتقاة بلا رقم دفعة. ثبّت الوصفة وإعدادات المعدات عند المقارنة. في الشوكولاتة افحص انتشار القطع بعد القولبة أو القوام بعد الطحن الدقيق؛ وفي الجيلاتو افحص المنتج بعد تجميده عند درجة حرارة التقديم. احتفظ بعينة مرجعية وسجّل الفروق المقبولة. تحقّق من المستندات العضوية بشكل منفصل؛ فاعتماد اللب وحده لا يثبت إمكانية بيع الغذاء النهائي على أنه عضوي."
+            ]
+          ]
+        },
+        "ru": {
+          "title": "Как составить спецификацию на органические ядра фисташек для шоколада и джелато",
+          "deck": "Опишите, как фисташки должны выглядеть, ощущаться и вести себя в рецептуре, а не только сорт и оттенок зелёного.",
+          "sections": [
+            [
+              "Исходите из назначения ингредиента",
+              "Для заметных включений в шоколаде укажите, нужны ли целые ядра, половинки или кусочки. Согласуйте диапазон размеров и допустимую долю мелкой крошки. Если сырьё будет перемалываться для начинки или джелато, решите, нужно ли снимать тонкую кожицу и насколько мелкой должна получиться паста. Целые ядра не обязательно лучше подходят для помола. Стандарт USDA для очищенных фисташек помогает одинаково называть формы ядер, но не описывает их поведение на вашей линии."
+            ],
+            [
+              "Конкретизируйте цвет и обжарку",
+              "Сравнивайте образцы при одинаковом нейтральном освещении и в одинаковом состоянии: сырые с сырыми, обжаренные с обжаренными. Уточните, относится ли целевой цвет к ядрам, пасте или готовому продукту. Фотография ярко-зелёных ядер не позволяет надёжно предсказать цвет после помола и смешивания. Опишите нужную степень обжарки либо заказывайте сырые ядра, если обжариваете сами. Зафиксируйте интенсивность фисташкового вкуса, ноты обжарки и возможную горечь."
+            ],
+            [
+              "Испытайте образец предлагаемой партии",
+              "Запросите кодированный образец из нескольких коробов той же партии, а не отобранные вручную ядра без номера партии. Не меняйте рецептуру и настройки оборудования при сравнении. В шоколаде проверьте распределение кусочков после формования или текстуру после измельчения; джелато оценивайте после заморозки при температуре подачи. Сохраните эталон и запишите допустимые отклонения. Проверяйте документы об органическом статусе отдельно: сертификат на ядра не подтверждает право маркировать готовый продукт как органический."
+            ]
+          ]
+        },
+        "zh": {
+          "title": "巧克力和意式冰淇淋用有机开心果仁：如何制定采购规格",
+          "deck": "不要只写等级或绿色深浅。规格应说明果仁在成品中的颜色、风味和加工表现。",
+          "sections": [
+            [
+              "先说明果仁在配方中的用途",
+              "如果巧克力中需要看得见的果仁，应指定整仁、半仁还是碎粒，并约定粒径范围和可接受的细碎末比例。若要磨成细滑的巧克力夹心或意式冰淇淋用开心果酱，应明确是否去除薄种皮、以及果酱应达到何种细度。整仁不一定更适合研磨。美国农业部的去壳开心果等级标准可帮助买卖双方统一对果仁形态的称呼，但不能说明原料在自家生产线上的表现。"
+            ],
+            [
+              "不要只写‘绿色’和‘烘烤’",
+              "对照样品时使用同样的中性光源，生仁对生仁、烘烤仁对烘烤仁。明确颜色要求针对果仁、果酱还是成品。鲜绿色果仁的照片不能可靠预测研磨和混合后的色泽。指定所需的烘烤风味；如果企业自己烘烤，就要求提供生仁。把开心果香气强弱、烘烤香和可能出现的苦味等影响配方的指标记下来。"
+            ],
+            [
+              "用拟采购批次的小样试产",
+              "要求对方从同一拟供货批次的多个箱子取样并标注批号，不要用没有批次信息的手选样品。对比时保持配方和设备设定不变。检测巧克力成型后果仁碎粒的分布、或精磨后的质地；意式冰淇淋则应在冷冻后、按预定食用温度评估。保留参照样并记录可接受偏差。有机证明应另行核查：果仁获得有机认证，不等于成品可以作为有机食品销售。"
+            ]
+          ]
+        },
+        "it": {
+          "title": "Come specificare i pistacchi biologici sgusciati per cioccolato e gelato",
+          "deck": "La scheda d’acquisto deve spiegare come si comporta l’ingrediente in ricetta, non fermarsi alla categoria commerciale o alla tonalità di verde.",
+          "sections": [
+            [
+              "Partire dalla funzione in ricetta",
+              "Per inclusioni a vista nel cioccolato, indicate se servono semi interi, metà o granella. Concordate l’intervallo dimensionale e la quantità accettabile di frammenti fini. Se invece macinate il pistacchio per un ripieno liscio o per il gelato, stabilite se occorre togliere la pellicina e quale finezza deve raggiungere la pasta. I semi interi non sono automaticamente preferibili per la macinazione. Lo standard USDA per lo sgusciato offre termini comuni per le diverse forme ma non prevede come si comporterà la materia prima sulla vostra linea."
+            ],
+            [
+              "Definire colore e tostatura",
+              "Confrontate i campioni sotto la stessa luce neutra e nello stesso stato: crudo con crudo, tostato con tostato. Chiarite se il colore obiettivo riguarda il seme, la pasta o il prodotto finito. Una foto di semi verde brillante non permette di prevedere il colore dopo macinazione e miscelazione. Specificate il profilo di tostatura desiderato oppure richiedete prodotto crudo se tostate in casa. Registrate i descrittori più importanti per la ricetta: intensità del pistacchio, note di tostatura ed eventuale amarezza."
+            ],
+            [
+              "Provare un campione della partita in offerta",
+              "Chiedete un campione codificato, prelevato da più cartoni dello stesso lotto, anziché semi scelti a mano senza codice di lotto. Mantenete costanti ricetta e impostazioni durante il confronto. Nel cioccolato osservate la distribuzione dei pezzi dopo lo stampaggio o la consistenza dopo la raffinazione; nel gelato valutate il prodotto congelato alla temperatura di servizio prevista. Conservate un riferimento e annotate le differenze accettabili. Verificate a parte i documenti del biologico: la certificazione dei pistacchi non basta per vendere il prodotto finito come biologico."
+            ]
+          ]
+        }
+      },
+      "theme": "formulation"
+    },
+    {
+      "slug": "measuring-biodiversity-organic-pistachio-orchards",
+      "topic": "Organic",
+      "sources": [
+        {
+          "label": "USDA NRCS · Habitat and biodiversity for organic farmers",
+          "url": "https://www.nrcs.usda.gov/getting-assistance/other-topics/organic/nrcs-assistance-for-organic-farmers/habitat-biodiversity"
+        },
+        {
+          "label": "FAO · Field vegetation assessment methods",
+          "url": "https://www.fao.org/fileadmin/templates/nr/kagera/Documents/LADA_manuals/MANUAL2_final_draft.pdf#page=51"
+        },
+        {
+          "label": "UC Agriculture and Natural Resources · Pistachio climate and cultivars",
+          "url": "https://www.ucanr.edu/site/california-pistachio-research/climate-cultivars"
+        },
+        {
+          "label": "USDA National Organic Program · Biodiversity conservation guidance",
+          "url": "https://www.ams.usda.gov/sites/default/files/media/NOP%205020%20Biodiversity%20Guidance%20Rev01%20%28Final%29.pdf#page=3"
+        }
+      ],
+      "locales": {
+        "en": {
+          "title": "How to measure biodiversity in an organic pistachio orchard",
+          "deck": "A hedge shows what habitat is available. A repeatable survey helps tell you what is actually observed there.",
+          "sections": [
+            [
+              "Map the habitat first",
+              "Start with a dated map of the supplying orchard blocks. Mark orchard margins, hedges, flowering strips, ground cover between rows and any uncultivated patches. Record a simple measure such as hedge length or the share of a block with ground cover at the time of the survey. These describe habitat extent, not the number of species that live there. A hedge drawn on a map is more useful when the grower also records whether it was established, maintained or removed that season."
+            ],
+            [
+              "Repeat the same observations",
+              "Choose fixed routes or fixed-size vegetation plots at the edge and in the orchard interior. Record which plant types or identifiable species are observed, with a separate tally for visible insect groups if identification is feasible. Repeat with the same route, area or observation time, at a similar point in the season and in comparable weather. Keep the edge and interior results separate so a productive flowering margin does not stand in for the rest of the orchard."
+            ],
+            [
+              "Read the numbers in context",
+              "More recorded species after a longer visit need not mean biodiversity improved. Wind, flowering time, surrounding habitat and the observer can change what is detected. Pistachio pollination relies on wind, so counting bee visits is not a measure of pistachio pollination or yield. A short survey also misses some active times, habitats and groups, including much of what lives in soil."
+            ],
+            [
+              "Ask for a baseline and a repeat",
+              "A buyer can request the map, dated field sheets and a brief note on mowing or habitat changes, with a repeat survey in the same seasonal window. If only one visit is available, call it a baseline, not an increase. Organic certification and a measured biodiversity trend answer different questions."
+            ]
+          ]
+        },
+        "fa": {
+          "title": "تنوع زیستی باغ پستهٔ ارگانیک را چطور اندازه بگیریم؟",
+          "deck": "پرچین وجود یک زیستگاه را نشان می‌دهد. پایش تکرارپذیر نشان می‌دهد در آن زیستگاه چه چیزهایی واقعاً مشاهده شده‌اند.",
+          "sections": [
+            [
+              "اول نقشهٔ زیستگاه‌ها را تهیه کنید",
+              "از نقشه‌ای تاریخ‌دار برای قطعات تأمین‌کننده شروع کنید. حاشیه‌های باغ، پرچین‌ها، نوارهای گل‌دار، پوشش بین ردیف‌ها و بخش‌های کشت‌نشده را مشخص کنید. شاخص ساده‌ای مثل طول پرچین یا سهمی از مساحت قطعه که هنگام بازدید پوشش گیاهی داشته ثبت کنید. این عددها وسعت زیستگاه را توصیف می‌کنند، نه تعداد گونه‌های ساکن آن را. نقشه وقتی مفیدتر است که باغدار مشخص کند پرچین در آن فصل ایجاد، نگهداری یا حذف شده است."
+            ],
+            [
+              "همان مشاهده را تکرار کنید",
+              "در حاشیه و داخل باغ مسیرهای ثابت یا قطعه‌های نمونه‌برداری هم‌اندازه تعیین کنید. انواع گیاه یا گونه‌هایی را که می‌توانید تشخیص بدهید ثبت کنید. اگر شناسایی ممکن است، گروه‌های حشرات قابل مشاهده را جداگانه بشمارید. در زمان مشابهی از فصل و شرایط جوی نزدیک، با همان مسیر، مساحت یا مدت مشاهده تکرار کنید. نتایج حاشیه را از داخل باغ جدا نگه دارید تا یک نوار پرگل به‌جای کل باغ گزارش نشود."
+            ],
+            [
+              "عددها را در کنار شرایط بخوانید",
+              "ثبت گونه‌های بیشتر در یک بازدید طولانی‌تر لزوماً به این معنا نیست که تنوع زیستی افزایش یافته است. باد، زمان گل‌دهی، زیستگاه اطراف و حتی مشاهده‌گر می‌توانند روی نتیجه اثر بگذارند. گرده‌افشانی پسته با باد انجام می‌شود، پس تعداد بازدید زنبورها شاخص گرده‌افشانی یا عملکرد پسته نیست. بازدید کوتاه همهٔ دوره‌های فعالیت، زیستگاه‌ها و گروه‌ها، از جمله بیشتر جانداران خاک، را هم ثبت نمی‌کند."
+            ],
+            [
+              "گزارش پایه و تکرار آن را بخواهید",
+              "خریدار می‌تواند نقشه، فرم‌های تاریخ‌دار بازدید، توضیح کوتاهی دربارهٔ زمان زدن پوشش یا تغییر زیستگاه و گزارش یک بازدید تکراری در بازهٔ مشابه فصل را بخواهد. اگر تنها یک بازدید ثبت شده، آن را نقطهٔ شروع بدانید، نه افزایش تنوع زیستی. گواهی ارگانیک و روند اندازه‌گیری‌شده به دو سؤال متفاوت جواب می‌دهند."
+            ]
+          ]
+        },
+        "de": {
+          "title": "So lässt sich Biodiversität in einer Bio-Pistazienanlage erfassen",
+          "deck": "Eine Hecke zeigt, welcher Lebensraum vorhanden ist. Wiederholbare Erhebungen zeigen, was dort tatsächlich beobachtet wurde.",
+          "sections": [
+            [
+              "Zuerst die Lebensräume kartieren",
+              "Beginnen Sie mit einer datierten Karte der liefernden Parzellen. Tragen Sie Ränder, Hecken, Blühstreifen, Begrünung zwischen den Reihen und unbewirtschaftete Flächen ein. Eine einfache Kennzahl ist etwa die Heckenlänge oder der begrünte Flächenanteil am Erhebungstag. Das beschreibt die Ausdehnung eines Lebensraums, nicht die Zahl der dort lebenden Arten. Hilfreich ist auch die Angabe, ob eine Hecke in der betreffenden Saison angelegt, gepflegt oder entfernt wurde."
+            ],
+            [
+              "Beobachtungen nach demselben Verfahren wiederholen",
+              "Wählen Sie feste Routen oder gleich große Probeflächen am Rand und im Inneren der Anlage. Erfassen Sie die erkennbaren Pflanzengruppen oder Arten. Zählen Sie sichtbare Insektengruppen getrennt, sofern sie sich bestimmen lassen. Wiederholen Sie die Erhebung zur vergleichbaren Jahreszeit und bei ähnlichem Wetter, mit derselben Route, Fläche oder Beobachtungsdauer. Halten Sie Rand und Inneres auseinander: Ein artenreicher Blühstreifen steht nicht für die ganze Anlage."
+            ],
+            [
+              "Zahlen im Zusammenhang lesen",
+              "Nach einem längeren Besuch erfasste zusätzliche Arten bedeuten nicht zwingend, dass die Vielfalt gestiegen ist. Wind, Blütezeit, umliegende Lebensräume und die beobachtende Person beeinflussen, was auffällt. Pistazien werden durch Wind bestäubt. Die Zahl der Bienenbesuche misst deshalb weder die Bestäubung der Pistazienbäume noch deren Ertrag. Eine kurze Erhebung übersieht zudem manche Aktivitätszeiten und Lebensräume, ebenso wie viele Bodenorganismen."
+            ],
+            [
+              "Ausgangswert und Wiederholung anfordern",
+              "Einkäufer können um die Karte, datierte Erhebungsbögen, einen kurzen Hinweis auf Mahd oder Lebensraumänderungen sowie eine Wiederholung im gleichen saisonalen Zeitfenster bitten. Liegt nur eine Erhebung vor, ist sie der Ausgangswert, kein Anstieg. Bio-Zertifizierung und gemessene Artenentwicklung beantworten unterschiedliche Fragen."
+            ]
+          ]
+        },
+        "tr": {
+          "title": "Organik Antep fıstığı bahçesinde biyolojik çeşitlilik nasıl ölçülür?",
+          "deck": "Bir çit bitkisi şeridi hangi yaşam alanının mevcut olduğunu gösterir. Tekrarlanabilir gözlem ise orada gerçekten neyin görüldüğünü ortaya koyar.",
+          "sections": [
+            [
+              "Önce yaşam alanlarının haritasını çıkarın",
+              "Ürünün geldiği bahçe parsellerinin tarihli haritasıyla başlayın. Kenarları, çit bitkilerini, çiçekli şeritleri, sıra aralarındaki örtüyü ve ekilmeyen alanları işaretleyin. Çit uzunluğunu ya da gözlem günü parselin bitki örtüsüyle kaplı bölümünü kaydedin. Bunlar yaşam alanının büyüklüğünü gösterir; orada yaşayan türlerin sayısını değil. Üreticinin o sezon çit bitkilerini yeni dikip dikmediği, koruyup korumadığı ya da kaldırıp kaldırmadığı da haritayı daha yararlı kılar."
+            ],
+            [
+              "Aynı gözlemi tekrar edin",
+              "Bahçe kenarında ve iç kısmında sabit güzergâhlar ya da eşit büyüklükte örnek alanlar seçin. Gördüğünüz bitki gruplarını veya tanıyabildiğiniz türleri yazın. Ayırt edebiliyorsanız görülen böcek gruplarını ayrıca sayın. Aynı güzergâhı, örnekleme alanını ya da gözlem süresini koruyarak sezonun benzer döneminde ve benzer hava koşullarında tekrarlayın. Kenar ve iç bölüm sonuçlarını ayrı tutun; çiçekli bir şerit bütün bahçenin göstergesi olmasın."
+            ],
+            [
+              "Sayıları koşullarıyla birlikte okuyun",
+              "Daha uzun bir ziyarette daha çok tür kaydetmek biyolojik çeşitliliğin arttığı anlamına gelmez. Rüzgâr, çiçeklenme zamanı, çevredeki yaşam alanları ve gözlemi yapan kişi tespit edilenleri etkileyebilir. Antep fıstığının tozlaşması rüzgârla gerçekleşir. Arı ziyareti sayısı, ağaçların tozlaşmasını veya verimini ölçmez. Kısa bir gözlem bazı yaşam alanlarını, etkinlik dönemlerini ve toprakta yaşayan pek çok canlıyı da kapsam dışı bırakır."
+            ],
+            [
+              "Başlangıç ölçümünü ve tekrarını isteyin",
+              "Alıcı parsel haritasını, tarihli saha formlarını, biçim veya yaşam alanı değişikliklerine ilişkin kısa bir notu ve sezonun aynı döneminde tekrarlanan gözlemi isteyebilir. Yalnızca bir ziyaret varsa bunu artış değil başlangıç ölçümü sayın. Organik sertifika ile ölçülmüş bir biyolojik çeşitlilik eğilimi farklı sorulara yanıt verir."
+            ]
+          ]
+        },
+        "ar": {
+          "title": "كيف نقيس التنوع الحيوي في بستان فستق عضوي؟",
+          "deck": "السياج النباتي يبيّن نوع الموئل المتاح. وتكشف عمليات الرصد القابلة للتكرار ما شوهد فعلاً فيه.",
+          "sections": [
+            [
+              "ارسم خريطة الموائل أولاً",
+              "ابدأ بخريطة مؤرخة للقطع التي يأتي منها المحصول. سجّل أطراف البستان والأسيجة النباتية والشرائط المزهرة والغطاء بين الصفوف والمساحات غير المزروعة. خذ مؤشراً بسيطاً مثل طول السياج أو نسبة مساحة القطعة التي يغطيها النبات عند الرصد. هذه المقاييس تصف امتداد الموئل لا عدد الأنواع المقيمة فيه. تزداد فائدة الخريطة إذا دوّن المنتج ما إذا كان السياج قد أُنشئ أو صين أو أُزيل في ذلك الموسم."
+            ],
+            [
+              "كرّر الرصد بالطريقة نفسها",
+              "حدّد مسارات ثابتة أو مربعات رصد متساوية عند الأطراف وداخل البستان. سجّل مجموعات النباتات أو الأنواع التي تستطيع التعرّف عليها، وأحصِ مجموعات الحشرات الظاهرة بشكل منفصل عندما يتيسر تمييزها. كرّر الرصد في توقيت موسمي مماثل وطقس قريب، وبالمسار أو المساحة أو مدة الملاحظة نفسها. افصل نتائج الأطراف عن نتائج الداخل حتى لا يُختزل البستان كله في شريط مزهر ناجح."
+            ],
+            [
+              "اقرأ الأرقام في سياقها",
+              "قد يزيد عدد الأنواع المرصودة لمجرد إطالة الزيارة. وقد تؤثر الرياح وموعد التزهير والموائل المحيطة وهوية الراصد في الأنواع التي تُكتشف. ينتقل لقاح الفستق بالرياح، فلا يصلح عدد زيارات النحل لقياس تلقيح أشجاره أو غلّتها. كما أن الزيارة القصيرة لا تغطي جميع أوقات النشاط أو الموائل أو المجموعات، ومنها كثير من الكائنات الحية في التربة."
+            ],
+            [
+              "اطلب خط أساس وقياساً متكرراً",
+              "يمكن للمشتري طلب الخريطة واستمارات الرصد المؤرخة وملاحظة قصيرة عن الجز أو تغيّر الموائل، ثم نتائج رصد مكرر في الفترة الموسمية نفسها. إن توفرت زيارة واحدة فتعامل معها على أنها خط أساس لا دليل على زيادة التنوع. شهادة الإنتاج العضوي واتجاه التنوع المقاس يجيبان عن سؤالين مختلفين."
+            ]
+          ]
+        },
+        "ru": {
+          "title": "Как измерять биоразнообразие в органическом фисташковом саду",
+          "deck": "Живая изгородь показывает, какое местообитание есть на участке. Повторяемый учёт помогает понять, что там действительно наблюдают.",
+          "sections": [
+            [
+              "Сначала нанесите местообитания на карту",
+              "Возьмите датированную карту участков, с которых поступает урожай. Отметьте края сада, живые изгороди, цветочные полосы, растительность в междурядьях и необрабатываемые зоны. Запишите простой показатель: например, длину изгороди или долю площади, занятую растительным покровом во время осмотра. Это размеры местообитания, а не число обитающих там видов. Карта полезнее, если есть пометка о том, где изгородь посадили, сохранили или убрали в этом сезоне."
+            ],
+            [
+              "Проводите повторный учёт одинаковым способом",
+              "Выберите постоянные маршруты либо площадки одинакового размера на краю и внутри сада. Записывайте известные виды или группы растений, а различимые группы насекомых считайте отдельно. При повторе сохраняйте маршрут, площадь либо продолжительность наблюдения и выбирайте сопоставимые сроки сезона и погоду. Не объединяйте край и внутреннюю часть: богатая видами цветочная полоса не представляет весь сад."
+            ],
+            [
+              "Интерпретируйте цифры с учётом условий",
+              "Если при более длительном осмотре записали больше видов, это не обязательно означает рост разнообразия. На результат влияют ветер, сроки цветения, соседние местообитания и сам наблюдатель. Фисташка опыляется ветром, поэтому количество визитов пчёл не измеряет её опыление или урожайность. Короткий учёт пропускает некоторые периоды активности, участки и группы, в том числе многих почвенных обитателей."
+            ],
+            [
+              "Запросите исходный учёт и его повтор",
+              "Покупатель может запросить карту, датированные полевые листы, краткие сведения о скашивании или изменениях местообитаний и повторный учёт в тот же период сезона. Единственный осмотр даёт исходный уровень, но не доказывает прирост. Органическая сертификация и измеренная динамика биоразнообразия отвечают на разные вопросы."
+            ]
+          ]
+        },
+        "zh": {
+          "title": "怎样监测有机开心果果园的生物多样性？",
+          "deck": "树篱说明果园有什么生境。采用可重复的调查，才能看出现场实际观察到了什么。",
+          "sections": [
+            [
+              "先绘制生境地图",
+              "从供货地块的有日期地图入手，标出园边、树篱、花带、行间植被以及未耕作区域。可先记一项简单指标，例如树篱长度，或调查时地表有植被覆盖的面积占比。这些数据描述生境范围，并不等于那里生活的物种数。如果还能标注这季哪些篱段新种、保留或移除，地图会更有用。"
+            ],
+            [
+              "按同一方法重复观察",
+              "在果园边缘和内部各设固定路线或大小一致的植物样方，记录见到的植物类群或能辨认的物种；若能辨认昆虫，可把可见昆虫的类群单独统计。后续调查要尽量安排在相近的季节时段和天气条件下，沿用同样的路线、面积或观察时长。园边和园内的结果要分别报告，不能用一条花带代表整座果园。"
+            ],
+            [
+              "把数字放回当时的条件中理解",
+              "延长观察时间后记录到更多物种，并不一定意味着多样性上升。风、开花时间、周边生境和观察者都会影响检出结果。开心果靠风传粉，蜜蜂访花次数不能用来衡量开心果授粉或产量。短时调查也会漏掉某些时段、生境和类群，包括不少土壤中的生物。"
+            ],
+            [
+              "索取基线和复查资料",
+              "采购方可索取地图、有日期的调查表、关于刈割或生境变化的简短说明，以及在同一季节时段进行的复查结果。若只有一次调查，把它叫作基线，不要说成多样性有所增加。有机认证与实测的生物多样性变化回答的是不同问题。"
+            ]
+          ]
+        },
+        "it": {
+          "title": "Come misurare la biodiversità in un pistacchieto biologico",
+          "deck": "Una siepe indica quali habitat sono presenti. Un rilievo ripetibile aiuta a capire che cosa vi è stato effettivamente osservato.",
+          "sections": [
+            [
+              "Mappare prima gli habitat",
+              "Partite da una mappa datata degli appezzamenti di provenienza. Segnate i bordi del pistacchieto, le siepi, le fasce fiorite, la copertura tra i filari e gli spazi non coltivati. Registrate un dato semplice, come la lunghezza delle siepi o la quota di superficie inerbita al momento del rilievo. Questi valori descrivono l’estensione degli habitat, non quante specie vi abitano. La mappa serve di più se chiarisce se una siepe è stata impiantata, mantenuta o rimossa in quella stagione."
+            ],
+            [
+              "Ripetere le osservazioni nello stesso modo",
+              "Scegliete percorsi fissi o quadrati di rilevamento della stessa dimensione sia al margine sia all’interno dell’impianto. Annotate i gruppi di piante o le specie riconoscibili e, se l’identificazione è possibile, fate un conteggio separato dei gruppi di insetti visibili. Ripetete il rilievo in una fase simile della stagione, con meteo comparabile e a parità di percorso, superficie o durata dell’osservazione. Tenete separati margine e interno: una fascia fiorita non rappresenta tutto il pistacchieto."
+            ],
+            [
+              "Leggere i numeri nel loro contesto",
+              "Trovare più specie dopo una visita più lunga non implica che la biodiversità sia aumentata. Vento, epoca di fioritura, habitat circostanti e osservatore influenzano quanto si rileva. Poiché l’impollinazione del pistacchio dipende dal vento, il numero di visite delle api non misura l’impollinazione degli alberi né la resa. Un rilievo breve non copre tutta la giornata o tutti gli habitat, e trascura molti organismi del suolo."
+            ],
+            [
+              "Chiedere il dato iniziale e un nuovo rilievo",
+              "L’acquirente può chiedere mappa, schede di campo datate, una nota sullo sfalcio o sulle modifiche agli habitat e un nuovo rilievo nello stesso periodo stagionale. Con una sola visita si ha un riferimento iniziale, non la prova di un aumento. La certificazione biologica e la tendenza misurata della biodiversità rispondono a domande diverse."
+            ]
+          ]
+        }
+      },
+      "theme": "biodiversity"
+    },
+    {
+      "slug": "organic-pistachios-pesticide-residues",
+      "topic": "Organic",
+      "sources": [
+        {
+          "label": "European Commission · Organic production and permitted substances",
+          "url": "https://agriculture.ec.europa.eu/farming/organic-farming/organic-production-and-products_en"
+        },
+        {
+          "label": "EU Regulation 2018/848 · Articles 28–29",
+          "url": "https://eur-lex.europa.eu/legal-content/en/ALL/?uri=CELEX%3A32018R0848"
+        },
+        {
+          "label": "U.S. National Organic Program · Residue testing and exclusion from organic sale",
+          "url": "https://www.govinfo.gov/content/pkg/CFR-2026-title7-vol3/xhtml/CFR-2026-title7-vol3-part205.html"
+        },
+        {
+          "label": "U.S. EPA · Pesticide tolerances in food",
+          "url": "https://www.epa.gov/pesticide-tolerances/setting-tolerances-pesticide-residues-foods"
+        }
+      ],
+      "locales": {
+        "en": {
+          "title": "Organic pistachios and pesticide residues: what does certification tell you?",
+          "deck": "An organic label describes how the product was produced. A residue result answers a different question about the sample that was tested.",
+          "sections": [
+            [
+              "Organic is a production claim, not a zero-residue claim",
+              "Organic certification assesses compliance with a particular standard. That standard sets rules for crop protection inputs; some substances are allowed under specified conditions. So a certified organic pistachio is not necessarily pesticide-free, and one residue result cannot establish whether a conventional lot always has higher residues than an organic one. Compare actual lots on the same basis rather than inferring a concentration from either label."
+            ],
+            [
+              "Food residue limits and organic rules are different",
+              "Check the applicable limit for the pesticide, commodity and destination. Those limits answer whether a residue is allowed at a given level in that food; they do not grant organic status. Under the EU organic rules, substantiated information about an unauthorised substance can trigger an investigation into the source and compliance. The U.S. National Organic Program has its own residue testing and exclusion provisions. A buyer’s contractual limit is another requirement; do not describe it as the law."
+            ],
+            [
+              "Read ‘not detected’ in context",
+              "Check which substances were tested, the reporting limits and whether the result refers to the offered batch. ‘Not detected’ does not cover substances outside the panel and does not mean an absolute concentration of zero. If two reports cover different substances or use different reporting limits, a longer list of detections alone does not establish that one lot has higher concentrations than the other."
+            ],
+            [
+              "Match the evidence to the claim",
+              "For an organic claim, verify the scope of the applicable certification; for a residue claim, ask for the evidence that supports the exact wording. A careful statement describes the specified sample, compounds and reporting limits. Neither document alone supports a blanket claim of ‘pesticide-free’."
+            ]
+          ]
+        },
+        "fa": {
+          "title": "گواهی ارگانیک پسته درباره باقی‌مانده سموم چه می‌گوید؟",
+          "deck": "گواهی ارگانیک درباره روش تولید است؛ گزارش باقی‌مانده درباره همان نمونه‌ای است که آزمایش شده.",
+          "sections": [
+            [
+              "ارگانیک یعنی روش تولید، نه باقی‌مانده صفر",
+              "گواهی ارگانیک رعایت یک استاندارد مشخص را ارزیابی می‌کند. آن استاندارد برای نهاده‌های حفاظت از گیاه قواعدی دارد و ممکن است کاربرد بعضی مواد را با شرایط مشخص مجاز بداند. بنابراین پسته دارای گواهی لزوماً عاری از باقی‌مانده سموم نیست. از یک گزارش هم نمی‌شود نتیجه گرفت که پسته معمولی همیشه باقی‌مانده بیشتری از ارگانیک دارد. برای مقایسه، نمونه‌های مربوط به محموله‌ها را با معیار یکسان ببینید، نه فقط برچسب‌هایشان."
+            ],
+            [
+              "حد مجاز غذایی با قواعد ارگانیک فرق دارد",
+              "حد قابل اعمال را برای ماده، محصول و بازار مقصد بررسی کنید. این حد مشخص می‌کند چه سطحی از یک باقی‌مانده در آن ماده غذایی مجاز است؛ وضعیت ارگانیک را تعیین نمی‌کند. در اتحادیه اروپا، شواهد مستدل وجود ماده غیرمجاز می‌تواند باعث بررسی منبع و رعایت مقررات شود. برنامه ملی ارگانیک آمریکا قواعد جداگانه‌ای برای آزمون و موارد منع فروش با عنوان ارگانیک دارد. حدی که خریدار در قرارداد تعیین می‌کند هم الزام جداگانه‌ای است و نباید آن را قانون معرفی کرد."
+            ],
+            [
+              "عبارت «شناسایی نشد» را در چارچوب گزارش بخوانید",
+              "ببینید چه موادی بررسی شده‌اند، حد گزارش‌دهی چقدر بوده و آیا نتیجه به همان بچ پیشنهادی تعلق دارد. «شناسایی نشد» درباره موادی که در فهرست آزمون نیستند چیزی نمی‌گوید و معنای صفر مطلق هم ندارد. اگر دو گزارش فهرست مواد یا حدود گزارش‌دهی متفاوت دارند، بیشتر بودن تعداد موارد شناسایی‌شده به‌تنهایی نشان نمی‌دهد غلظت‌ها در یکی بالاتر است."
+            ],
+            [
+              "مدرک را با ادعا جور کنید",
+              "برای ادعای ارگانیک، دامنه گواهی معتبر را بررسی کنید؛ برای ادعا درباره باقی‌مانده، مدرکی بخواهید که همان عبارت دقیق را پشتیبانی کند. یک ادعای دقیق، نمونه، مواد و حدود گزارش‌دهی مورد نظر را مشخص می‌کند. هیچ‌کدام از این دو سند به‌تنهایی ادعای کلی «عاری از سموم» را اثبات نمی‌کند."
+            ]
+          ]
+        },
+        "de": {
+          "title": "Bio-Pistazien und Pestizidrückstände: Was sagt das Zertifikat aus?",
+          "deck": "Das Bio-Zertifikat betrifft die Produktionsweise. Der Rückstandsbefund bezieht sich auf die untersuchte Probe.",
+          "sections": [
+            [
+              "Bio beschreibt die Produktion, keinen Nullwert",
+              "Die Bio-Zertifizierung prüft, ob ein bestimmter Standard eingehalten wird. Dieser regelt die Mittel für den Pflanzenschutz; manche Stoffe sind unter festgelegten Bedingungen zulässig. Bio-Pistazien sind deshalb nicht zwangsläufig frei von Rückständen. Ein einzelner Befund zeigt auch nicht, dass konventionelle Ware grundsätzlich mehr Rückstände hat. Vergleichen Sie konkrete Partien unter denselben Bedingungen, statt von der Kennzeichnung auf die Konzentration zu schließen."
+            ],
+            [
+              "Rückstandshöchstgehalt und Bio-Regeln getrennt beurteilen",
+              "Prüfen Sie den einschlägigen Höchstgehalt für Wirkstoff, Erzeugnis und Zielmarkt. Er beantwortet, welcher Gehalt in dem Lebensmittel zulässig ist, und verleiht keinen Bio-Status. Im EU-Öko-Recht können begründete Hinweise auf einen nicht zugelassenen Stoff eine Untersuchung von Ursache und Regelkonformität auslösen. Für das US-Bio-Programm gelten eigene Vorgaben zu Tests und zum Ausschluss vom Bio-Verkauf. Vertraglich vereinbarte Höchstwerte sind wiederum eigene Anforderungen und keine gesetzlichen Grenzwerte."
+            ],
+            [
+              "„Nicht nachgewiesen“ richtig lesen",
+              "Prüfen Sie, welche Stoffe erfasst wurden, welche Berichtsgrenzen gelten und ob der Befund die angebotene Charge betrifft. „Nicht nachgewiesen“ sagt nichts über Stoffe außerhalb des Panels aus und bedeutet nicht zwingend null. Wenn zwei Berichte unterschiedliche Stoffe oder Berichtsgrenzen abdecken, beweist eine längere Liste an Nachweisen allein keine höheren Konzentrationen."
+            ],
+            [
+              "Den passenden Nachweis zur Aussage verlangen",
+              "Prüfen Sie für eine Bio-Aussage den Geltungsbereich des einschlägigen Zertifikats. Verlangen Sie für eine Rückstandsaussage den Befund, der den konkreten Wortlaut trägt. Eine belastbare Aussage nennt Probe, untersuchte Stoffe und Berichtsgrenzen. Keiner der Nachweise allein rechtfertigt die pauschale Aussage „pestizidfrei“."
+            ]
+          ]
+        },
+        "tr": {
+          "title": "Organik Antep fıstığı ve pestisit kalıntıları: Sertifika neyi gösterir?",
+          "deck": "Organik sertifika üretim şekliyle ilgilidir. Kalıntı raporu ise incelenen numune hakkında bilgi verir.",
+          "sections": [
+            [
+              "Organik, sıfır kalıntı anlamına gelmez",
+              "Organik sertifika belirli bir standarda uyumu değerlendirir. Bu standart bitki korumada kullanılan girdileri düzenler; bazı maddelere belirli şartlarla izin verilebilir. Organik Antep fıstığı mutlaka kalıntısız değildir. Tek bir sonuç da konvansiyonel partilerin her zaman daha yüksek kalıntı içerdiğini göstermez. Etiketten kalıntı miktarı çıkarmak yerine, karşılaştırmak istediğiniz partileri aynı ölçütlerle değerlendirin."
+            ],
+            [
+              "Gıda limitleri ile organik kurallar ayrıdır",
+              "Maddenin, ürünün ve hedef pazarın geçerli kalıntı limitini kontrol edin. Bu limit gıdadaki izin verilen seviyeyi belirtir; ürüne organik statü vermez. AB organik kurallarında izin verilmeyen bir maddeye ilişkin somut bilgi, kaynağın ve kurallara uyumun araştırılmasına yol açabilir. ABD Ulusal Organik Programı test ve organik olarak satışın engellenmesi için ayrı hükümler uygular. Alıcıyla sözleşmede belirlenen limit ise ayrı bir şarttır ve yasal sınır diye sunulmamalıdır."
+            ],
+            [
+              "‘Tespit edilmedi’ ifadesini bağlamıyla okuyun",
+              "Hangi maddelerin incelendiğine, raporlama sınırlarına ve sonucun teklif edilen partiye ait olup olmadığına bakın. ‘Tespit edilmedi’ ifadesi tarama listesi dışındaki maddeleri kapsamaz ve mutlak sıfır anlamına gelmez. İki rapor farklı maddeleri ve sınırları kapsıyorsa tespit listesinin daha uzun olması tek başına bir partide konsantrasyonların daha yüksek olduğunu göstermez."
+            ],
+            [
+              "İddia ile kanıt eşleşmeli",
+              "Organik iddiası için geçerli sertifikanın kapsamını doğrulayın; kalıntı iddiası için kullanılan ifadeyi doğrudan destekleyen kanıtı isteyin. Özenli bir ifade hangi örneğin, hangi maddeler ve raporlama sınırlarıyla incelendiğini belirtir. Belgelerden hiçbiri tek başına genel bir ‘pestisit içermez’ iddiasını desteklemez."
+            ]
+          ]
+        },
+        "ar": {
+          "title": "الفستق العضوي وبقايا المبيدات: ماذا تخبرك الشهادة؟",
+          "deck": "تخصّ الشهادة طريقة الإنتاج، أما تقرير البقايا فيصف العينة التي فُحصت.",
+          "sections": [
+            [
+              "العضوية وصف للإنتاج وليست وعدًا بصفر بقايا",
+              "تقيّم الشهادة الالتزام بمعيار عضوي معين. يضع هذا المعيار شروطًا للمواد المستخدمة في وقاية النبات، وقد يُجيز بعضها في ظروف محددة. لذلك لا تعني الشهادة أن الفستق خالٍ حتمًا من بقايا المبيدات. كذلك لا تثبت نتيجة واحدة أن كل دفعة تقليدية فيها بقايا أعلى من العضوية. قارن دفعات محددة على أساس متماثل بدل استنتاج التركيز من الملصق."
+            ],
+            [
+              "حدود البقايا الغذائية غير قواعد الإنتاج العضوي",
+              "تحقق من الحد المطبق على المادة والمنتج والسوق المقصود. يبيّن هذا الحد مستوى البقايا المسموح به في الغذاء، ولا يمنح صفة عضوية. في الاتحاد الأوروبي قد تؤدي معلومات موثوقة عن مادة غير مصرح بها إلى تحقيق في المصدر والالتزام بالقواعد. وللبرنامج العضوي الوطني الأميركي أحكامه الخاصة بالفحص والاستبعاد من البيع بصفة عضوية. حدّ المشتري التعاقدي شرط مستقل، وليس حدًا قانونيًا لمجرد ذكره في العقد."
+            ],
+            [
+              "اقرأ «لم يُكشف عنه» في سياقه",
+              "تحقق من المواد المشمولة وحدود الإبلاغ، ومن أن النتيجة تخص الدفعة المعروضة. عبارة «لم يُكشف عنه» لا تشمل المواد التي لم يبحث عنها الفحص ولا تعني أن التركيز صفر مطلق. وعندما يختلف تقريران في قائمة المواد أو حدود الإبلاغ، لا يكفي طول قائمة المواد المكتشفة لإثبات أن إحدى الدفعتين تحوي تركيزات أعلى."
+            ],
+            [
+              "اطلب دليلًا يناسب العبارة المستخدمة",
+              "تحقق من نطاق الشهادة إذا كان الادعاء متعلقًا بالعضوية. وإذا كان عن بقايا المبيدات، اطلب ما يسند صياغته تحديدًا. توضح العبارة الدقيقة العينة والمواد وحدود الإبلاغ. لا يبرر أي من المستندين وحده ادعاءً عامًا بأن المنتج «خالٍ من المبيدات»."
+            ]
+          ]
+        },
+        "ru": {
+          "title": "Органические фисташки и остатки пестицидов: что означает сертификат?",
+          "deck": "Органическая сертификация касается способа производства, а результат анализа — конкретной исследованной пробы.",
+          "sections": [
+            [
+              "Органический способ производства не означает нулевые остатки",
+              "Сертификация подтверждает соблюдение требований определённого стандарта. Он регулирует допустимые средства защиты растений, в том числе разрешает некоторые вещества при установленных условиях. Сертификация не гарантирует полного отсутствия остатков. По отдельному результату нельзя заключить, что в обычных фисташках всегда больше остатков, чем в органических. Сравнивайте конкретные партии на одинаковой основе, а не выводите концентрацию из маркировки."
+            ],
+            [
+              "Различайте пищевые пределы и требования органики",
+              "Уточните допустимый уровень для вещества, продукта и рынка назначения. Он определяет разрешённое содержание остатка в продукте, а не органический статус. По правилам ЕС обоснованная информация о запрещённом веществе может стать основанием для расследования источника и соблюдения правил. Национальная органическая программа США устанавливает собственные требования к проверкам и исключению из продажи как органической продукции. Контрактный предел покупателя — отдельное требование, не обязательно совпадающее с законодательством."
+            ],
+            [
+              "Читайте «не обнаружено» в контексте отчёта",
+              "Проверьте перечень веществ, пороги отчётности и связь результата с предложенной партией. Формулировка «не обнаружено» не распространяется на вещества вне перечня и не означает абсолютного нуля. Если два отчёта охватывают разные вещества или имеют разные пороги, более длинный список обнаруженных веществ сам по себе не указывает на более высокую концентрацию."
+            ],
+            [
+              "Подбирайте доказательство под заявление",
+              "Для заявления об органическом происхождении проверьте область действия сертификата. Для заявления об остатках запросите подтверждение именно такой формулировки. Точное заявление указывает пробу, вещества и пороги отчётности. Ни один из документов сам по себе не подтверждает общее заявление «без пестицидов»."
+            ]
+          ]
+        },
+        "zh": {
+          "title": "有机开心果与农药残留：有机认证能说明什么？",
+          "deck": "有机认证针对生产方式，农药残留报告针对实际送检的样品。两者回答的是不同的问题。",
+          "sections": [
+            [
+              "有机指生产方式，不等于零残留",
+              "有机认证按特定标准评估生产是否合规。标准会限制植保投入品，但部分物质可在规定条件下使用。因此，有机开心果不一定没有农药残留。一份检测结果也不能证明常规产品的残留总是比有机产品高。采购时，应按同一口径比较具体批次，不能从包装标签推断残留浓度。"
+            ],
+            [
+              "区分食品残留限量和有机生产规则",
+              "核对具体农药、商品和目的地市场适用的限量。该限量回答的是这种食品中的残留允许达到多少，并不赋予产品有机身份。在欧盟，有充分依据显示存在未经授权的物质时，可能需要调查其来源及生产是否符合有机规则。美国国家有机计划另有残留检测和不得以有机名义销售的规定。买方的合同限量是单独要求，不应把它当作法定限量。"
+            ],
+            [
+              "结合报告理解“未检出”",
+              "先看检测覆盖了哪些物质、报告限是多少，以及样品是否来自所报价的批次。“未检出”既不能说明检测清单之外的物质是否存在，也不等于绝对零。如果两份报告包含的物质或报告限不同，检出项目更多，并不能单凭这一点判定某批货的残留浓度更高。"
+            ],
+            [
+              "让证据与声明相符",
+              "声称产品为有机时，核实证书的适用范围；声称某种残留水平时，要求提供能支持该准确表述的结果。严谨的表述应说明具体样品、所检物质和报告限。任何一份文件都不能单独证明笼统的“无农药”声明。"
+            ]
+          ]
+        },
+        "it": {
+          "title": "Pistacchi biologici e residui di pesticidi: cosa dimostra il certificato?",
+          "deck": "La certificazione riguarda il metodo di produzione. Il risultato sui residui riguarda il campione analizzato.",
+          "sections": [
+            [
+              "Biologico non significa residui pari a zero",
+              "La certificazione biologica valuta la conformità a uno specifico standard. Questo disciplina i prodotti per la difesa delle colture; alcune sostanze sono ammesse a determinate condizioni. Un pistacchio biologico non è quindi necessariamente privo di residui. Né un singolo risultato prova che un lotto convenzionale ne contenga sempre di più. Confronta partite precise su basi omogenee, senza dedurre la concentrazione dall'etichetta."
+            ],
+            [
+              "Limiti per gli alimenti e regole del biologico sono distinti",
+              "Verifica il limite applicabile alla sostanza, al prodotto e al mercato di destinazione. Il limite dice quale livello di residuo è ammesso in quell'alimento; non attribuisce lo status biologico. Nell'UE, informazioni circostanziate su una sostanza non autorizzata possono portare a un'indagine sull'origine e sul rispetto delle regole. Il programma biologico statunitense prevede proprie disposizioni per i controlli e l'esclusione dalla vendita come biologico. Un limite fissato dal cliente nel contratto è un altro requisito: non presentarlo come limite di legge."
+            ],
+            [
+              "Leggere «non rilevato» nel suo contesto",
+              "Controlla l'elenco delle sostanze esaminate, i limiti di refertazione e che il risultato si riferisca al lotto offerto. «Non rilevato» non riguarda le sostanze non cercate e non equivale a zero assoluto. Se due rapporti coprono sostanze o limiti di refertazione diversi, un elenco di rilevamenti più lungo non dimostra da solo che un lotto contenga concentrazioni più alte."
+            ],
+            [
+              "Abbinare la prova alla dichiarazione",
+              "Per dichiarare che un prodotto è biologico, verifica il campo di applicazione del certificato. Per una dichiarazione sui residui, chiedi il riscontro della formula esatta usata. Una dichiarazione precisa indica campione, sostanze e limiti di refertazione. Nessuno di questi documenti da solo basta per sostenere un'affermazione generica come «senza pesticidi»."
+            ]
+          ]
+        }
+      },
+      "theme": "residues"
+    },
+    {
+      "slug": "compare-organic-conventional-pistachio-quotes",
+      "topic": "Organic",
+      "sources": [
+        {
+          "label": "USDA AMS: shelled pistachio nut grades and standards",
+          "url": "https://www.ams.usda.gov/grades-standards/shelled-pistachio-nut-grades-and-standards"
+        },
+        {
+          "label": "International Chamber of Commerce: Incoterms rules",
+          "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
+        },
+        {
+          "label": "EU organic regulation",
+          "url": "https://eur-lex.europa.eu/eli/reg/2018/848/oj/eng"
+        }
+      ],
+      "locales": {
+        "en": {
+          "title": "How to compare organic and conventional pistachio quotes",
+          "deck": "A fair comparison starts with matching specs and ends with the cost at the same receiving point.",
+          "sections": [
+            [
+              "Match the product on both quotes",
+              "Ask suppliers to quote the same form, grade, crop year if it matters, net weight and pack size. If buying kernels for a bakery, specify whether whole kernels or pieces are acceptable. Set limits for defects and any moisture requirements you depend on rather than assuming that two suppliers use grade labels the same way. USDA’s published shelled grades are a reference if relevant to your order; if a supplier quotes its own grade, ask for the tolerances in writing."
+            ],
+            [
+              "Bring both offers to the same destination",
+              "Compare the same order volume and currency, using an exchange rate from the same date if needed. Ask both suppliers to state the Incoterms® rule, edition and named point. Where the offers differ, add only the costs that fall to you under each one, such as transport, insurance, applicable duties or inspections. Use the same destination and divide by the net kilograms of product ordered. Do not compare one supplier’s ex-works number with another supplier’s delivered number as if they cover the same costs. Record quote expiry and any minimum order that affects the comparison."
+            ],
+            [
+              "Decide what the organic premium buys you",
+              "Keep certification costs or document checks that actually apply visible, and separate them from extra quality tests you would request for both offers. If your finished product will be sold as organic, verify that the proposed ingredient and supply route qualify before treating that quote as a viable option. If the claim is optional, ask what customers or contracts actually require. A lower rate is useful only if it buys the same specification, usable delivery terms and documentation. Give each supplier a written list of any missing assumptions before deciding."
+            ]
+          ]
+        },
+        "fa": {
+          "title": "چطور قیمت عمدهٔ پستهٔ ارگانیک و معمولی را منصفانه مقایسه کنیم؟",
+          "deck": "تا وقتی مشخصات و نقطهٔ تحویل یکی نباشند، مقایسهٔ قیمت هر کیلو گمراه‌کننده است.",
+          "sections": [
+            [
+              "مشخصات یکسان بخواهید",
+              "برای هر دو فروشنده شکل محصول، درجه، وزن خالص، اندازهٔ بسته و در صورت اهمیت، سال برداشت را یکسان مشخص کنید. اگر مغز برای قنادی می‌خرید، روشن کنید که مغز کامل لازم است یا تکه هم پذیرفته می‌شود. حدود عیب‌های قابل‌قبول و هر شرط لازم برای رطوبت را مکتوب کنید. به اسم درجه اکتفا نکنید؛ شاید دو فروشنده از یک اصطلاح برداشت متفاوتی داشته باشند. اگر درجه‌بندی منتشرشدهٔ USDA به معامله‌تان می‌خورد، از آن به‌عنوان مرجع استفاده کنید؛ وگرنه حدود تعریف فروشنده را کتبی بگیرید."
+            ],
+            [
+              "هزینهٔ هر دو پیشنهاد را تا یک مقصد حساب کنید",
+              "حجم سفارش و ارز را یکی کنید؛ در صورت تبدیل ارز، نرخ یک تاریخ را به کار ببرید. از هر دو طرف بخواهید قاعده، نسخه و نقطهٔ نام‌بردهٔ اینکوترمز را در پیشنهاد مشخص کنند. با توجه به شرایط هر پیشنهاد فقط هزینه‌های بر عهدهٔ خودتان را اضافه کنید: مثلاً کرایه، بیمه، عوارض قابل اعمال یا بازرسی. هزینهٔ تا مقصد یکسان را بر وزن خالص سفارشی تقسیم کنید. تاریخ اعتبار و حداقل سفارش را هم ثبت کنید تا قیمت درب کارخانه را ناخواسته معادل قیمت تحویل‌شده نگیرید."
+            ],
+            [
+              "روشن کنید بابت اختلاف قیمت چه می‌گیرید",
+              "هزینهٔ واقعاً لازم برای بررسی گواهی و اسناد ارگانیک را جدا از آزمون‌های کیفی مشترک بنویسید. اگر محصول نهایی قرار است به‌عنوان ارگانیک فروخته شود، قبل از مقایسه تأیید کنید که مادهٔ اولیه و مسیر تأمین برای ادعای ارگانیک قابل‌قبول‌اند. اگر این ادعا اختیاری است، ببینید مشتری یا قرارداد واقعاً چه می‌خواهد. ارزان‌ترین نرخ فقط وقتی معنی دارد که همان مشخصات، شرایط تحویل قابل اجرا و مدارک لازم را پوشش بدهد."
+            ]
+          ]
+        },
+        "de": {
+          "title": "Bio- und konventionelle Pistazien: Großhandelsangebote richtig vergleichen",
+          "deck": "Vergleichen Sie Einkaufspreise erst, wenn Spezifikation, Nettogewicht und Lieferbasis übereinstimmen.",
+          "sections": [
+            [
+              "Bringen Sie die Ware auf dieselbe Spezifikation",
+              "Fordern Sie dieselbe Produktform, Güteklasse, Nettomenge und Packungsgröße an. Wo das Erntejahr relevant ist, geben Sie es ebenfalls vor. Benennen Sie bei Kernen für eine Bäckerei, ob Bruch zulässig ist oder nur ganze Kerne infrage kommen. Legen Sie Fehler- und gegebenenfalls Feuchtegrenzen fest. Die veröffentlichten USDA-Güteklassen für Pistazienkerne können als Referenz dienen, wenn sie auf Ihren Auftrag passen. Verwenden Lieferanten eigene Bezeichnungen, lassen Sie sich die Grenzwerte schriftlich geben."
+            ],
+            [
+              "Rechnen Sie beide Angebote bis zum selben Ziel",
+              "Vergleichen Sie dieselbe Bestellmenge und Währung; rechnen Sie nötigenfalls mit einem Wechselkurs vom gleichen Tag um. Lassen Sie Vereinbarung, Ausgabe und benannten Ort der Incoterms® in beiden Angeboten festhalten. Rechnen Sie je Angebot nur die Kosten hinzu, die tatsächlich bei Ihnen liegen, etwa Transport, Versicherung, anfallende Zölle oder Inspektion. Teilen Sie die Kosten bis zum gemeinsamen Ziel durch das bestellte Nettogewicht. Halten Sie außerdem Angebotsgültigkeit und Mindestbestellmenge fest."
+            ],
+            [
+              "Klären Sie, wofür sich der Bio-Mehrpreis lohnt",
+              "Weisen Sie tatsächliche Kosten der Bio-Nachweisprüfung getrennt von Qualitätsprüfungen aus, die bei beiden Angeboten erforderlich wären. Soll das Endprodukt als Bio verkauft werden, klären Sie zuerst, ob Rohstoff und Lieferweg dafür geeignet sind. Ist die Kennzeichnung optional, prüfen Sie, was Kunde oder Vertrag tatsächlich verlangt. Der günstigere Preis ist nur vergleichbar, wenn er dieselbe Spezifikation, nutzbare Lieferbedingungen und die benötigten Unterlagen abdeckt."
+            ]
+          ]
+        },
+        "tr": {
+          "title": "Organik ve konvansiyonel Antep fıstığı teklifleri nasıl karşılaştırılır?",
+          "deck": "Ürün şartnamesini eşitleyin, ardından iki fiyatı aynı teslim noktasına kadar hesaplayın.",
+          "sections": [
+            [
+              "İki teklifte de aynı ürünü isteyin",
+              "Ürün formu, kalite sınıfı, net ağırlık, ambalaj boyutu ve önemliyse hasat yılı aynı olsun. Fırıncılık için iç fıstık alıyorsanız bütün iç mi gerektiğini, yoksa parçanın da kabul edilip edilmeyeceğini yazın. Kusur sınırlarını ve gerekiyorsa nem şartını belirtin; tedarikçilerin aynı sınıf adını aynı şekilde kullandığını varsaymayın. Uygunsa USDA’nın iç fıstık sınıflarını referans alın, tedarikçi kendi sınıfını kullanıyorsa toleransları yazılı isteyin."
+            ],
+            [
+              "Teslim maliyetlerini aynı noktada karşılaştırın",
+              "Teklifleri aynı sipariş miktarı ve para birimine çevirin; gerekirse aynı günün kurunu kullanın. Her tedarikçi Incoterms® kuralını, sürümünü ve belirtilen noktayı yazsın. Teklifler farklıysa yalnızca size düşen nakliye, sigorta, uygulanabilir gümrük vergisi veya kontrol masraflarını ekleyin. Aynı varış noktasına kadarki maliyeti siparişin net kilogramına bölün. Teklif geçerliliğini ve asgari sipariş miktarını da not edin; fabrika teslim fiyatıyla adrese teslim fiyatı aynı masrafları kapsamaz."
+            ],
+            [
+              "Organik fiyat farkının neyi karşıladığını belirleyin",
+              "Gerçekten gereken sertifika ve belge kontrollerini, her iki teklifte de yaptıracağınız kalite testlerinden ayrı tutun. Nihai ürün organik olarak satılacaksa bu teklifi seçenek olarak almadan önce bileşenin ve tedarik yolunun buna uygunluğunu doğrulayın. Organik beyan isteğe bağlıysa müşteri ya da sözleşmenin ne istediğini kontrol edin. Düşük fiyat ancak aynı şartnameyi, uygulanabilir teslim koşullarını ve gerekli belgeleri karşılıyorsa avantajdır."
+            ]
+          ]
+        },
+        "ar": {
+          "title": "كيف تقارن عروض الفستق العضوي والتقليدي بالجملة؟",
+          "deck": "وحّد مواصفات المنتج أولًا، ثم احسب التكلفة إلى نقطة الاستلام نفسها.",
+          "sections": [
+            [
+              "اطلب المواصفات نفسها في العرضين",
+              "وحّد شكل المنتج ودرجته والوزن الصافي وحجم العبوة، وسنة الحصاد إذا كانت مهمة. عند شراء اللبّ للمخبوزات، حدّد ما إذا كانت القطع مقبولة أم أنك تحتاج إلى حبات كاملة. سجّل حدود العيوب المطلوبة وأي شرط للرطوبة، ولا تفترض أن اسم الدرجة يعني الشيء نفسه لدى المورّدين. يمكن الاسترشاد بدرجات وزارة الزراعة الأمريكية للبّ الفستق عندما تناسب الطلب. وإذا استخدم المورّد درجة خاصة به، فاطلب حدودها مكتوبة."
+            ],
+            [
+              "قارن التكلفة حتى نقطة الاستلام ذاتها",
+              "استخدم كمية الطلب والعملة نفسيهما، وسعر صرف في تاريخ واحد عند الحاجة. اطلب من المورّدين تحديد قاعدة Incoterms® وإصدارها والمكان المسمّى. إذا اختلفت الشروط، فأضف لكل عرض التكاليف التي تتحملها أنت فقط، كالنقل والتأمين والرسوم المستحقة أو الفحص. اقسم إجمالي التكلفة إلى الوجهة نفسها على الوزن الصافي المطلوب. وسجّل صلاحية العرض والحد الأدنى للطلب؛ فسعر باب المصنع لا يشمل بالضرورة ما يشمله سعر التسليم."
+            ],
+            [
+              "حدّد ما الذي يغطيه فرق سعر العضوي",
+              "افصل تكاليف التحقق المطلوبة من الشهادات والمستندات العضوية عن اختبارات الجودة اللازمة في الحالتين. إذا كنت ستبيع المنتج النهائي باعتباره عضويًا، فتحقق أولًا من أن المكوّن ومسار التوريد يسمحان بذلك. وإذا كان الوصف العضوي اختياريًا، فارجع إلى متطلبات العميل والعقد. لا تكون القيمة الأقل ميزة إلا إذا شملت المواصفات نفسها وشروط تسليم قابلة للتنفيذ والمستندات اللازمة."
+            ]
+          ]
+        },
+        "ru": {
+          "title": "Как сравнить оптовые цены на органические и обычные фисташки",
+          "deck": "Сначала уравняйте спецификации, затем пересчитайте оба предложения до одной точки получения.",
+          "sections": [
+            [
+              "Сравнивайте один и тот же товар",
+              "Запросите одинаковую форму продукта, сорт, вес нетто и фасовку, а при необходимости и год урожая. Если покупаете ядра для выпечки, уточните, нужны ли целые ядра или подходят кусочки. Зафиксируйте пределы дефектов и требование к влажности, если оно важно. Названия сортов у поставщиков могут отличаться по смыслу. Если для закупки подходят нормы USDA на очищенные фисташки, используйте их как ориентир; если сорт определяет сам поставщик, запросите допуски письменно."
+            ],
+            [
+              "Рассчитайте затраты до одного места",
+              "Сравните одинаковый объём заказа в одной валюте. При пересчёте используйте курс на одну и ту же дату. Запросите правило Incoterms®, его редакцию и согласованное место. При разных условиях прибавьте к каждому предложению только свои расходы: например, перевозку, страхование, применимые пошлины или инспекцию. Разделите затраты до одной и той же точки на заказанный вес нетто. Отдельно отметьте срок действия цены и минимальную партию."
+            ],
+            [
+              "Определите, за что вы платите органическую надбавку",
+              "Учитывайте реально необходимые расходы на проверку органических документов отдельно от испытаний качества, которые нужны при любой закупке. Если конечный продукт будет продаваться как органический, прежде всего убедитесь, что сырьё и цепочка поставки подходят для этой цели. Если такое обозначение необязательно, уточните требования клиента или договора. Более низкая цена выгодна только при той же спецификации, выполнимых условиях поставки и необходимой документации."
+            ]
+          ]
+        },
+        "zh": {
+          "title": "如何公平比较有机开心果与常规开心果的批发报价？",
+          "deck": "先统一产品规格，再核算送到同一点的每公斤成本。",
+          "sections": [
+            [
+              "让两份报价针对同一种货",
+              "要求两家供应商按同样的产品形态、等级、净重和包装规格报价；若收获年份会影响采购决定，也应统一。给烘焙采购果仁时，要说明是必须用整仁，还是也能接受碎仁。将允许的缺陷和必要的含水率写入规格，不能只看等级名称。若美国农业部发布的开心果仁分级适用于这次采购，可以用作参照；供应商若自定义等级，则要求提供书面限值。"
+            ],
+            [
+              "统一交货点和费用口径",
+              "按相同订货量、相同币种比较；需要换汇时，采用同一天的汇率。请卖家注明 Incoterms® 规则、版本以及指定地点。条件不同时，只加上各自应由买家承担的运费、保险、适用关税或检查费。把到同一收货点的总成本除以订购净重，同时记录报价有效期和最低订购量。不能把工厂交货报价直接和送到仓库的报价相比较。"
+            ],
+            [
+              "判断有机溢价买到了什么",
+              "将实际需要的有机证书核验或文件成本，与两种方案都需要的质检成本分开。如果成品要以有机产品销售，应先确认原料和供应链符合该要求；如果有机声明并非必需，就核对客户或合同的实际要求。只有产品规格、可执行的交货条件及所需文件都可比时，较低的单价才有参考价值。下单前，把每份报价未说明的关键条件列出来，向各方确认。"
+            ]
+          ]
+        },
+        "it": {
+          "title": "Come confrontare i preventivi all’ingrosso di pistacchi bio e convenzionali",
+          "deck": "Allinea le specifiche e calcola il costo alla stessa destinazione prima di confrontare il prezzo al chilo.",
+          "sections": [
+            [
+              "Chiedi lo stesso prodotto ai due fornitori",
+              "Uniforma forma del prodotto, categoria qualitativa, peso netto, formato dell’imballo e, se conta, anno di raccolta. Per la pasticceria indica se servono pistacchi sgusciati interi o sono ammessi anche i pezzi. Specifica le tolleranze sui difetti e gli eventuali requisiti di umidità. Non dare per scontato che la stessa denominazione indichi la stessa qualità. I criteri USDA per i pistacchi sgusciati possono servire da riferimento; se il fornitore usa categorie proprie, chiedi i limiti per iscritto."
+            ],
+            [
+              "Porta i preventivi allo stesso punto di consegna",
+              "Confronta la stessa quantità e valuta. Se converti un prezzo, usa il cambio dello stesso giorno. Chiedi a entrambi l’indicazione della regola Incoterms®, della versione e del luogo convenuto. Aggiungi a ciascun preventivo solo le spese a tuo carico, come trasporto, assicurazione, dazi applicabili o ispezioni. Dividi il totale fino alla stessa destinazione per i chili netti ordinati. Segna anche validità e ordine minimo: un prezzo franco fabbrica e un prezzo consegnato non coprono gli stessi costi."
+            ],
+            [
+              "Chiarisci cosa copre il sovrapprezzo del biologico",
+              "Tieni separati i costi effettivi di verifica della certificazione bio dalle prove di qualità che faresti in entrambi i casi. Se il prodotto finito sarà commercializzato come biologico, verifica che l’ingrediente e la filiera possano essere utilizzati a tale scopo. Se l’indicazione è facoltativa, controlla che cosa chiede davvero il cliente o il contratto. Il prezzo più basso è un vantaggio solo a parità di specifiche, condizioni di consegna praticabili e documenti necessari."
+            ]
+          ]
+        }
+      },
+      "theme": "quotes"
+    },
+    {
+      "slug": "bulk-organic-pistachio-packaging",
+      "topic": "Quality",
+      "sources": [
+        {
+          "label": "UC Davis · Pistachio postharvest guidance",
+          "url": "https://postharvest.ucdavis.edu/produce-facts-sheets/pistachio"
+        },
+        {
+          "label": "EUR-Lex · Food-contact plastics, Regulation (EU) No 10/2011",
+          "url": "https://eur-lex.europa.eu/eli/reg/2011/10/2026-07-14/eng"
+        }
+      ],
+      "locales": {
+        "en": {
+          "title": "How to specify packaging for bulk organic pistachios",
+          "deck": "Compare the barrier, seal and food-contact documentation of the finished pack, not just the plastic name or carton weight.",
+          "sections": [
+            [
+              "Specify what the pack must protect",
+              "Start with the product you will receive: in-shell pistachios, kernels or pieces, raw or roasted. Record the net weight, unopened storage period and likely conditions on the shipping route and in the warehouse. In a carton-and-liner design, the carton supports handling and stacking; the sealed liner limits exposure to the atmosphere. UC Davis recommends vacuum packaging or a nitrogen flush to reduce oxygen exposure, but neither replaces sound moisture and temperature management."
+            ],
+            [
+              "Compare like-for-like barrier figures",
+              "Ask each supplier for the oxygen transmission rate (OTR) and water vapour transmission rate (WVTR), with units, temperature and humidity at testing, and the thickness or structure tested. Do not rank numbers from different test conditions as though they were comparable. Film data alone do not show how a filled pack performs. For in-shell lots, ask how the supplier assesses puncturing; for every format, check how they verify sealed seams after normal filling and handling."
+            ],
+            [
+              "Ask for the material documents",
+              "Match the supplier's datasheet to the actual bag or liner reference. Ask about intended contact with fatty foods, contact duration and temperatures. For plastics supplied for the EU market, request the applicable declaration of compliance. Organic certification of the product and compliance of its food-contact liner are separate checks."
+            ],
+            [
+              "Approve a filled sample before ordering",
+              "Trial a representative filled pack, with its actual outer carton and stacking arrangement. Agree what counts as a failed seal or damaged liner and how substitutes will be approved. Write the accepted liner reference, test conditions and minimum checks into the purchase specification."
+            ]
+          ]
+        },
+        "fa": {
+          "title": "برای پستهٔ فلهٔ ارگانیک چه بسته‌بندی‌ای سفارش بدهیم؟",
+          "deck": "در مقایسهٔ بسته‌بندی، نفوذپذیری، سلامت درز و مدارک لایهٔ در تماس با غذا مهم‌تر از اسم پلاستیک یا وزن کارتن‌اند.",
+          "sections": [
+            [
+              "اول مشخص کنید بسته از چه چیزی محافظت کند",
+              "از شکل محصول شروع کنید: پسته با پوست سخت، مغز یا تکهٔ مغز، خام یا برشته. وزن خالص، مدت نگهداری در بستهٔ بازنشده و شرایط احتمالی مسیر و انبار را ثبت کنید. اگر بسته کارتن و آستر دارد، کارتن برای جابه‌جایی و چیدمان است و آستر درزبندی‌شده تماس محصول با هوا را محدود می‌کند. دانشگاه کالیفرنیا، دیویس وکیوم یا تزریق نیتروژن را برای کاهش تماس با اکسیژن پیشنهاد می‌کند؛ هیچ‌کدام جای کنترل درست رطوبت و دما را نمی‌گیرد."
+            ],
+            [
+              "نفوذپذیری را در شرایط یکسان مقایسه کنید",
+              "از هر تأمین‌کننده نرخ عبور اکسیژن (OTR) و بخار آب (WVTR) را بخواهید؛ واحد، دما، رطوبت و ضخامت یا ساختار نمونهٔ آزموده‌شده هم باید معلوم باشد. عددهای حاصل از آزمون‌های متفاوت مستقیماً قابل‌مقایسه نیستند. دادهٔ فیلم به‌تنهایی وضعیت یک بستهٔ پر را نشان نمی‌دهد. برای پسته با پوست بپرسید خطر سوراخ‌شدن آستر چطور سنجیده شده؛ برای همهٔ شکل‌ها بپرسید پس از پرکردن و جابه‌جایی، سلامت درز را چطور کنترل می‌کنند."
+            ],
+            [
+              "مدارک خود آستر را بگیرید",
+              "برگهٔ فنی باید با کد دقیق کیسه یا آستر تحویلی یکی باشد. مناسب‌بودن برای مواد غذایی چرب و مدت و دمای مجاز تماس را بررسی کنید. برای پلاستیک‌های عرضه‌شده در بازار اتحادیهٔ اروپا، اظهارنامهٔ انطباق قابل‌اعمال را بخواهید. گواهی ارگانیک پسته و انطباق مادهٔ بسته‌بندی دو بررسی مستقل‌اند."
+            ],
+            [
+              "قبل از سفارش، بستهٔ پر را تأیید کنید",
+              "یک نمونهٔ پر را با کارتن و چیدمان واقعی امتحان کنید. روشن کنید چه آسیبی به درز یا آستر باعث رد بسته می‌شود و جایگزین احتمالی چگونه تأیید خواهد شد. کد آستر، شرایط آزمون و کنترل‌های مورد توافق را در مشخصات خرید بنویسید."
+            ]
+          ]
+        },
+        "de": {
+          "title": "Welche Verpackung eignet sich für Bio-Pistazien im Großgebinde?",
+          "deck": "Für den Einkauf zählen die Barrierewerte, die Dichtheit und die Unterlagen für den Lebensmittelkontakt der fertigen Packung.",
+          "sections": [
+            [
+              "Das Schutzziel festlegen",
+              "Geben Sie zuerst an, ob Sie Pistazien in der Schale, Kerne oder Stücke kaufen und ob sie roh oder geröstet sind. Halten Sie Nettogewicht, geplante Lagerdauer im ungeöffneten Gebinde und die zu erwartenden Transport- und Lagerbedingungen fest. Der Karton dient dem Transport und der Stapelung; ein versiegelter Innenbeutel begrenzt den Kontakt mit der Umgebungsluft. Die UC Davis empfiehlt Vakuum oder Stickstoffspülung, um den Sauerstoffkontakt zu verringern. Beides ersetzt keine geeignete Feuchte- und Temperaturführung."
+            ],
+            [
+              "Barrierewerte unter gleichen Bedingungen vergleichen",
+              "Fragen Sie nach Sauerstoffdurchlässigkeit (OTR) und Wasserdampfdurchlässigkeit (WVTR), jeweils mit Einheit, Prüftemperatur, Luftfeuchte und geprüfter Folienstärke oder Materialstruktur. Werte aus verschiedenen Prüfbedingungen lassen sich nicht ohne Weiteres vergleichen. Folienwerte allein zeigen nicht, wie ein gefülltes Gebinde abschneidet. Fragen Sie bei Schalenware nach der Prüfung auf Durchstiche und bei jedem Format nach der Kontrolle der Siegelnähte nach Befüllung und üblicher Handhabung."
+            ],
+            [
+              "Materialunterlagen anfordern",
+              "Das Datenblatt muss zur tatsächlich gelieferten Innenbeutel- oder Folienreferenz passen. Klären Sie die Eignung für fetthaltige Lebensmittel und die vorgesehenen Kontaktzeiten und Temperaturen. Fordern Sie für Kunststoffe auf dem EU-Markt die einschlägige Konformitätserklärung an. Die Bio-Zertifizierung der Pistazien ist kein Nachweis für die Konformität des Innenbeutels."
+            ],
+            [
+              "Ein gefülltes Muster freigeben",
+              "Prüfen Sie ein repräsentatives Gebinde mit Originalkarton und der vorgesehenen Stapelung. Vereinbaren Sie, welche Beschädigung oder undichte Naht zur Beanstandung führt und wie Ersatzmaterialien freigegeben werden. Halten Sie Folienreferenz, Prüfbedingungen und vereinbarte Kontrollen in der Einkaufsspezifikation fest."
+            ]
+          ]
+        },
+        "tr": {
+          "title": "Dökme organik Antep fıstığı için ambalaj nasıl seçilir?",
+          "deck": "Yalnızca plastiğin adına veya kolinin ağırlığına değil, dolu paketin bariyerine, sızdırmazlığına ve gıda temas belgelerine bakın.",
+          "sections": [
+            [
+              "Paketin neyi koruyacağını belirleyin",
+              "Ürünün kabuklu, iç veya parçalanmış; çiğ ya da kavrulmuş olduğunu yazın. Net ağırlığı, kapalı ambalajda planlanan bekleme süresini ve taşıma ile depo koşullarını belirtin. Karton koli taşımayı ve istiflemeyi kolaylaştırır; ağzı kapatılan iç torba ise ürünün ortam havasıyla temasını sınırlar. UC Davis, oksijenle teması azaltmak için vakum veya azotla paketlemeyi önerir. Bunların hiçbiri uygun nem ve sıcaklık yönetiminin yerine geçmez."
+            ],
+            [
+              "Bariyer değerlerini aynı koşullarda karşılaştırın",
+              "Tedarikçiden oksijen geçiş hızı (OTR) ve su buharı geçiş hızı (WVTR) değerlerini; birim, sıcaklık, bağıl nem ve test edilen film kalınlığı veya yapısıyla birlikte isteyin. Farklı test koşullarında alınan değerleri doğrudan sıralamayın. Filmin verisi dolu paketin nasıl dayanacağını tek başına göstermez. Kabuklu üründe delinmenin, her ambalaj biçiminde ise dolum ve normal taşıma sonrasında kaynak yerlerinin nasıl kontrol edildiğini sorun."
+            ],
+            [
+              "İç torbanın belgelerini isteyin",
+              "Teknik veri formundaki ürün kodunu teslim edilecek iç torbayla eşleştirin. Yağlı gıdaya uygunluğu ve öngörülen temas süresi ile sıcaklığını kontrol edin. AB pazarına sunulan plastiklerde ilgili uygunluk beyanını isteyin. Fıstığın organik sertifikası ile gıdaya temas eden malzemenin uygunluğu ayrı konulardır."
+            ],
+            [
+              "Siparişten önce dolu bir numuneyi onaylayın",
+              "Gerçek dış koli ve planlanan istifle temsili bir dolu ambalajı deneyin. Hangi sızdırmazlık veya hasar kusurunun ret nedeni olduğunu, malzeme değişikliğinin nasıl onaylanacağını önceden belirleyin. Onaylanan torba kodunu, test koşullarını ve kontrolleri satın alma şartnamesine yazın."
+            ]
+          ]
+        },
+        "ar": {
+          "title": "كيف تختار عبوة الفستق العضوي بالجملة؟",
+          "deck": "قارن أداء الحاجز وسلامة الإغلاق ووثائق ملامسة الغذاء، ولا تكتفِ باسم البلاستيك أو وزن الصندوق.",
+          "sections": [
+            [
+              "حدد ما يجب أن تحميه العبوة",
+              "ابدأ بتوصيف المنتج: فستق بقشره أو لب كامل أو مجروش، نيئ أو محمّص. سجّل الوزن الصافي ومدة التخزين المتوقعة قبل فتح العبوة وظروف النقل والمخزن. يدعم الصندوق الخارجي المناولة والتكديس، بينما تحد البطانة المحكمة من تعرض المنتج للهواء. توصي جامعة كاليفورنيا في ديفيس بالتعبئة تحت التفريغ أو بإزاحة الهواء بالنيتروجين للحد من التعرض للأكسجين، لكن أياً منهما لا يغني عن إدارة الرطوبة والحرارة."
+            ],
+            [
+              "قارن مؤشرات الحاجز في ظروف متماثلة",
+              "اطلب معدل انتقال الأكسجين (OTR) ومعدل انتقال بخار الماء (WVTR) من كل مورد، مع الوحدة ودرجة الحرارة والرطوبة وبنية الغشاء المختبَر أو سماكته. لا ترتب أرقاماً ناتجة عن اختبارات غير متماثلة. وتقرير الغشاء وحده لا يوضح أداء العبوة الممتلئة. بالنسبة إلى الفستق بقشره، استفسر عن اختبار مقاومة الثقب. ولكل شكل من أشكال العبوة، اطلب طريقة فحص الوصلات بعد التعبئة والمناولة المعتادة."
+            ],
+            [
+              "تحقق من وثائق المادة الملامسة للغذاء",
+              "طابق ورقة المواصفات مع رمز الكيس الداخلي الذي سيصل فعلياً. تحقق من ملاءمته للأغذية الدهنية ومدة الملامسة ودرجة حرارتها. بالنسبة إلى البلاستيك المطروح في سوق الاتحاد الأوروبي، اطلب إعلان المطابقة المنطبق. الشهادة العضوية للمنتج ومطابقة العبوة الملامسة للغذاء أمران منفصلان."
+            ],
+            [
+              "اعتمد عينة ممتلئة قبل الطلب",
+              "اختبر عينة تمثل الشحنة مع الصندوق الحقيقي وطريقة التكديس المتفق عليها. اتفق على التلف الذي يؤدي إلى رفض البطانة أو الوصلة، وعلى طريقة اعتماد بديل في حال تغيّر المادة. دوّن رمز البطانة المقبولة وشروط الاختبار والفحوص المتفق عليها في مواصفات الشراء."
+            ]
+          ]
+        },
+        "ru": {
+          "title": "Как выбрать упаковку для оптовой партии органических фисташек",
+          "deck": "Сравнивайте барьерные свойства, герметичность и документы на пищевой контакт для готовой упаковки.",
+          "sections": [
+            [
+              "Опишите, что нужно защитить",
+              "Укажите, что именно вы покупаете: фисташки в скорлупе, целые ядра или кусочки, сырые или жареные. Зафиксируйте массу нетто, ожидаемый срок хранения до вскрытия и условия перевозки и склада. Короб отвечает за удобство обращения и штабелирования, запаянный вкладыш ограничивает контакт с воздухом. Калифорнийский университет в Дейвисе рекомендует вакуум или вытеснение воздуха азотом для снижения контакта с кислородом. Ни один метод не заменяет контроль температуры и влажности."
+            ],
+            [
+              "Сравнивайте одинаковые условия испытаний",
+              "Запросите скорость пропускания кислорода (OTR) и водяного пара (WVTR), единицы измерения, температуру, влажность и толщину или состав испытанной плёнки. Не сравнивайте напрямую результаты испытаний с различными условиями. Испытание плёнки не показывает, как поведёт себя наполненная упаковка. Для фисташек в скорлупе уточните проверку на проколы, а для любого формата выясните, как проверяют герметичность швов после фасовки и обычных операций с грузом."
+            ],
+            [
+              "Проверьте документы на вкладыш",
+              "Сверьте артикул вкладыша в документах с фактической упаковкой. Уточните пригодность для контакта с жирными продуктами и допустимые время и температуру. Для пластика на рынке ЕС запросите применимую декларацию соответствия. Органический статус фисташек и соответствие материала для пищевого контакта проверяются независимо."
+            ],
+            [
+              "Согласуйте наполненный образец",
+              "Проверьте образец в том же коробе и при той же схеме штабелирования, что и заказ. Определите, какие повреждения вкладыша или нарушения шва недопустимы и как будут согласовываться замены. Запишите артикул материала, условия испытаний и обязательные проверки в спецификации."
+            ]
+          ]
+        },
+        "zh": {
+          "title": "采购散装有机开心果，怎样确定包装规格？",
+          "deck": "比较成品包装的阻隔性、封口完整性和食品接触文件，不要只看薄膜名称或外箱重量。",
+          "sections": [
+            [
+              "先明确包装要保护什么",
+              "写清采购对象是带壳果、整颗果仁还是碎仁，是生品还是烘烤品，同时记录净重、未开封的计划存放时间，以及预计的运输和仓储条件。纸箱便于搬运和堆码，密封内袋则限制产品与周围空气接触。加州大学戴维斯分校建议采用真空包装或充氮来减少氧暴露，但两者都不能代替合适的温湿度管理。"
+            ],
+            [
+              "在相同测试条件下比较阻隔性",
+              "向各供应商索取氧气透过率（OTR）和水蒸气透过率（WVTR），并看清计量单位、测试温度和湿度，以及所测薄膜的厚度和结构。测试条件不同，数据就不能直接排序。单凭薄膜数据也不能判断装货后的包装性能。对于带壳货，询问怎样评估内袋被戳破的风险；所有规格都应明确正常灌装和搬运后怎样检查封口质量。"
+            ],
+            [
+              "核对食品接触材料文件",
+              "检查技术资料上的型号是否与实际交货的内袋一致，并确认材料是否适合接触含油脂的食品，以及预定的接触时间和温度。对面向欧盟市场供应的塑料材料，索取适用的合规声明。产品有机认证与食品接触材料合规是两项不同的检查。"
+            ],
+            [
+              "下单之前先确认装货样品",
+              "用实际的外箱和堆码方式测试有代表性的装货样品。明确何种封口缺陷或内袋破损会导致拒收，以及供应商变更材料时如何重新确认。最后，把认可的内袋型号、测试条件和最低检查要求写入采购规格。"
+            ]
+          ]
+        },
+        "it": {
+          "title": "Come specificare l’imballaggio dei pistacchi biologici sfusi",
+          "deck": "Nel confronto tra fornitori contano la barriera della confezione finita, la tenuta e i documenti per il contatto con gli alimenti.",
+          "sections": [
+            [
+              "Definire cosa deve proteggere la confezione",
+              "Indicate se acquistate pistacchi in guscio, sgusciati oppure in granella, crudi o tostati. Registrate peso netto, periodo previsto di conservazione a confezione chiusa e condizioni attese durante il trasporto e in magazzino. Il cartone facilita la movimentazione e l’impilamento; il sacco interno sigillato limita il contatto con l’aria. La UC Davis raccomanda il sottovuoto o il lavaggio con azoto per ridurre il contatto con l’ossigeno. Nessuno dei due metodi sostituisce la gestione di temperatura e umidità."
+            ],
+            [
+              "Confrontare dati misurati nelle stesse condizioni",
+              "Chiedete i valori di trasmissione dell’ossigeno (OTR) e del vapore acqueo (WVTR), con unità, temperatura, umidità e spessore o struttura del film testato. Non confrontate direttamente prove svolte a condizioni diverse. I dati del solo film non dimostrano la tenuta dell’imballaggio pieno. Per i pistacchi in guscio chiedete come si verificano le perforazioni; per ogni formato chiedete come si controllano le saldature dopo il riempimento e la movimentazione ordinaria."
+            ],
+            [
+              "Verificare i documenti del sacco interno",
+              "Il codice nella scheda tecnica deve corrispondere al sacco effettivamente consegnato. Verificate l’idoneità per gli alimenti grassi e per il tempo e la temperatura di contatto previsti. Per i materiali plastici destinati al mercato UE, chiedete la dichiarazione di conformità applicabile. Certificazione biologica e conformità dei materiali a contatto sono verifiche separate."
+            ],
+            [
+              "Approvare un campione a confezione piena",
+              "Provate un imballaggio rappresentativo, con cartone reale e configurazione di impilamento prevista. Concordate quali difetti del sacco o della saldatura comportano il rifiuto e come approvare le sostituzioni. Inserite nella specifica di acquisto il codice del sacco, le condizioni di prova e i controlli concordati."
+            ]
+          ]
+        }
+      },
+      "theme": "packaging"
+    },
+    {
+      "slug": "bulk-organic-pistachio-logistics-handover",
+      "topic": "Market guides",
+      "sources": [
+        {
+          "label": "Codex Alimentarius · Tree nut code of practice CXC 59-2005",
+          "url": "https://www.fao.org/fao-who-codexalimentarius/sh-proxy/es/?lnk=1&url=https%253A%252F%252Fworkspace.fao.org%252Fsites%252Fcodex%252FStandards%252FCXC%2B59-2005%252FCXC_059e.pdf"
+        },
+        {
+          "label": "EUR-Lex · Regulation (EU) 2018/848, Annex III",
+          "url": "https://eur-lex.europa.eu/eli/reg/2018/848"
+        }
+      ],
+      "locales": {
+        "en": {
+          "title": "A logistics handover checklist for bulk organic pistachios",
+          "deck": "Use the same lot IDs at loading, transfer and receipt so a mismatch stays limited to the affected stock.",
+          "sections": [
+            [
+              "Send the lot list before loading",
+              "Ask the shipper for lot IDs, product descriptions, package counts and net weights by lot, pallet IDs where used, and transport documents. Have the warehouse check that receiving staff can match each pallet to a listed lot. If one pallet contains two lots, identify both and their package counts. For EU organic consignments, refer to Annex III of Regulation (EU) 2018/848 for transport and reception provisions, including identification, closures and accompanying information as applicable."
+            ],
+            [
+              "Inspect the load space before product enters",
+              "The Codex tree-nut code calls for clean, dry transport containers free from visible contamination and insects. Confirm the load space is dry and check for signs of water ingress, residues, insects or damage before loading. Agree in advance on the conditions to maintain and on who keeps any monitoring records. Protect packages against crushing and keep organic lots distinguishable from conventional or in-conversion stock. Record the seal number if used and have the next handler verify it before opening."
+            ],
+            [
+              "Reconcile at every transfer",
+              "Compare actual lot marks, package counts and seal condition with the paperwork. Record when and where custody changed, who accepted the goods, and any condition deviations. If the load is split or repalletized, retain the link between each original lot and its new pallet or delivery record. Never leave that link to memory or a photograph alone."
+            ],
+            [
+              "Hold and document discrepancies",
+              "Photograph wet, punctured or unlabelled packages and keep the affected stock separately identified. Do not release a questionable lot as organic while the discrepancy is unresolved. Notify the responsible quality and certification contacts as applicable, and record their decision and supporting evidence before releasing or rejecting stock."
+            ]
+          ]
+        },
+        "fa": {
+          "title": "چک‌لیست تحویل بار پستهٔ ارگانیک فله",
+          "deck": "شمارهٔ بچ باید از بارگیری تا انبار مقصد ثابت بماند تا اختلاف به همان بخش از بار محدود شود.",
+          "sections": [
+            [
+              "فهرست بچ‌ها را پیش از بارگیری بفرستید",
+              "از فرستنده بخواهید شمارهٔ بچ، شرح محصول، تعداد بسته و وزن خالص هر بچ، شناسهٔ پالت در صورت استفاده و مدارک حمل را بفرستد. انبار از قبل بررسی کند کارکنان دریافت می‌توانند هر پالت را به ردیف درست در فهرست وصل کنند. اگر روی یک پالت دو بچ وجود دارد، شماره و تعداد بسته‌های هرکدام مشخص باشد. برای محموله‌های مشمول مقررات ارگانیک اتحادیهٔ اروپا، ضمیمهٔ سوم مقررات ۲۰۱۸/۸۴۸ را دربارهٔ شناسایی، بستن محموله و اطلاعات همراه بررسی کنید."
+            ],
+            [
+              "فضای بار را پیش از بارگیری ببینید",
+              "کدکس خشکبار درختی استفاده از فضای حمل تمیز، خشک و بدون آلودگی قابل‌مشاهده یا حشره را توصیه می‌کند. پیش از بارگیری دنبال نشانهٔ نفوذ آب، باقی‌ماندهٔ بار قبلی، حشره یا آسیب بگردید. شرایط حمل و مسئول نگهداری سوابق پایش را از قبل تعیین کنید. بسته‌ها را از له‌شدگی محافظت کنید و بچ‌های ارگانیک را از بار معمولی یا دورهٔ گذار قابل‌تشخیص نگه دارید. اگر پلمب دارید، شماره‌اش را ثبت کنید تا تحویل‌گیرنده پیش از بازکردن آن را تطبیق دهد."
+            ],
+            [
+              "در هر تحویل، مدارک را با بار تطبیق دهید",
+              "علائم بچ، تعداد بسته‌ها و سلامت پلمب را با مدارک چک کنید. زمان و محل تحویل، نام تحویل‌گیرنده و هر خروج از شرایط توافق‌شده را ثبت کنید. اگر بار تقسیم شد یا روی پالت تازه نشست، در اسناد مشخص کنید هر پالت یا تحویل جدید به کدام بچ اولیه مربوط است. فقط به عکس یا حافظه تکیه نکنید."
+            ],
+            [
+              "بار دارای مغایرت را موقتاً کنار بگذارید",
+              "از بستهٔ خیس، سوراخ یا بی‌برچسب عکس بگیرید و بار مربوط را جدا و مشخص نگه دارید. تا روشن‌شدن مغایرت آن را به‌عنوان بار ارگانیک آزاد نکنید. در صورت لزوم به مسئول کیفیت و مرجع گواهی اطلاع دهید و پیش از آزادسازی یا رد بار، تصمیم و مدرک آن را ثبت کنید."
+            ]
+          ]
+        },
+        "de": {
+          "title": "Checkliste für die Übergabe von Bio-Pistazien im Großgebinde",
+          "deck": "Einheitliche Losnummern bei Beladung, Umschlag und Empfang begrenzen Abweichungen auf die tatsächlich betroffene Ware.",
+          "sections": [
+            [
+              "Losliste vor der Beladung schicken",
+              "Lassen Sie sich Losnummer, Produktbeschreibung, Gebindezahl und Nettogewicht je Los, gegebenenfalls Palettennummern sowie Frachtpapiere schicken. Prüfen Sie mit dem Lager, ob die Wareneingangsmitarbeiter jede Palette einem Los zuordnen können. Enthält eine Palette zwei Lose, müssen beide einschließlich ihrer Gebindezahlen erkennbar sein. Für Bio-Sendungen im Anwendungsbereich der EU-Verordnung 2018/848 beschreibt Anhang III die einschlägigen Anforderungen an Transport und Annahme, etwa an Kennzeichnung, Verschlüsse und Begleitinformationen."
+            ],
+            [
+              "Laderaum vor dem Verladen prüfen",
+              "Der Codex für Schalenfrüchte empfiehlt saubere, trockene Transportbehälter ohne sichtbare Verunreinigung oder Insekten. Prüfen Sie den Laderaum auf Wassereintritt, Rückstände, Schädlinge und Schäden. Legen Sie vorab fest, welche Bedingungen einzuhalten sind und wer eventuelle Messprotokolle verwahrt. Schützen Sie die Gebinde vor Quetschung und halten Sie Bioware von konventioneller Ware und Umstellungsware unterscheidbar. Wenn ein Siegel verwendet wird, erfassen Sie seine Nummer und lassen sie vor dem Öffnen abgleichen."
+            ],
+            [
+              "Bei jedem Umschlag abgleichen",
+              "Vergleichen Sie Loskennzeichen, Gebindezahl und Siegelzustand mit den Dokumenten. Protokollieren Sie Ort und Zeit der Übergabe, die annehmende Person und beobachtete Abweichungen. Wird die Ladung geteilt oder umpalettiert, halten Sie schriftlich fest, welches Ursprungslos auf welcher neuen Palette oder Lieferposition liegt. Ein Foto allein ersetzt diese Zuordnung nicht."
+            ],
+            [
+              "Abweichungen dokumentieren und Ware sperren",
+              "Fotografieren Sie nasse, durchstochene oder nicht gekennzeichnete Gebinde und halten Sie die betroffene Ware separat und identifizierbar. Geben Sie ein fragliches Los nicht als Bio-Ware frei, solange die Abweichung ungeklärt ist. Informieren Sie bei Bedarf die Verantwortlichen für Qualität und Zertifizierung und dokumentieren Sie die Entscheidung zur Freigabe oder Ablehnung."
+            ]
+          ]
+        },
+        "tr": {
+          "title": "Dökme organik Antep fıstığında taşıma ve teslim kontrol listesi",
+          "deck": "Yükleme, aktarma ve teslimde aynı parti numaralarını kullanın; böylece bir uygunsuzluk yalnızca ilgili stokla sınırlı kalır.",
+          "sections": [
+            [
+              "Yüklemeden önce parti listesini gönderin",
+              "Göndericiden parti numarası, ürün tanımı, her parti için paket adedi ve net ağırlık, kullanılıyorsa palet numarası ve taşıma belgelerini isteyin. Depo personelinin her paleti doğru partiyle eşleştirebildiğinden emin olun. Bir palette iki parti varsa ikisinin de numarasını ve paket adedini belirtin. AB kurallarına tabi organik sevkiyatlar için AB 2018/848 sayılı Tüzüğün Ek III hükümlerinden tanımlama, kapatma ve eşlik eden bilgilerle ilgili geçerli koşulları kontrol edin."
+            ],
+            [
+              "Yük alanını ürün girmeden inceleyin",
+              "Codex, sert kabuklu meyve taşımacılığında temiz, kuru, gözle görülür kir ve böcek bulunmayan taşıma kapları kullanılmasını önerir. Su girişi, önceki yükten kalan artık, böcek ve hasar izlerini kontrol edin. Korunacak koşulları ve varsa izleme kayıtlarını kimin tutacağını önceden belirleyin. Ambalajları ezilmekten koruyun; organik ürünü konvansiyonel ve geçiş sürecindeki ürünlerden ayırt edilebilir tutun. Mühür varsa numarasını kaydedin ve açılmadan önce doğrulatın."
+            ],
+            [
+              "Her aktarmada yükü belgelerle karşılaştırın",
+              "Parti işaretlerini, paket sayısını ve mühür durumunu belgelerle eşleştirin. Teslim zamanı ve yerini, malı kimin teslim aldığını ve koşullardaki sapmaları kaydedin. Yük bölünür veya başka paletlere aktarılırsa her yeni palet ya da teslim kaydının hangi ilk partiye ait olduğunu yazın. Yalnızca fotoğrafa veya hafızaya güvenmeyin."
+            ],
+            [
+              "Sorunlu partiyi bekletin ve uygunsuzluğu kaydedin",
+              "Islak, delinmiş veya etiketsiz paketleri fotoğraflayın; ilgili stoğu ayrı ve tanımlanabilir tutun. Fark giderilene kadar ürünü organik olarak serbest bırakmayın. Gerektiğinde kalite ve sertifikasyon sorumlularını bilgilendirin. Kabul veya ret kararını ve kararın dayanağını kayıt altına alın."
+            ]
+          ]
+        },
+        "ar": {
+          "title": "قائمة تدقيق لتسليم شحنة الفستق العضوي بالجملة",
+          "deck": "وحّد أرقام التشغيلات عند التحميل والنقل والاستلام حتى يقتصر أي اختلاف على الجزء المعني من الشحنة.",
+          "sections": [
+            [
+              "أرسل قائمة التشغيلات قبل التحميل",
+              "اطلب من المرسل رقم كل تشغيلة ووصف المنتج وعدد العبوات والوزن الصافي لكل تشغيلة، بالإضافة إلى أرقام المنصات عند استخدامها ووثائق النقل. تأكد أن فريق الاستلام يستطيع مطابقة كل منصة مع القائمة. إذا ضمت المنصة تشغيلتين، فحدد كلاً منهما وعدد عبواتها. للشحنات التي تخضع لمتطلبات الاتحاد الأوروبي للمنتجات العضوية، راجع الملحق الثالث من اللائحة 2018/848 لمعرفة ما ينطبق على تعريف الشحنة وإغلاقها والمعلومات المصاحبة لها."
+            ],
+            [
+              "افحص حيز الشحن قبل إدخال البضائع",
+              "توصي مدونة الدستور الغذائي للمكسرات الشجرية بحاويات نقل نظيفة وجافة وخالية من الحشرات ومن التلوث الظاهر. افحص علامات تسرّب المياه وبقايا الحمولة والأضرار قبل التحميل. اتفق على ظروف النقل ومن سيحفظ سجلات الرصد إذا لزم الأمر. احمِ العبوات من السحق وحافظ على إمكانية تمييز الفستق العضوي عن التقليدي وعن المنتجات في مرحلة التحول. سجّل رقم الختم إن وُجد وتأكد من مطابقته عند الاستلام قبل فتحه."
+            ],
+            [
+              "طابق الشحنة بالوثائق عند كل تسليم",
+              "قارن العلامات الفعلية للتشغيلات وعدد العبوات وحالة الختم بالمستندات. سجّل مكان وزمان نقل العهدة، واسم المستلم، وأي انحراف عن الظروف المتفق عليها. إذا قُسمت الحمولة أو نُقلت إلى منصات جديدة، فوّثق صلة كل منصة أو سجل تسليم بالتشغيلة الأصلية. الصورة وحدها لا تكفي لإثبات هذا الربط."
+            ],
+            [
+              "اعزل المخزون الذي ظهرت فيه مشكلة",
+              "صوّر العبوات الرطبة أو المثقوبة أو غير الموسومة، واعزل المخزون المعني مع الإبقاء على علامات تدل عليه. لا تفرج عنه بصفة عضوية قبل تسوية الاختلاف. أخطر مسؤولي الجودة والاعتماد عند الاقتضاء، ووثّق القرار والأدلة قبيل الإفراج عن البضاعة أو رفضها."
+            ]
+          ]
+        },
+        "ru": {
+          "title": "Чек-лист передачи оптовой партии органических фисташек",
+          "deck": "Используйте одни и те же номера партий при погрузке, перегрузке и приёмке, чтобы расхождение затронуло только соответствующий товар.",
+          "sections": [
+            [
+              "Отправьте перечень партий до погрузки",
+              "Запросите номера партий, описание товара, число упаковок и массу нетто по каждой партии, номера палет при их наличии и транспортные документы. Убедитесь, что сотрудники склада смогут сопоставить палеты с перечнем. Если на одной палете две партии, обозначьте обе и количество их упаковок. Для органических поставок в сфере действия Регламента ЕС 2018/848 проверьте применимые положения Приложения III об идентификации, закрытии тары и сопроводительных сведениях."
+            ],
+            [
+              "Осмотрите грузовой отсек до погрузки",
+              "Кодекс Алиментариус для древесных орехов рекомендует чистые и сухие транспортные ёмкости без видимых загрязнений и насекомых. Проверьте, нет ли протечек, остатков предыдущего груза или повреждений. Заранее согласуйте условия перевозки и ответственного за записи контроля. Защитите упаковки от смятия и сохраняйте различимость органической, обычной и переходной продукции. Если используется пломба, запишите её номер; принимающая сторона сверяет его до вскрытия."
+            ],
+            [
+              "Сверяйте груз при каждой передаче",
+              "Сопоставьте маркировку, число упаковок и состояние пломбы с документами. Запишите дату, время и место передачи, кто принял груз и были ли отклонения. При разделении груза или смене палет документируйте связь между исходной партией и каждой новой палетой или записью о доставке. Фотография не заменяет эту запись."
+            ],
+            [
+              "Изолируйте товар с расхождениями",
+              "Сфотографируйте мокрые, проколотые или немаркированные упаковки. Держите такой товар отдельно и сохраняйте его идентификацию. До устранения расхождения не выпускайте его как органический. При необходимости уведомите ответственных за качество и сертификацию, а решение о выпуске или отказе зафиксируйте вместе с основаниями."
+            ]
+          ]
+        },
+        "zh": {
+          "title": "散装有机开心果物流交接检查表",
+          "deck": "装货、转运、收货应使用同一套批号，让异常只影响所涉货物，不至于波及整票货。",
+          "sections": [
+            [
+              "装货前发送批次清单",
+              "请发货方提供批号、商品描述、每批件数和净重、适用时的托盘号以及运输单据。提前确认仓库收货人员可以把各个托盘对应到清单上的批次。同一托盘放两个批次时，注明两个批号与各自的件数。受欧盟有机规则约束的货物，可查阅欧盟法规 2018/848 附件三，核对适用的识别、封闭及随附信息要求。"
+            ],
+            [
+              "装货之前检查货舱",
+              "国际食品法典的树坚果操作规范建议使用清洁、干燥、无明显污染和虫害的运输容器。装货前查看有没有渗水、残留物、虫害或损伤迹象。事先约定应保持的运输条件，以及需要监测时由谁保存记录。避免包装受挤压，并使有机批次与常规产品或转换期产品始终可区分。如有封签，记下号码，交接方应在开封前核对。"
+            ],
+            [
+              "每次转运或接货都核对实货",
+              "把批次标记、件数和封签状态与单据比对，并记录交接时间、地点、接货人员和任何与约定条件不符的情况。需要拆分货物或重新码托时，在记录中保留原批次和新托盘或新交货记录之间的对应关系，不能只靠照片或人员记忆。"
+            ],
+            [
+              "发现差异时单独暂存",
+              "拍下受潮、破损或缺标签的包装，并把相关货物单独标记、隔离存放。差异没有查清之前，不要按有机品放行。视情况通知质量管理及认证联系人，在放行或拒收之前记录决定和相应凭证。"
+            ]
+          ]
+        },
+        "it": {
+          "title": "Checklist di consegna per spedizioni di pistacchi biologici sfusi",
+          "deck": "Usare gli stessi codici lotto al carico, al trasbordo e al ricevimento limita le anomalie alla merce coinvolta.",
+          "sections": [
+            [
+              "Inviare la lista dei lotti prima del carico",
+              "Chiedete al mittente codice lotto, descrizione del prodotto, numero di colli e peso netto per lotto, identificativi dei pallet se utilizzati e documenti di trasporto. Verificate che il magazzino possa abbinare ogni pallet alla lista. Se un pallet contiene due lotti, indicateli entrambi con il relativo numero di colli. Per le spedizioni biologiche soggette alle norme UE, l’Allegato III del Regolamento (UE) 2018/848 indica le disposizioni applicabili per l’identificazione, la chiusura e le informazioni di accompagnamento."
+            ],
+            [
+              "Ispezionare il vano prima del carico",
+              "Il Codex per la frutta a guscio raccomanda contenitori di trasporto puliti, asciutti e privi di contaminazione visibile e insetti. Controllate eventuali infiltrazioni, residui e danni al vano. Concordate prima quali condizioni mantenere e chi conserva eventuali registrazioni. Proteggete i colli dallo schiacciamento e mantenete distinguibili i lotti biologici da quelli convenzionali o in conversione. Se si usa un sigillo, annotatene il numero e fatelo confrontare prima dell’apertura."
+            ],
+            [
+              "Riconciliare la merce ad ogni passaggio",
+              "Confrontate lotti, numero di colli e stato del sigillo con i documenti. Registrate ora e luogo del passaggio, chi ha ricevuto la merce ed eventuali scostamenti. Se il carico viene diviso o ricomposto su altri pallet, documentate il collegamento tra lotto originale e nuovo pallet o documento di consegna. Non affidatevi soltanto a una fotografia o alla memoria."
+            ],
+            [
+              "Bloccare e documentare le anomalie",
+              "Fotografate i colli bagnati, forati o privi di etichetta e tenete la merce coinvolta separata e identificabile. Finché l’anomalia non è risolta, non svincolate il lotto come biologico. Avvisate, quando opportuno, i referenti della qualità e della certificazione e registrate la decisione e gli elementi che giustificano lo svincolo o il rifiuto."
+            ]
+          ]
+        }
+      },
+      "theme": "logistics"
+    },
+    {
+      "slug": "organic-pistachios-harvest-lot-variation",
+      "topic": "Quality",
+      "sources": [
+        {
+          "label": "UC Davis · Pistachio maturity and quality indices",
+          "url": "https://postharvest.ucdavis.edu/produce-facts-sheets/pistachio"
+        },
+        {
+          "label": "USDA AMS · Shelled pistachio grades and standards",
+          "url": "https://www.ams.usda.gov/grades-standards/shelled-pistachio-nut-grades-and-standards"
+        },
+        {
+          "label": "FDA · Food Sampling and Preparation of Sample Homogenate",
+          "url": "https://www.fda.gov/media/178933/download#page=3"
+        }
+      ],
+      "locales": {
+        "en": {
+          "title": "Why organic pistachios vary from one harvest to the next",
+          "deck": "A crop year tells you when nuts were harvested. It does not tell you whether the next delivery will match the color, size or performance of your last one.",
+          "sections": [
+            [
+              "Treat crop year as context, not a grade",
+              "Growing conditions and harvest maturity can differ by season and orchard. After harvest, sorting, skin removal and roasting also change the delivered product. Organic status is not a promise of uniform appearance or flavor. If a lot looks different, first check whether the variety, processing state, origin and grade match your earlier purchase. Compare raw skin-on kernels with the same form, not with peeled or roasted kernels from another supplier. A difference in shade is a reason to investigate, not evidence that the new crop is better or worse."
+            ],
+            [
+              "Build a repeatable comparison",
+              "Keep the approved lot’s technical sheet and an agreed reference: a calibrated image or measurement for color, a recorded sieve result for particle size, and a sensory or production-trial record. A retained sample may help when its storage history and condition are suitable; do not make an old sample your only benchmark. Draw portions from several cartons or positions in the new lot under an agreed sampling plan. Measure before mixing samples if consistency across cartons matters. Run the same checks under the same conditions for the old and new reference."
+            ],
+            [
+              "Agree the decision before ordering",
+              "Specify which attributes are critical to your application and which can vary. Set an acceptance range, a rule for requesting a new sample and a point at which you will trial the new lot in the finished recipe. Label the sample, delivery and analysis records with a matching lot identifier. If an order is split across lots, do not assume a result for one lot applies to the rest. Keep the organic-document check and any required food-safety tests separate from this performance comparison."
+            ]
+          ]
+        },
+        "fa": {
+          "title": "چرا پستهٔ ارگانیک از یک برداشت تا برداشت بعدی تغییر می‌کند؟",
+          "deck": "سال برداشت به شما می‌گوید پسته چه زمانی چیده شده، نه اینکه بار بعدی همان رنگ، اندازه یا عملکرد بار قبلی را دارد.",
+          "sections": [
+            [
+              "سال برداشت را درجهٔ کیفی ندانید",
+              "شرایط رشد و میزان رسیدگی محصول در فصل‌ها و باغ‌های مختلف یکسان نیست. پس از برداشت هم سورت، جدا کردن پوست نازک و برشته‌کاری ظاهر و طعم بار را تغییر می‌دهند. گواهی ارگانیک به معنی یکنواختی رنگ یا طعم نیست. اگر نمونه فرق داشت، اول رقم، مبدأ، درجه و روش فرآوری را با بار قبلی تطبیق دهید. مغز خام با پوست نازک را با همان فرم مقایسه کنید، نه با مغز پوست‌گرفته یا برشتهٔ تأمین‌کنندهٔ دیگر. اختلاف رنگ سرنخی برای بررسی است، نه مدرک بهتر یا بدتر بودن برداشت تازه."
+            ],
+            [
+              "روش مقایسه را ثابت نگه دارید",
+              "برگهٔ مشخصات بچ تأییدشده و یک مرجع مشترک نگه دارید: تصویر با رنگ‌سنجی مشخص یا نتیجهٔ اندازه‌گیری رنگ، نتیجهٔ الک برای اندازهٔ ذرات و یادداشت آزمون حسی یا تست خط تولید. نمونهٔ نگهداری‌شده هم مفید است، به شرطی که شرایط نگهداری و وضعیت فعلی آن معلوم باشد؛ به نمونهٔ قدیمی به‌تنهایی تکیه نکنید. طبق طرح نمونه‌برداری توافق‌شده از چند کارتن یا چند بخش بار تازه نمونه بردارید. اگر اختلاف کارتن‌ها مهم است، قبل از مخلوط کردن نمونه‌ها آن‌ها را جداگانه اندازه بگیرید. شرایط مقایسه را ثابت نگه دارید."
+            ],
+            [
+              "پیش از سفارش معیار پذیرش را بنویسید",
+              "مشخص کنید کدام ویژگی‌ها برای کاربرد شما حیاتی‌اند و کدام می‌توانند تغییر کنند. دامنهٔ پذیرش، شرایط درخواست نمونهٔ جدید و زمان تست بچ تازه در دستور محصول نهایی را تعیین کنید. کد بچ را روی نمونه، اسناد تحویل و نتیجهٔ آزمایش یکسان ثبت کنید. اگر سفارش از چند بچ آمده، نتیجهٔ یک بچ را به کل سفارش تعمیم ندهید. کنترل مدارک ارگانیک و آزمون‌های ضروری ایمنی غذا را جدا از این مقایسهٔ عملکرد انجام دهید."
+            ]
+          ]
+        },
+        "de": {
+          "title": "Warum Bio-Pistazien von Ernte zu Ernte unterschiedlich ausfallen",
+          "deck": "Das Erntejahr sagt, wann die Nüsse geerntet wurden. Es verrät nicht, ob die nächste Lieferung in Farbe, Größe oder Verarbeitung zur letzten passt.",
+          "sections": [
+            [
+              "Das Erntejahr ist keine Handelsklasse",
+              "Wachstumsbedingungen und Reifegrad bei der Ernte können sich von Saison zu Saison und zwischen Anlagen unterscheiden. Nach der Ernte verändern auch Sortierung, Enthäutung und Röstung die Ware. Bio-Qualität ist kein Versprechen für einheitliches Aussehen oder Aroma. Sieht eine Partie anders aus, prüfen Sie zuerst Sorte, Herkunft, Handelsklasse und Verarbeitungszustand. Vergleichen Sie rohe Kerne mit Samenhaut mit der gleichen Form, nicht mit enthäuteten oder gerösteten Kernen eines anderen Lieferanten. Ein abweichender Grünton ist ein Anlass zur Prüfung, aber kein Beweis für eine bessere oder schlechtere Ernte."
+            ],
+            [
+              "Einen wiederholbaren Vergleich aufbauen",
+              "Halten Sie das Datenblatt der freigegebenen Partie und eine vereinbarte Referenz bereit: eine farbkalibrierte Aufnahme oder einen Messwert, ein dokumentiertes Siebergebnis zur Korngröße sowie das Protokoll einer Verkostung oder eines Produktionsversuchs. Ein Rückstellmuster kann helfen, wenn Zustand und Lagerung geeignet sind; machen Sie es nicht zum einzigen Maßstab. Ziehen Sie nach einem vereinbarten Plan Teilproben aus mehreren Kartons oder Positionen der neuen Partie. Ist die Gleichmäßigkeit zwischen Kartons wichtig, messen Sie die Teilproben vor dem Mischen. Prüfen Sie alle Proben unter denselben Bedingungen."
+            ],
+            [
+              "Die Annahmeregel vor dem Einkauf festlegen",
+              "Definieren Sie, welche Merkmale für Ihre Anwendung kritisch sind und welche schwanken dürfen. Vereinbaren Sie Toleranzen, wann eine neue Probe nötig ist und wann Sie einen Versuch im Endprodukt ansetzen. Verwenden Sie für Muster, Lieferunterlagen und Analyse dieselbe Chargenkennung. Kommt eine Bestellung aus mehreren Partien, übertragen Sie das Ergebnis einer Partie nicht auf die anderen. Die Prüfung der Bio-Dokumente und notwendige Lebensmittelsicherheitsprüfungen bleiben von diesem Verarbeitungsvergleich getrennt."
+            ]
+          ]
+        },
+        "tr": {
+          "title": "Organik Antep fıstığı neden hasattan hasada değişir?",
+          "deck": "Hasat yılı fıstığın ne zaman toplandığını söyler; yeni sevkiyatın öncekiyle aynı renkte, boyda veya işleme performansında olacağını söylemez.",
+          "sections": [
+            [
+              "Hasat yılı bir kalite sınıfı değildir",
+              "Yetişme koşulları ve hasattaki olgunluk bahçeye ve sezona göre değişebilir. Sonrasında yapılan ayıklama, ince zarın alınması ve kavurma da teslim edilen ürünü değiştirir. Organik statü tek tip görünüm veya tat garantisi değildir. Yeni parti farklı görünüyorsa önce çeşit, menşe, sınıf ve işlem durumunun eski alımla eşleşip eşleşmediğine bakın. Çiğ ve zarlı içi başka tedarikçinin zarsız veya kavrulmuş ürünüyle değil, aynı formdaki ürünle kıyaslayın. Renk farkı inceleme sebebidir, yeni hasadın daha iyi ya da kötü olduğunun kanıtı değildir."
+            ],
+            [
+              "Tekrar edilebilir bir karşılaştırma kurun",
+              "Onaylı partinin teknik föyünü ve üzerinde anlaşılmış bir referansı saklayın: renk için kalibre edilmiş fotoğraf veya ölçüm, parçacık boyutu için kayıtlı elek sonucu, tat veya üretim denemesi notu. Saklanan numune, muhafaza koşulları ve durumu uygunsa işe yarar, ancak tek ölçüt olmasın. Mutabık kalınan numune planıyla yeni partinin birkaç kolisinden ya da farklı konumlarından örnek alın. Koliler arası tutarlılık önemliyse örnekleri birleştirmeden önce ayrı ayrı ölçün. Karşılaştırmaları aynı koşullarda yapın."
+            ],
+            [
+              "Siparişten önce kabul kuralını belirleyin",
+              "Hangi niteliklerin tarifiniz için zorunlu, hangilerinin değişebilir olduğunu yazın. Toleransı, yeni numune istenecek koşulları ve yeni partinin bitmiş üründe ne zaman deneneceğini belirleyin. Numune, teslimat ve analiz kayıtlarında aynı parti kodunu kullanın. Sipariş birkaç lota ayrıldıysa bir lotun sonucunu diğerlerine uygulamayın. Organik belge kontrolü ve gereken gıda güvenliği testlerini bu performans karşılaştırmasından ayrı yürütün."
+            ]
+          ]
+        },
+        "ar": {
+          "title": "لماذا يختلف الفستق العضوي بين موسم حصاد وآخر؟",
+          "deck": "تخبرك سنة الحصاد بموعد جني الفستق، لكنها لا تضمن أن تطابق الشحنة التالية السابقة في اللون أو الحجم أو أداء التصنيع.",
+          "sections": [
+            [
+              "سنة الحصاد ليست درجة جودة",
+              "قد تختلف ظروف النمو ودرجة النضج بين البساتين والمواسم. وبعد الحصاد يؤثر الفرز وإزالة القشرة الرقيقة والتحميص أيضاً في المنتج الذي تتسلمه. الصفة العضوية لا تعني تماثل المظهر أو الطعم. إذا بدت دفعة مختلفة، فقارن الصنف والمنشأ والدرجة وحالة المعالجة مع الشراء السابق. قارن اللب النيئ بقشرته الرقيقة بما يماثله، لا بلب مقشّر أو محمّص من مورد آخر. اختلاف اللون سبب للفحص، وليس دليلاً على تفوق الموسم الجديد أو تراجعه."
+            ],
+            [
+              "اجعل المقارنة قابلة للتكرار",
+              "احتفظ ببطاقة مواصفات الدفعة المقبولة وبمرجع متفق عليه: صورة مضبوطة اللون أو نتيجة قياسه، ونتيجة غربلة موثقة لحجم القطع، وسجل للتذوق أو تجربة الإنتاج. قد تفيد عينة محفوظة إذا كانت حالتها وظروف تخزينها ملائمتين، لكن لا تجعلها المرجع الوحيد. اسحب عينات جزئية من عدة صناديق أو مواضع ضمن الدفعة الجديدة وفق خطة متفق عليها. إذا كان الاتساق بين الصناديق مهماً، فقِس العينات قبل خلطها. كرّر الاختبارات في الظروف نفسها."
+            ],
+            [
+              "اتفق على قرار القبول قبل الطلب",
+              "حدّد الخصائص الحاسمة في الاستخدام المقصود والخصائص التي يمكن أن تتفاوت. اتفق على نطاق القبول، ومتى تطلب عينة أخرى، ومتى تختبر الدفعة في وصفة المنتج النهائي. سجّل معرّف الدفعة نفسه على العينة ومستندات التسليم ونتائج التحليل. إذا قُسّم الطلب على عدة دفعات، فلا تعمّم نتيجة دفعة واحدة على البقية. افصل التحقق من المستندات العضوية واختبارات سلامة الغذاء المطلوبة عن مقارنة أداء المنتج."
+            ]
+          ]
+        },
+        "ru": {
+          "title": "Почему органические фисташки различаются от урожая к урожаю",
+          "deck": "Год урожая показывает, когда собрали орехи, но не гарантирует, что новая поставка повторит прежнюю по цвету, размеру или свойствам при переработке.",
+          "sections": [
+            [
+              "Год урожая не заменяет сортировку по качеству",
+              "Условия выращивания и зрелость при сборе меняются от сезона к сезону и от сада к саду. После сбора сортировка, снятие кожицы и обжарка тоже меняют товар. Органический статус не гарантирует одинаковый вид или вкус. Если партия выглядит иначе, сначала проверьте, совпадают ли сорт, происхождение, категория и способ обработки с предыдущей закупкой. Сырые ядра в кожице сравнивайте с такими же, а не с очищенными или обжаренными ядрами другого поставщика. Отличие по оттенку — повод проверить партию, а не доказательство, что новый урожай лучше или хуже."
+            ],
+            [
+              "Проводите сравнение одинаково",
+              "Сохраните спецификацию одобренной партии и согласованные данные для сравнения: фотографию с калибровкой цвета или результаты замеров, результаты просеивания частиц, протокол дегустации или производственной пробы. Хранимый контрольный образец полезен, если известны условия хранения и его состояние подходит для сравнения, но не делайте его единственным ориентиром. Отбирайте пробы из нескольких коробов или точек новой партии по согласованному плану. Если важна однородность разных коробов, измеряйте пробы до смешивания. Проводите проверки в одинаковых условиях."
+            ],
+            [
+              "Определите правила приёмки до заказа",
+              "Отделите критичные для вашего продукта характеристики от тех, которым допустимо меняться. Запишите допуски, основания для запроса новой пробы и момент, когда нужно испытать сырьё в готовом продукте. Используйте одинаковый идентификатор партии для образца, поставки и результатов анализов. Если в заказе несколько партий, не распространяйте результат одной на остальные. Проверяйте органические документы и выполняйте необходимые испытания безопасности отдельно от оценки производственных свойств."
+            ]
+          ]
+        },
+        "zh": {
+          "title": "为什么有机开心果每个采收季都不完全一样？",
+          "deck": "采收年份只说明采摘时间，不能保证下一批来货与上一批的颜色、粒径或加工表现一致。",
+          "sections": [
+            [
+              "采收年份不等于质量等级",
+              "不同季节、不同果园的生长条件和采收成熟度会变化。收获后的分选、去薄皮和烘烤，也会改变交付原料的表现。有机身份不是外观或风味统一的承诺。若新批次看起来不同，先核对品种、产地、等级和加工状态，再做判断。带薄皮的生仁应与相同形态的生仁比较，不能直接和其他供应商的去皮仁或烘烤仁对比。颜色有差异值得调查，但并不能据此判定新产季更好或更差。"
+            ],
+            [
+              "让每次对照可以重复",
+              "保留已批准批次的规格表和双方认可的参照，如经过颜色校准的照片或测量值、筛分粒度记录，以及感官评价或试产记录。留样状态良好且储存条件有记录时，可以作为一个参考，但不要把旧样品当作唯一依据。按约定方案从新批次多个箱子或位置分点取样。需要了解箱间一致性时，应先分别测量，再决定是否混样。对照检查时保持条件一致。"
+            ],
+            [
+              "订货前说清楚如何验收",
+              "列出成品必须达到的指标，以及可以波动的指标。约定允许范围、何时要求重新寄样，以及何时要在成品配方中试用新批原料。样品、送货单和检测报告应使用一致的批次编号。如同一订单包含多批原料，不能用一批的结果替代其他批次。有机文件审查以及必要的食品安全检测应与加工表现对照分开进行。"
+            ]
+          ]
+        },
+        "it": {
+          "title": "Perché i pistacchi biologici cambiano da un raccolto all’altro",
+          "deck": "L’anno di raccolta indica quando sono stati raccolti i pistacchi, non se la prossima consegna avrà lo stesso colore, calibro o comportamento di quella precedente.",
+          "sections": [
+            [
+              "L’anno non è un grado qualitativo",
+              "Le condizioni di crescita e la maturità alla raccolta possono cambiare da una stagione e da un frutteto all’altro. Anche la selezione, la rimozione della pellicina e la tostatura modificano la materia prima consegnata. Il biologico non garantisce un aspetto o un gusto uniforme. Se cambia l’aspetto, prima verificate varietà, provenienza, qualità commerciale e lavorazione rispetto all’acquisto precedente. Confrontate i semi crudi con pellicina con altri dello stesso tipo, non con semi pelati o tostati di un altro fornitore. Una differenza di tinta è un motivo per indagare, non la prova che il nuovo raccolto sia migliore o peggiore."
+            ],
+            [
+              "Rendere il confronto ripetibile",
+              "Conservate la scheda tecnica del lotto approvato e un riferimento concordato: una foto calibrata o una misura del colore, il risultato registrato della setacciatura e le note della valutazione sensoriale o della prova sulla linea. Un campione conservato può aiutare se le condizioni di conservazione e lo stato attuale sono adatti, ma non deve essere l’unico riferimento. Prelevate aliquote da più cartoni o punti del nuovo lotto secondo un piano concordato. Se l’uniformità tra i cartoni è importante, misurate i campioni prima di unirli. Ripetete i controlli nelle stesse condizioni."
+            ],
+            [
+              "Concordare prima le regole di accettazione",
+              "Distinguete le caratteristiche decisive per la vostra applicazione da quelle che possono variare. Stabilite l’intervallo accettabile, quando chiedere un secondo campione e quando testare il lotto nella ricetta finale. Usate lo stesso codice di lotto su campione, documenti di consegna e certificati d’analisi. Se un ordine comprende più lotti, il risultato di uno non vale per gli altri. Tenete separati la verifica dei documenti del biologico e gli eventuali controlli di sicurezza alimentare dal confronto delle prestazioni."
+            ]
+          ]
+        }
+      },
+      "theme": "crop-variation"
+    },
+    {
+      "slug": "pistachio-optical-sorter-trial",
+      "topic": "Quality",
+      "sources": [
+        {
+          "label": "USDA AMS · Shelled pistachio grades and standards",
+          "url": "https://www.ams.usda.gov/grades-standards/shelled-pistachio-nut-grades-and-standards"
+        },
+        {
+          "label": "Codex CXC 59-2005 · Prevention and reduction of aflatoxin contamination in tree nuts",
+          "url": "https://workspace.fao.org/sites/codex/Standards/CXC%2059-2005/CXC_059e.pdf"
+        }
+      ],
+      "locales": {
+        "en": {
+          "title": "What should you measure in a pistachio optical sorter trial?",
+          "deck": "Judge a sorter on usable kernels recovered, defects that still pass through, and performance on more than one lot.",
+          "sections": [
+            [
+              "Choose lots and defects before the demo",
+              "Bring material you actually process, not just the vendor’s sample. Use several identifiable lots representing routine and challenging feed, and test kernels separately from in-shell nuts. Agree in writing which defects the trial should score and how inspectors will identify them. USDA shelled-pistachio grades offer reference terms, but your purchase specification should define what counts as acceptable for your product."
+            ],
+            [
+              "Weigh both streams and inspect both",
+              "At the agreed feed rate, weigh the material entering the test and both the accepted and rejected outputs. Take representative samples of both outputs and have an inspector classify them against the same specification. Estimate the acceptable kernels in each stream. In this trial, recovery is acceptable mass in the accepted stream divided by acceptable mass in both streams, assuming the weight balance is accounted for; report any unaccounted material separately. Also report defects that passed as a share of the accepted sample. A high rejection rate may simply mean the sorter discarded saleable kernels."
+            ],
+            [
+              "Repeat the runs under comparable conditions",
+              "Run comparable portions of each lot at the agreed throughput and record the setting, feed rate and number of passes. If comparing machines, use portions from the same lots and the same scoring rules. Report the range across runs, not only the best result. Agree the minimum recovery and maximum defects remaining in the accepted stream before the trial."
+            ],
+            [
+              "Do not treat colour as a toxin test",
+              "Optical sorting can remove some visibly defective material. Good appearance does not prove a lot meets mycotoxin limits. Keep aflatoxin controls and testing required for your market separate from the equipment decision."
+            ]
+          ]
+        },
+        "fa": {
+          "title": "در تست دستگاه سورت اپتیک پسته چه چیزهایی را اندازه بگیریم؟",
+          "deck": "ملاک خرید فقط تمیزی خروجی نیست: بازیابی مغز سالم، عیب‌های باقی‌مانده و ثبات عملکرد روی چند محموله را بسنجید.",
+          "sections": [
+            [
+              "محموله‌ها و عیب‌ها را پیشاپیش تعیین کنید",
+              "برای تست از بار واقعی خط خودتان استفاده کنید، نه فقط نمونه‌ای که فروشنده دستگاه آماده کرده است. چند بچ قابل ردیابی انتخاب کنید که هم خوراک معمولی و هم موارد دشوار را پوشش بدهد. مغز و پسته با پوست سخت را جداگانه بسنجید. قبل از شروع بنویسید چه نقص‌هایی باید شمارش شوند و بازرس چطور هرکدام را تشخیص می‌دهد. استاندارد درجه‌بندی USDA مرجع خوبی برای نام‌گذاری عیب‌هاست؛ معیار قبول یا رد را مشخصات خرید خودتان تعیین می‌کند."
+            ],
+            [
+              "دو خروجی را وزن کنید و هر دو را ببینید",
+              "در نرخ خوراک توافق‌شده، ورودی، خروجی پذیرفته و خروجی مردود را جداگانه وزن کنید. از هر دو خروجی نمونه نماینده بگیرید و با معیار یکسان بررسی کنید که چه وزنی از هرکدام واقعاً قابل‌قبول است. بازیابی یعنی وزن مغز قابل‌قبول در خروجی پذیرفته تقسیم بر مجموع وزن مغز قابل‌قبول در هر دو خروجی، به شرط روشن بودن تراز وزن. وزن نامشخص را جدا گزارش کنید. سهم عیب‌های باقی‌مانده در نمونه خروجی پذیرفته را هم ثبت کنید. درصد رد بالا ممکن است فقط نشانه دورریختن مغز قابل فروش باشد."
+            ],
+            [
+              "تست را در شرایط قابل مقایسه تکرار کنید",
+              "از هر بچ بخش‌های مشابه را با ظرفیت توافق‌شده عبور دهید. تنظیمات، نرخ خوراک و تعداد دفعات عبور را بنویسید. برای مقایسه دو دستگاه از بخش‌هایی از همان بچ‌ها و روش امتیازدهی یکسان استفاده کنید. دامنه نتایج را بنویسید، نه فقط بهترین بار. حداقل بازیابی و حداکثر عیب قابل‌قبول در خروجی اصلی را پیش از تست مشخص کنید."
+            ],
+            [
+              "رنگ، آزمایش سم نیست",
+              "سورت اپتیک می‌تواند بخشی از مواد دارای عیب قابل مشاهده را جدا کند. ظاهر خوب ثابت نمی‌کند که مقدار مایکوتوکسین بار در محدوده مجاز است. کنترل آفلاتوکسین و آزمون لازم برای بازار مقصد را مستقل از تصمیم خرید دستگاه دنبال کنید."
+            ]
+          ]
+        },
+        "de": {
+          "title": "Was sollte ein Test für die optische Pistaziensortierung messen?",
+          "deck": "Entscheidend sind die Ausbeute an guten Kernen, verbleibende Fehler und die Leistung bei mehreren Chargen.",
+          "sections": [
+            [
+              "Chargen und Fehlerbilder vorab festlegen",
+              "Bringen Sie Ware mit, die Sie tatsächlich verarbeiten, nicht nur das Vorführmaterial des Anbieters. Wählen Sie rückverfolgbare Chargen mit typischen und schwierigen Eigenschaften. Testen Sie Kerne und Pistazien in der Schale getrennt. Vereinbaren Sie schriftlich, welche Fehler bewertet werden und wie die Prüfer sie erkennen. Die USDA-Güteklassen liefern Begriffe; über die Annahme entscheidet Ihre eigene Produktspezifikation."
+            ],
+            [
+              "Beide Ausläufe wiegen und prüfen",
+              "Wiegen Sie bei vereinbartem Durchsatz den Zulauf, die Gutfraktion und den Ausschuss. Lassen Sie repräsentative Proben beider Ausläufe anhand derselben Vorgaben bewerten. Schätzen Sie, wie viel spezifikationsgerechte Ware in jeder Fraktion steckt. Die Rückgewinnung ist hier der Anteil guter Kerne in der Gutfraktion an der Gesamtmasse guter Kerne in beiden Fraktionen, sofern die Massenbilanz aufgeht. Erfassen Sie nicht zuordenbares Material gesondert und berechnen Sie zusätzlich den Fehleranteil in der Gutfraktion. Viel Ausschuss kann auch bedeuten, dass verkäufliche Kerne verloren gehen."
+            ],
+            [
+              "Versuche vergleichbar wiederholen",
+              "Führen Sie vergleichbare Teilmengen jeder Charge bei vereinbartem Durchsatz durch die Anlage. Halten Sie Einstellungen, Zufuhrrate und Zahl der Durchläufe fest. Vergleichen Sie Maschinen mit Teilmengen derselben Chargen und identischen Prüfkriterien. Dokumentieren Sie die Spannweite der Ergebnisse, nicht nur den Bestwert. Legen Sie Mindest-Rückgewinnung und den maximal zulässigen Fehleranteil vor dem Test fest."
+            ],
+            [
+              "Farbe ersetzt keine Toxinprüfung",
+              "Die optische Sortierung kann bestimmte sichtbare Mängel aussortieren. Ein gutes Aussehen belegt aber nicht die Einhaltung von Mykotoxingrenzwerten. Trennen Sie die Aflatoxinkontrolle und die für Ihren Absatzmarkt erforderlichen Prüfungen von der Maschinenbewertung."
+            ]
+          ]
+        },
+        "tr": {
+          "title": "Antep fıstığı optik ayıklama denemesinde ne ölçülmeli?",
+          "deck": "Satılabilir içlerin geri kazanımına, geçen kusurlara ve performansın partiler arasında ne kadar tutarlı olduğuna bakın.",
+          "sections": [
+            [
+              "Partileri ve kusurları denemeden önce belirleyin",
+              "Yalnızca satıcının gösteri için hazırladığı ürünü değil, tesisinizde gerçekten işlediğiniz ürünü kullanın. Tipik ve zor beslemeyi temsil eden, kimliği belli birkaç parti seçin. İç fıstığı ve kabuklu fıstığı ayrı deneyin. Hangi kusurların ölçüleceğini ve denetçinin bunları nasıl tanıyacağını yazılı olarak kararlaştırın. USDA iç fıstık sınıfları ortak terimler sunar; kabul ölçütlerini kendi alım şartnameniz belirlemelidir."
+            ],
+            [
+              "Her iki çıkışı da tartın ve inceleyin",
+              "Anlaşılan besleme hızında girişin, kabul edilen ürünün ve reddedilen ürünün ağırlığını kaydedin. Her iki çıkıştan da temsil edici örnek alın ve aynı şartnameyi uygulayın. Her akışta kabul edilebilir ürünün ağırlığını tahmin edin. Ağırlık bilançosu tutuyorsa geri kazanım, kabul çıkışındaki uygun içlerin ağırlığının iki çıkıştaki uygun içlerin toplam ağırlığına oranıdır. Açıklanamayan kaybı ayrıca kaydedin. Kabul örneğindeki kusur oranını da raporlayın. Yüksek ret oranı, satılabilir fıstıkların da elendiğini gösterebilir."
+            ],
+            [
+              "Aynı koşullarda tekrarlayın",
+              "Her partinin benzer kısımlarını kararlaştırılan kapasitede çalıştırın. Ayarı, besleme hızını ve geçiş sayısını kaydedin. Makineleri kıyaslarken aynı partilerin bölümlerini ve aynı puanlama kurallarını kullanın. Sadece en iyi sonucu değil, ölçümlerin aralığını raporlayın. Minimum geri kazanımı ve kabul çıkışındaki azami kusuru önceden belirleyin."
+            ],
+            [
+              "Renk, toksin testi değildir",
+              "Optik ayıklama görünür kusurlu ürünün bir bölümünü ayırabilir. İyi görünüm, ürünün mikotoksin sınırlarını karşıladığını göstermez. Hedef pazarın gerektirdiği aflatoksin kontrollerini ve testleri makine seçiminden ayrı tutun."
+            ]
+          ]
+        },
+        "ar": {
+          "title": "ما الذي ينبغي قياسه عند تجربة فرز الفستق بصريًا؟",
+          "deck": "قيّم استرداد الحبات المطابقة والعيوب التي تمر عبر الجهاز وثبات الأداء بين الدفعات.",
+          "sections": [
+            [
+              "اتفق على الدفعات والعيوب قبل العرض",
+              "أحضر عينات من الفستق الذي تعالجه فعليًا، ولا تكتفِ بعينة العرض التي اختارها المورد. استخدم عدة دفعات يُعرف مصدرها وتمثل مواد اعتيادية وأخرى أصعب في الفرز. اختبر حبات اللب بمعزل عن الفستق بقشره. حدّد مسبقًا وبالكتابة العيوب المطلوب قياسها وكيف يميّزها المفتشون. يمكن الاسترشاد بمصطلحات وزارة الزراعة الأميركية، لكن مواصفات شرائك هي التي تحدد المقبول."
+            ],
+            [
+              "زِن كلا المخرجين وافحصهما",
+              "عند معدل التغذية المتفق عليه، زِن المادة الداخلة والمخرج المقبول والمخرج المرفوض. خذ عينة ممثلة من كل مخرج وصنّفها وفق المواصفات نفسها. قدّر وزن الحبات المطابقة في كل مخرج. نسبة الاسترداد هنا هي وزن الحبات المطابقة في المخرج المقبول مقسومًا على مجموع وزن الحبات المطابقة في المخرجين، إذا اتزنت الأوزان. سجّل أي كمية غير محسوبة على حدة. احسب أيضًا نسبة العيوب التي ظلت في العينة المقبولة. ارتفاع نسبة المرفوض قد يعني أن الجهاز يستبعد حبات صالحة للبيع."
+            ],
+            [
+              "كرّر التجربة في ظروف قابلة للمقارنة",
+              "استخدم أجزاء متقاربة من كل دفعة وشغّلها بالسعة المتفق عليها. دوّن الإعدادات ومعدل التغذية وعدد مرات المرور. عند مقارنة الأجهزة استخدم أجزاء من الدفعات نفسها وقواعد التقييم نفسها. سجّل نطاق النتائج لا أفضل نتيجة فقط. اتفق قبل التجربة على الحد الأدنى للاسترداد وأقصى نسبة للعيوب المتبقية في المخرج المقبول."
+            ],
+            [
+              "اللون ليس اختبارًا للسموم",
+              "يمكن للفرز البصري فصل بعض المواد ذات العيوب الظاهرة. المظهر الجيد لا يثبت أن الدفعة تستوفي حدود السموم الفطرية. أبقِ ضوابط الأفلاتوكسين والفحوص المطلوبة في سوقك منفصلة عن قرار شراء المعدات."
+            ]
+          ]
+        },
+        "ru": {
+          "title": "Что измерять при испытании оптического сортировщика фисташек?",
+          "deck": "Сравнивайте выход годных ядер, остаточные дефекты и повторяемость результатов на разных партиях.",
+          "sections": [
+            [
+              "Согласуйте партии и перечень дефектов",
+              "Привезите сырьё, которое действительно перерабатываете, а не только демонстрационный образец поставщика. Подберите несколько идентифицируемых партий: обычных и трудных для сортировки. Ядра и фисташки в скорлупе испытывайте отдельно. Письменно зафиксируйте, какие дефекты измерять и как их распознавать. Стандарты USDA помогают унифицировать термины, но критерии приёмки определяет ваша спецификация."
+            ],
+            [
+              "Взвесьте и проверьте обе фракции",
+              "При согласованной производительности взвесьте сырьё на входе, принятый продукт и отбраковку. Из обеих выходных фракций отберите репрезентативные образцы и оцените их по одним требованиям. Определите примерную массу годных ядер в каждой. Коэффициент извлечения здесь — масса годного продукта в принятой фракции, делённая на его общую массу в обеих выходных фракциях, если материальный баланс сходится. Любую неучтённую массу укажите отдельно. Посчитайте также долю дефектов в принятой пробе: высокий процент отбраковки может означать потерю товарных ядер."
+            ],
+            [
+              "Проверьте повторяемость",
+              "Пропускайте сопоставимые части каждой партии при согласованной нагрузке. Записывайте настройки, скорость подачи и количество проходов. При сравнении машин берите части одних и тех же партий и применяйте одинаковые правила оценки. Зафиксируйте диапазон результатов, а не только лучший показатель. Минимальный коэффициент извлечения и максимальную долю остаточных дефектов согласуйте заранее."
+            ],
+            [
+              "Цвет не заменяет анализ на токсины",
+              "Оптическое оборудование может убрать часть сырья с видимыми дефектами. Хороший внешний вид не доказывает соблюдение нормативов по микотоксинам. Контроль афлатоксинов и анализы, необходимые для вашего рынка, проводите отдельно от испытаний оборудования."
+            ]
+          ]
+        },
+        "zh": {
+          "title": "试机时，该怎样衡量开心果光学分选机的表现？",
+          "deck": "不要只看剔除比例。还要看合格果仁回收率、通过分选的缺陷以及不同批次的稳定性。",
+          "sections": [
+            [
+              "试机前，先确定批次和缺陷",
+              "带上实际生产会使用的原料，不要只用供应商准备的演示样品。挑选若干个可追溯的批次，既要有常规原料，也要有难以分选的原料。开心果仁和带壳开心果应分别测试。事先用书面约定统计哪些缺陷以及检验员如何判定。美国农业部的果仁分级标准可以提供统一术语，但什么算合格，应以采购规格为准。"
+            ],
+            [
+              "两个出料口都要称重和取样",
+              "在约定的进料速度下，分别称量进料、合格出口和剔除出口的物料。从两个出口各取有代表性的样品，按同一套规格检查，并估算各自含有多少合格果仁。重量平衡可核对时，试验回收率等于合格出口中合格果仁的重量除以两个出口中合格果仁的总重量。无法核对的损失要另行记录。还要测算合格出口样品的缺陷比例，因为剔除率高也可能是机器丢掉了可销售的果仁。"
+            ],
+            [
+              "在可比较的条件下重复试机",
+              "每批取性质相近的几份原料，按约定的处理量运行，记下设置、进料速度和分选遍数。比较不同设备时，使用相同批次的分样和同一判定标准。报告各次结果的范围，不要只记最好的一次。试机前确定最低回收率和合格出口中可容许的最高缺陷比例。"
+            ],
+            [
+              "颜色不能替代毒素检测",
+              "光学分选能剔除部分有可见缺陷的物料。外观良好并不能证明批次符合真菌毒素限值。黄曲霉毒素的过程控制和目标市场所需的检测，应与设备选型分开考虑。"
+            ]
+          ]
+        },
+        "it": {
+          "title": "Cosa misurare in una prova di selezione ottica dei pistacchi?",
+          "deck": "Valuta la resa dei semi conformi, i difetti che passano e la ripetibilità tra lotti.",
+          "sections": [
+            [
+              "Definire prima lotti e difetti",
+              "Porta il prodotto che lavori davvero, non solo il campione dimostrativo del fornitore. Scegli più lotti identificabili, rappresentativi sia della materia prima abituale sia di quella difficile da selezionare. Prova separatamente pistacchi sgusciati e in guscio. Concorda per iscritto i difetti da misurare e come dovranno essere riconosciuti. Le classi USDA forniscono una terminologia utile, ma è il tuo capitolato a stabilire cosa accettare."
+            ],
+            [
+              "Pesare e controllare entrambe le uscite",
+              "Alla portata concordata, pesa il materiale in ingresso, il prodotto accettato e gli scarti. Campiona le due uscite in modo rappresentativo e usa gli stessi criteri per entrambe. Stima la massa dei semi conformi in ciascuna. Se il bilancio delle masse è verificato, il recupero è la massa di semi conformi nell'uscita accettata divisa per la massa totale di semi conformi nelle due uscite. Registra separatamente il materiale non contabilizzato. Misura anche la quota di difetti nel campione accettato. Molti scarti possono voler dire che si stanno perdendo semi vendibili."
+            ],
+            [
+              "Ripetere a condizioni confrontabili",
+              "Lavora porzioni simili di ciascun lotto alla portata concordata. Annota regolazioni, velocità di alimentazione e numero di passaggi. Per confrontare macchine diverse usa porzioni degli stessi lotti e regole di valutazione identiche. Riporta l'intervallo dei risultati, non soltanto il migliore. Definisci prima della prova il recupero minimo e la quota massima di difetti residui nell'uscita accettata."
+            ],
+            [
+              "Il colore non è un'analisi delle tossine",
+              "La selezione ottica può eliminare parte dei difetti visibili. Un bell'aspetto non prova che un lotto rispetti i limiti delle micotossine. Tieni separati dalla scelta dei macchinari i controlli sulle aflatossine e le analisi richieste dal mercato di destinazione."
+            ]
+          ]
+        }
+      },
+      "theme": "sorting"
+    }
+  ]
+}

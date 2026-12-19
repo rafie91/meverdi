@@ -130,6 +130,12 @@ def render_shared(request, lang, page, extra_publications):
     from .harvest import HARVEST_COPY
     translations={**ed.TRADE[lang],**UI[lang],**common,'Growing regions':HARVEST_COPY[lang]['Growing regions']}
     translations.update(BUYER_GUIDE_UI.get(lang, {}))
+    if lang in ('ar', 'ru', 'zh', 'it'):
+        illustration = {
+            'ar': 'رسم توضيحي من MEVERDI', 'ru': 'Иллюстрация редакции MEVERDI',
+            'zh': 'MEVERDI 编辑部示意图', 'it': 'Illustrazione editoriale MEVERDI',
+        }
+        translations['MEVERDI editorial illustration'] = illustration[lang]
     if page in ('/', '/prices/'):
         translations.update(zip(MARKET_ROTATION_KEYS, MARKET_ROTATION_COPY[lang], strict=True))
     if page == '/prices/':

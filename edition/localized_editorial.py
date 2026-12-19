@@ -12,6 +12,10 @@ from .buyer_guides import BUYER_GUIDE_TEXT
 for _lang, _entries in BUYER_GUIDE_TEXT.items():
     if _lang != 'en':
         EDITORIAL[_lang].update(_entries)
+from .editorial_series import SERIES_TEXT
+for _lang, _entries in SERIES_TEXT.items():
+    if _lang != 'en':
+        EDITORIAL[_lang].update(_entries)
 TOP = ('/news/','/articles/','/trade/')
 TRADE_TITLE='Pistachio trade and production'
 TRADE_DESC='Annual imports and exports, selected bilateral flows and monthly shipment data.'

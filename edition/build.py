@@ -5,6 +5,8 @@ from random import Random
 import json,html,csv,datetime,re,unicodedata
 from .content import NEWS,ARTICLES
 from .buyer_guides import BUYER_GUIDE_ART, BUYER_GUIDE_SOURCES
+from .editorial_series import SERIES_SLUGS, SERIES_TOPICS, SERIES_REFS
+from .editorial_series_art import COVER_ART
 from . import features
 from .figures import regions,session,shipments,forms,crop,products
 from .events import calendar_markup, TITLE as EVENTS_TITLE, INTRO as EVENTS_INTRO
@@ -13,6 +15,7 @@ base=Path(__file__).resolve().parent
 pages = {}
 generated_assets = {}
 refs=json.loads((base/'sources.json').read_text())
+refs.update(SERIES_REFS)
 trade=json.loads((base/'trade.json').read_text())
 stories={x['slug']:x for x in NEWS+ARTICLES}
 news=sorted(NEWS,key=lambda x:x['date'],reverse=True)
@@ -24,9 +27,10 @@ def ic(name):
     paths={'search':'<circle cx="10.3" cy="10.3" r="7.4"/><path d="m16 16 5 5"/>','close':'<path d="m5 5 14 14M5 19 19 5"/>','world':'<circle cx="12" cy="12" r="9.6"/><ellipse cx="12" cy="12" rx="4.5" ry="9.6"/><path d="M2 12h20M4 6.5q8 3 16 0M4 17.5q8-3 16 0"/>','data':'<path d="M3 3v17h18M6 16l5-6 4 3 6-8"/>','menu':'<path d="M3 5h18M3 12h18M3 19h18"/>','mail':'<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m3 6 9 7 9-7"/>','copy':'<rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/>'}
     return '<svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+paths[name]+'</svg>'
 def pic(n):
-    if n in BUYER_GUIDE_ART:
+    art = COVER_ART.get(n) or BUYER_GUIDE_ART.get(n)
+    if art:
         return (f'<span class="photo buyer-illustration {n}" aria-hidden="true">'
-                f'<svg viewBox="0 0 600 300" width="600" height="300" preserveAspectRatio="xMidYMid slice">{BUYER_GUIDE_ART[n]}</svg></span>')
+                f'<svg viewBox="0 0 600 300" width="600" height="300" preserveAspectRatio="xMidYMid slice">{art}</svg></span>')
     return f'<span class="photo {n}" aria-hidden="true"><i></i></span>'
 def src(k,short=False):
     a,b,c,url=refs[k]
@@ -177,13 +181,15 @@ def make(url,heading,sub,body,section=None,labels='',kind='Section'):
     if section is None:section=url.strip('/').split('/')[0]
     data={'@context':'https://schema.org','@type':'NewsArticle' if kind=='News' else ('Article' if kind=='Article' else 'WebPage'),'name':heading,'description':sub,'inLanguage':'en'}
     if kind in ['News','Article']:data.update(headline=heading,publisher={'@type':'Organization','name':'MEVERDI'})
+    if kind == 'Article' and url.strip('/').split('/')[-1] in SERIES_SLUGS:
+        data['datePublished'] = stories[url.strip('/').split('/')[-1]]['date']
     template=f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{esc(heading)} | MEVERDI</title><meta name="description" content="{esc(sub)}">
 <!--page-headers--><meta name="theme-color" content="#123e32">
 <link rel="icon" href="/assets/mark.svg" type="image/svg+xml"><link rel="preload" href="/assets/Headline.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/press.css?v=buyer-guides"><script type="application/ld+json">{json.dumps(data).replace('<',chr(92)+'u003c')}</script>
-<script defer src="/assets/index.js?v=events-2027"></script><script defer src="/assets/press.js?v=market-rotation-10m"></script></head><body>
+<script defer src="/assets/index.js?v=editorial-series-v1"></script><script defer src="/assets/press.js?v=market-rotation-10m"></script></head><body>
 {mast(section)}<main id="main" class="wrap{' home-edition' if url=='/' else ''}">{body}</main>{tail()}</body></html>"""
     if url in pages: raise ValueError('Duplicate edition route '+url)
     pages[url]=template
@@ -254,7 +260,7 @@ def frontdata():
     <p class="small"><a href="{esc(refs['imfull'][-1])}">World Bank WITS</a> · UN Comtrade · HS 080250 · <span>Reporting countries only</span></p></section></div>"""
 def home():
     out=headline_area()+inline_ad('home')
-    out+='<section class="sectiongap" id="features">'+section('Articles & analysis','/articles/','All articles')+'<div class="trio">'+''.join(card(a,'feature') for a in [stories[key] for key in ('organic-pistachios','iran-announced-rates','pistachio-coa')])+'</div></section>'
+    out+='<section class="sectiongap" id="features">'+section('Articles & analysis','/articles/','All articles')+'<div class="trio">'+''.join(card(a,'feature') for a in [stories[key] for key in SERIES_SLUGS[:3]])+'</div></section>'
     out+='<div class="directory"><a href="/products/">Pistachios &amp; derivatives</a>'+toolsbar([(esc(n),'/products/#'+slug(n)) for n,*_ in products])+'</div>'
     out+=frontdata()
     out+='<section class="sectiongap">'+section('Around the world','/news/','All news')+'<div class="trio">'+''.join(card(s,'feature') for s in ['andalusia-jaen','gafsa-outlook','san-juan-orchards'])+'</div></section>'
@@ -268,7 +274,7 @@ ARTICLE_BUCKETS = {
 }
 
 def archive_bucket(story):
-    return ARTICLE_BUCKETS.get(story['slug'],'Market guides')
+    return SERIES_TOPICS.get(story['slug']) or ARTICLE_BUCKETS.get(story['slug'],'Market guides')
 
 def archive(rows,kind):
     isn=kind=='news'
@@ -288,13 +294,16 @@ def archive(rows,kind):
 def story_page(s):
     n=s['kind']=='news'
     related=sorted([x for x in NEWS+ARTICLES if x!=s and x['slug'] not in BUYER_GUIDE_SOURCES],key=lambda x:(x['region']!=s['region'],x['photo']==s['photo'],x['kind']==s['kind']))[:3]
+    if s['slug'] in SERIES_SLUGS:
+        peers = [stories[key] for key in SERIES_SLUGS if key != s['slug']]
+        related = sorted(peers, key=lambda x: x['topic'] != s['topic'])[:3]
     body=''.join('<h2>'+esc(t[2:])+'</h2>' if t.startswith('# ') else '<p>'+esc(t)+'</p>' for t in s['copy'].splitlines() if t.strip())
     area=next((r for r in regions if r[0]==s["region"]),None)
     market=''
     if area:
         name,loc,_,metric,period,*_=area
         market=f'<a class="marketfact" href="/markets/{slug(name)}/"><span class="kicker">{name}</span><strong>{metric}</strong><span>{esc(period)}</span><span class="textlink">View {name} market data</span></a>'
-    caption='MEVERDI editorial illustration' if s['slug'] in BUYER_GUIDE_SOURCES else 'Illustration generated for MEVERDI'
+    caption='MEVERDI editorial illustration' if s['slug'] in BUYER_GUIDE_SOURCES or s['slug'] in SERIES_SLUGS else 'Illustration generated for MEVERDI'
     block=f"""<div class="storypage"><article>
     <div class="crumb"><a href="/{s['kind']}/">{s['kind'].title()}</a> / {regionlink(s['region'])} / {esc(s['topic'])}</div>
     <h1>{esc(s['title'])}</h1><p class="deck">{esc(s['deck'])}</p>
@@ -698,7 +707,7 @@ def sources_page():
 def compile_edition():
     home()
     archive(news,'news')
-    archive(sorted(ARTICLES, key=lambda a: 0 if a['slug'] in BUYER_GUIDE_SOURCES else 1 if a['slug'] in ('organic-pistachios','iran-announced-rates','pistachio-coa') else 2),'articles')
+    archive(sorted(ARTICLES, key=lambda a: 0 if a['slug'] in SERIES_SLUGS else 1 if a['slug'] in BUYER_GUIDE_SOURCES else 2 if a['slug'] in ('organic-pistachios','iran-announced-rates','pistachio-coa') else 3),'articles')
     for s in news+ARTICLES:story_page(s)
     markets()
     make('/events/', EVENTS_TITLE, EVENTS_INTRO, calendar_markup(title, line_filter), labels='pistachio exhibitions fairs food trade calendar 2027')
