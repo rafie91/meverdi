@@ -184,7 +184,7 @@ def customs_csv():
             if 'Iran' in trade['ex24' if year == 2024 else 'exfull']:
                 continue
             writer.writerow(['Iran','Exports','World',year,'080250',usd,kg,round(usd/kg,1),
-                             'MEVERDI estimate from IPA shipments and Iran Customs unit values; not an official annual return'])
+                             'Calculated from IPA shipments and Iran Customs unit values; not an official annual return'])
         generated_assets[filename]=file.getvalue().encode('utf-8-sig')
     return f'<a href="/assets/{filename}" class="btn" download>Download customs data (CSV)</a>'
 def customs(direction):
@@ -251,9 +251,9 @@ def iran_export_panel():
     data = [[f'<bdi>{period}</bdi>', f'{net:,}', f'{eq:,}', 'Reported (IPA)'] for period,net,eq in reported]
     net_total, eq_total = (sum(row[i] for row in reported) for i in [1,2])
     data += [
-        ['1405/09 · through day 28', rounded_estimate(scenario_net[1]), rounded_estimate(scenario_eq[1]), '<strong>Estimated (MEVERDI)</strong>'],
+        ['1405/09 · through day 28', rounded_estimate(scenario_net[1]), rounded_estimate(scenario_eq[1]), '<strong>Estimated</strong>'],
         ['Total · 11 reported months', f'{net_total:,}', f'{eq_total:,}', 'Reported (IPA)'],
-        ['Total · including estimate', rounded_estimate(net_total+scenario_net[1]), rounded_estimate(eq_total+scenario_eq[1]), 'Estimated (MEVERDI)'],
+        ['Total · including estimate', rounded_estimate(net_total+scenario_net[1]), rounded_estimate(eq_total+scenario_eq[1]), 'Estimated'],
     ]
     monthly = table(['Period (Solar Hijri)', 'Net weight (t)', 'In-shell equivalent (t)', 'Status'], data, 'Monthly shipments and estimate')
     sensitivity = table(['Period (Solar Hijri)', 'Net weight (t)', 'In-shell equivalent (t)'],

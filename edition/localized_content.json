@@ -864,7 +864,6 @@
       "In-shell equivalent (t)": "معادل پستهٔ خشک با پوست (تن)",
       "Status": "وضعیت",
       "Reported (IPA)": "گزارش‌شده (انجمن پسته)",
-      "Estimated (MEVERDI)": "برآورد مِوِردی",
       "Total · 11 reported months": "جمع · ۱۱ ماه گزارش‌شده",
       "Total · including estimate": "جمع · با احتساب برآورد",
       "Azar 1405 estimate through day 28": "برآورد آذر ۱۴۰۵ تا روز ۲۸",
@@ -872,8 +871,8 @@
       "IPA: 2025 crop annual report": "انجمن پسته: گزارش سالانهٔ محصول ۲۰۲۵",
       "IPA: 2026 crop annual report": "انجمن پسته: گزارش سالانهٔ محصول ۲۰۲۶",
       "1405/09 · through day 28": "۱۴۰۵/۰۹ · تا روز ۲۸",
-      "MEVERDI estimate": "برآورد مِوِردی",
-      "Iran: 2024 and 2025 are Gregorian-year estimates, not official annual returns. Net weight sums in-shell and kernel shipments from IPA reports, with the December–January boundary month split by calendar days. Values apply the corresponding Iranian customs-period unit values by product form.": "ایران: ارقام ۲۰۲۴ و ۲۰۲۵ برآورد سال میلادی‌اند، نه آمار رسمی سالانه. وزن خالص از مجموع محموله‌های پسته با پوست و مغز در گزارش‌های انجمن پسته به دست آمده و ماه مشترک دسامبر و ژانویه به نسبت روزها تقسیم شده است. ارزش دلاری با میانگین ارزش گمرکی هر کیلو برای همان گروه محصول و دورهٔ شمسی برآورد شده است."
+      "Iran: 2024 and 2025 are Gregorian-year estimates, not official annual returns. Net weight sums in-shell and kernel shipments from IPA reports, with the December–January boundary month split by calendar days. Values apply the corresponding Iranian customs-period unit values by product form.": "ایران: ارقام ۲۰۲۴ و ۲۰۲۵ برآورد سال میلادی‌اند، نه آمار رسمی سالانه. وزن خالص از مجموع محموله‌های پسته با پوست و مغز در گزارش‌های انجمن پسته به دست آمده و ماه مشترک دسامبر و ژانویه به نسبت روزها تقسیم شده است. ارزش دلاری با میانگین ارزش گمرکی هر کیلو برای همان گروه محصول و دورهٔ شمسی برآورد شده است.",
+      "Estimated": "برآورد"
     },
     "tr": {
       "Data centre": "Veri merkezi",
@@ -972,7 +971,6 @@
       "In-shell equivalent (t)": "Kabuklu eşdeğer (ton)",
       "Status": "Durum",
       "Reported (IPA)": "Yayımlanmış (IPA)",
-      "Estimated (MEVERDI)": "Tahmin (MEVERDI)",
       "Total · 11 reported months": "Toplam · yayımlanan 11 ay",
       "Total · including estimate": "Toplam · tahmin dahil",
       "Azar 1405 estimate through day 28": "1405/09 tahmini · 28. güne kadar",
@@ -980,8 +978,8 @@
       "IPA: 2025 crop annual report": "IPA: 2025 sezonu yıllık raporu",
       "IPA: 2026 crop annual report": "IPA: 2026 sezonu yıllık raporu",
       "1405/09 · through day 28": "1405/09 · 28. güne kadar",
-      "MEVERDI estimate": "MEVERDI tahmini",
-      "Iran: 2024 and 2025 are Gregorian-year estimates, not official annual returns. Net weight sums in-shell and kernel shipments from IPA reports, with the December–January boundary month split by calendar days. Values apply the corresponding Iranian customs-period unit values by product form.": "İran: 2024 ve 2025 rakamları resmî yıllık veri değil, miladi yıl tahminidir. Net ağırlık IPA’nın kabuklu ve iç fıstık sevkiyatlarının toplamıdır; aralık ve ocak arasındaki ay gün sayısına göre bölünmüştür. Değerler, ürün bazında ilgili İran gümrük döneminin birim değerleriyle hesaplanmıştır."
+      "Iran: 2024 and 2025 are Gregorian-year estimates, not official annual returns. Net weight sums in-shell and kernel shipments from IPA reports, with the December–January boundary month split by calendar days. Values apply the corresponding Iranian customs-period unit values by product form.": "İran: 2024 ve 2025 rakamları resmî yıllık veri değil, miladi yıl tahminidir. Net ağırlık IPA’nın kabuklu ve iç fıstık sevkiyatlarının toplamıdır; aralık ve ocak arasındaki ay gün sayısına göre bölünmüştür. Değerler, ürün bazında ilgili İran gümrük döneminin birim değerleriyle hesaplanmıştır.",
+      "Estimated": "Tahmin"
     },
     "ar": {
       "Data centre": "مركز البيانات",
@@ -1080,7 +1078,6 @@
       "In-shell equivalent (t)": "المكافئ بقشره (طن)",
       "Status": "الحالة",
       "Reported (IPA)": "منشور (IPA)",
-      "Estimated (MEVERDI)": "تقدير (MEVERDI)",
       "Total · 11 reported months": "المجموع · 11 شهرًا منشورًا",
       "Total · including estimate": "المجموع · يشمل التقدير",
       "Azar 1405 estimate through day 28": "تقدير الشهر التاسع من 1405 حتى اليوم 28",
@@ -1088,8 +1085,8 @@
       "IPA: 2025 crop annual report": "IPA: التقرير السنوي لمحصول 2025",
       "IPA: 2026 crop annual report": "IPA: التقرير السنوي لمحصول 2026",
       "1405/09 · through day 28": "1405/09 · حتى اليوم 28",
-      "MEVERDI estimate": "تقدير MEVERDI",
-      "Iran: 2024 and 2025 are Gregorian-year estimates, not official annual returns. Net weight sums in-shell and kernel shipments from IPA reports, with the December–January boundary month split by calendar days. Values apply the corresponding Iranian customs-period unit values by product form.": "إيران: رقما 2024 و2025 تقديران بالتقويم الميلادي وليسا حصيلة جمركية سنوية رسمية. الوزن الصافي مجموع شحنات الفستق بقشره ولبّه في تقارير الجمعية، مع تقسيم الشهر الممتد عبر ديسمبر ويناير بحسب الأيام. تقدير القيمة مبني على القيم الجمركية للوحدة حسب فئة المنتج والفترة الإيرانية."
+      "Iran: 2024 and 2025 are Gregorian-year estimates, not official annual returns. Net weight sums in-shell and kernel shipments from IPA reports, with the December–January boundary month split by calendar days. Values apply the corresponding Iranian customs-period unit values by product form.": "إيران: رقما 2024 و2025 تقديران بالتقويم الميلادي وليسا حصيلة جمركية سنوية رسمية. الوزن الصافي مجموع شحنات الفستق بقشره ولبّه في تقارير الجمعية، مع تقسيم الشهر الممتد عبر ديسمبر ويناير بحسب الأيام. تقدير القيمة مبني على القيم الجمركية للوحدة حسب فئة المنتج والفترة الإيرانية.",
+      "Estimated": "تقدير"
     },
     "ru": {
       "Data centre": "Центр данных",
@@ -1188,7 +1185,6 @@
       "In-shell equivalent (t)": "В пересчёте на орехи в скорлупе (т)",
       "Status": "Статус",
       "Reported (IPA)": "Опубликовано (IPA)",
-      "Estimated (MEVERDI)": "Оценка (MEVERDI)",
       "Total · 11 reported months": "Итого · 11 опубликованных месяцев",
       "Total · including estimate": "Итого · с оценкой",
       "Azar 1405 estimate through day 28": "Оценка за 1405/09 по 28-й день",
@@ -1196,8 +1192,8 @@
       "IPA: 2025 crop annual report": "IPA: годовой отчёт урожая 2025",
       "IPA: 2026 crop annual report": "IPA: годовой отчёт урожая 2026",
       "1405/09 · through day 28": "1405/09 · по 28-й день",
-      "MEVERDI estimate": "Оценка MEVERDI",
-      "Iran: 2024 and 2025 are Gregorian-year estimates, not official annual returns. Net weight sums in-shell and kernel shipments from IPA reports, with the December–January boundary month split by calendar days. Values apply the corresponding Iranian customs-period unit values by product form.": "Иран: показатели за 2024 и 2025 годы — оценки по григорианскому календарю, а не официальные годовые итоги. Масса нетто суммирует отгрузки орехов в скорлупе и ядер из отчётов IPA; пограничный месяц распределён по дням декабря и января. Стоимость рассчитана по удельным таможенным стоимостям соответствующих иранских периодов по видам продукции."
+      "Iran: 2024 and 2025 are Gregorian-year estimates, not official annual returns. Net weight sums in-shell and kernel shipments from IPA reports, with the December–January boundary month split by calendar days. Values apply the corresponding Iranian customs-period unit values by product form.": "Иран: показатели за 2024 и 2025 годы — оценки по григорианскому календарю, а не официальные годовые итоги. Масса нетто суммирует отгрузки орехов в скорлупе и ядер из отчётов IPA; пограничный месяц распределён по дням декабря и января. Стоимость рассчитана по удельным таможенным стоимостям соответствующих иранских периодов по видам продукции.",
+      "Estimated": "Оценка"
     },
     "zh": {
       "Data centre": "数据中心",
@@ -1296,7 +1292,6 @@
       "In-shell equivalent (t)": "折合带壳重量（吨）",
       "Status": "状态",
       "Reported (IPA)": "已公布（IPA）",
-      "Estimated (MEVERDI)": "估算（MEVERDI）",
       "Total · 11 reported months": "合计 · 11 个已公布月份",
       "Total · including estimate": "合计 · 含估算",
       "Azar 1405 estimate through day 28": "1405 年第 9 月截至第 28 天的估算",
@@ -1304,8 +1299,8 @@
       "IPA: 2025 crop annual report": "IPA：2025 产季年度报告",
       "IPA: 2026 crop annual report": "IPA：2026 产季年度报告",
       "1405/09 · through day 28": "1405/09 · 截至第 28 天",
-      "MEVERDI estimate": "MEVERDI 估算",
-      "Iran: 2024 and 2025 are Gregorian-year estimates, not official annual returns. Net weight sums in-shell and kernel shipments from IPA reports, with the December–January boundary month split by calendar days. Values apply the corresponding Iranian customs-period unit values by product form.": "伊朗 2024 年和 2025 年为公历年度估算，并非官方年度报表。净重合计 IPA 报告中的带壳果与果仁出货，跨 12 月和 1 月的月份按天数分摊。金额采用对应伊朗海关统计期内各产品的单位货值估算。"
+      "Iran: 2024 and 2025 are Gregorian-year estimates, not official annual returns. Net weight sums in-shell and kernel shipments from IPA reports, with the December–January boundary month split by calendar days. Values apply the corresponding Iranian customs-period unit values by product form.": "伊朗 2024 年和 2025 年为公历年度估算，并非官方年度报表。净重合计 IPA 报告中的带壳果与果仁出货，跨 12 月和 1 月的月份按天数分摊。金额采用对应伊朗海关统计期内各产品的单位货值估算。",
+      "Estimated": "估算"
     },
     "it": {
       "Data centre": "Centro dati",
@@ -1404,7 +1399,6 @@
       "In-shell equivalent (t)": "Equivalente con guscio (t)",
       "Status": "Stato",
       "Reported (IPA)": "Pubblicato (IPA)",
-      "Estimated (MEVERDI)": "Stima (MEVERDI)",
       "Total · 11 reported months": "Totale · 11 mesi pubblicati",
       "Total · including estimate": "Totale · stima inclusa",
       "Azar 1405 estimate through day 28": "Stima del 1405/09 fino al giorno 28",
@@ -1412,8 +1406,8 @@
       "IPA: 2025 crop annual report": "IPA: rapporto annuale 2025",
       "IPA: 2026 crop annual report": "IPA: rapporto annuale 2026",
       "1405/09 · through day 28": "1405/09 · fino al giorno 28",
-      "MEVERDI estimate": "Stima MEVERDI",
-      "Iran: 2024 and 2025 are Gregorian-year estimates, not official annual returns. Net weight sums in-shell and kernel shipments from IPA reports, with the December–January boundary month split by calendar days. Values apply the corresponding Iranian customs-period unit values by product form.": "Iran: i dati 2024 e 2025 sono stime per anno gregoriano, non totali annuali ufficiali. Il peso netto somma le spedizioni in guscio e sgusciate dei rapporti IPA, ripartendo a giorni il mese a cavallo tra dicembre e gennaio. I valori sono stimati con il valore doganale unitario del corrispondente periodo iraniano per forma di prodotto."
+      "Iran: 2024 and 2025 are Gregorian-year estimates, not official annual returns. Net weight sums in-shell and kernel shipments from IPA reports, with the December–January boundary month split by calendar days. Values apply the corresponding Iranian customs-period unit values by product form.": "Iran: i dati 2024 e 2025 sono stime per anno gregoriano, non totali annuali ufficiali. Il peso netto somma le spedizioni in guscio e sgusciate dei rapporti IPA, ripartendo a giorni il mese a cavallo tra dicembre e gennaio. I valori sono stimati con il valore doganale unitario del corrispondente periodo iraniano per forma di prodotto.",
+      "Estimated": "Stima"
     },
     "de": {
       "Data centre": "Datenzentrum",
@@ -1512,7 +1506,6 @@
       "In-shell equivalent (t)": "Äquivalent mit Schale (t)",
       "Status": "Status",
       "Reported (IPA)": "Veröffentlicht (IPA)",
-      "Estimated (MEVERDI)": "Geschätzt (MEVERDI)",
       "Total · 11 reported months": "Summe · 11 veröffentlichte Monate",
       "Total · including estimate": "Summe · einschließlich Schätzung",
       "Azar 1405 estimate through day 28": "Schätzung für 1405/09 bis zum 28. Tag",
@@ -1520,8 +1513,8 @@
       "IPA: 2025 crop annual report": "IPA: Jahresbericht Ernte 2025",
       "IPA: 2026 crop annual report": "IPA: Jahresbericht Ernte 2026",
       "1405/09 · through day 28": "1405/09 · bis zum 28. Tag",
-      "MEVERDI estimate": "MEVERDI-Schätzung",
-      "Iran: 2024 and 2025 are Gregorian-year estimates, not official annual returns. Net weight sums in-shell and kernel shipments from IPA reports, with the December–January boundary month split by calendar days. Values apply the corresponding Iranian customs-period unit values by product form.": "Iran: Die Zahlen für 2024 und 2025 sind Schätzungen nach gregorianischem Kalender, keine amtlichen Jahressummen. Das Nettogewicht basiert auf IPA-Lieferdaten für Pistazien mit Schale und Kerne; der Monat über den Jahreswechsel wird tageweise aufgeteilt. Die Werte beruhen auf den Zollwerten je kg der jeweiligen iranischen Zeiträume und Produktformen."
+      "Iran: 2024 and 2025 are Gregorian-year estimates, not official annual returns. Net weight sums in-shell and kernel shipments from IPA reports, with the December–January boundary month split by calendar days. Values apply the corresponding Iranian customs-period unit values by product form.": "Iran: Die Zahlen für 2024 und 2025 sind Schätzungen nach gregorianischem Kalender, keine amtlichen Jahressummen. Das Nettogewicht basiert auf IPA-Lieferdaten für Pistazien mit Schale und Kerne; der Monat über den Jahreswechsel wird tageweise aufgeteilt. Die Werte beruhen auf den Zollwerten je kg der jeweiligen iranischen Zeiträume und Produktformen.",
+      "Estimated": "Geschätzt"
     }
   }
 }
