@@ -4,6 +4,7 @@ from decimal import Decimal
 from random import Random
 import json,html,csv,datetime,re,unicodedata
 from .content import NEWS,ARTICLES
+from .about import ABOUT_PATH, COPY as ABOUT_COPY
 from .buyer_guides import BUYER_GUIDE_ART, BUYER_GUIDE_SOURCES
 from .editorial_series import SERIES_SLUGS, SERIES_TOPICS, SERIES_REFS
 from .editorial_photos import EDITORIAL_PHOTOS
@@ -90,11 +91,11 @@ ad=('<a class="ad" href="https://aranikco.com/products/" rel="sponsored" data-pr
     '<span class="adtag">Advertisement</span></span>'
     '<b>ARANIK · Pistachio kernels, paste &amp; cream</b>'
     '<span class="adbtn">View ARANIK products</span></span></a>')
-def mast(active):
+def mast(active, *, advertise=True):
     return f"""<a class="skip" href="#main">Skip to content</a>
     <header class="header">
     <div class="utility wrap"><span>{ic('world')} International edition</span><time datetime="2026-12-19">Saturday, 19 December 2026</time><a href="/methodology/">Methodology</a><a href="/advertise/">Advertise</a></div>
-    <div class="wrap mast">{brand}<span class="tagline">Pistachio news<br>&amp; market data</span>{ad}<div class="mobiletools"><button class="openq" aria-label="Search">{ic('search')}</button><button id="toggle" aria-label="Menu" aria-expanded="false" aria-controls="nav">{ic('menu')}</button></div></div>
+    <div class="wrap mast">{brand}<span class="tagline">Pistachio news<br>&amp; market data</span>{ad if advertise else ''}<div class="mobiletools"><button class="openq" aria-label="Search">{ic('search')}</button><button id="toggle" aria-label="Menu" aria-expanded="false" aria-controls="nav">{ic('menu')}</button></div></div>
     <!--language-picker--><div class="navline"><div class="wrap navrow"><nav id="nav" aria-label="Sections">{navlinks(active)}</nav><button class="openq" aria-label="Search MEVERDI">{ic('search')} Search</button></div></div>
     </header>"""
 # Selected dated observations, not a replicated or real-time price feed.
@@ -186,25 +187,25 @@ def tail(home=False):
     newsletter = '<!--newsletter-home-->' if home else ''
     return f"""<footer><div class="wrap">{newsletter}
     <div class="footrow">{brand}<nav aria-label="Footer">{navlinks('none')}</nav></div>
-    <div class="credits"><span>© 2026 MEVERDI</span><a href="/methodology/">Data &amp; editorial policy</a><a href="mailto:editor@meverdi.com">Corrections</a><a href="/advertise/">Advertise</a><a href="mailto:info@meverdi.com">info@meverdi.com</a></div>
+    <div class="credits"><span>© 2026 MEVERDI</span><a href="{ABOUT_PATH}">{esc(ABOUT_COPY['en'][0])}</a><a href="/methodology/">Data &amp; editorial policy</a><a href="mailto:editor@meverdi.com">Corrections</a><a href="/advertise/">Advertise</a><a href="mailto:info@meverdi.com">info@meverdi.com</a></div>
     </div></footer>
     <dialog id="search" aria-label="Search MEVERDI"><div class="searchbar">{ic('search')}<input type="search" autofocus aria-label="Search stories and markets" placeholder="Search stories, markets and products"><button aria-label="Close search">{ic('close')}</button></div>
     <div class="qresults"></div></dialog>"""
 index=[]
 def make(url,heading,sub,body,section=None,labels='',kind='Section'):
     if section is None:section=url.strip('/').split('/')[0]
-    data={'@context':'https://schema.org','@type':'NewsArticle' if kind=='News' else ('Article' if kind=='Article' else 'WebPage'),'name':heading,'description':sub,'inLanguage':'en'}
+    data={'@context':'https://schema.org','@type':'NewsArticle' if kind=='News' else ('Article' if kind=='Article' else ('AboutPage' if url==ABOUT_PATH else 'WebPage')),'name':heading,'description':sub,'inLanguage':'en'}
     if kind in ['News','Article']:data.update(headline=heading,publisher={'@type':'Organization','name':'MEVERDI'})
     if kind == 'Article' and url.strip('/').split('/')[-1] in SERIES_SLUGS:
         data['datePublished'] = stories[url.strip('/').split('/')[-1]]['date']
     template=f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{esc(heading)} | MEVERDI</title><meta name="description" content="{esc(sub)}">
+<title>{esc(heading)} | MEVERDI</title><meta name="description" content="{esc(sub)}"><meta property="og:site_name" content="MEVERDI">
 <!--page-headers--><meta name="theme-color" content="#123e32">
 <link rel="icon" href="/assets/mark.svg" type="image/svg+xml"><link rel="preload" href="/assets/Headline.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/press.css?v=newsletter"><script type="application/ld+json">{json.dumps(data).replace('<',chr(92)+'u003c')}</script>
 <script defer src="/assets/index.js?v=market-landing-v1"></script><script defer src="/assets/press.js?v=market-rotation-10m"></script></head><body>
-{mast(section)}<main id="main" class="wrap{' home-edition' if url=='/' else ''}">{body}</main>{tail(url=='/')}</body></html>"""
+{mast(section, advertise=(url != ABOUT_PATH))}<main id="main" class="wrap{' home-edition' if url=='/' else ''}">{body}</main>{tail(url=='/')}</body></html>"""
     if url in pages: raise ValueError('Duplicate edition route '+url)
     pages[url]=template
     index.append([heading,url,kind,labels,sub])
@@ -767,6 +768,19 @@ def sources_page():
     make('/methodology/','How to read the data','Reporting periods, price types, trade coverage and corrections.',out)
     out=title('Advertisement','Advertise with MEVERDI','Clearly labelled placements for businesses in the pistachio trade.')+"""<div class="prose"><h2>Placement</h2><p>The main banner sits alongside the masthead on desktop and follows the headlines on the mobile front page. Additional placements are available between news and articles on the home page, and below the market tables before the converter on the prices page. Advertising is labelled and separate from editorial coverage and market data.</p><h2>Enquiries</h2><p>Include your business name, destination link, target market and preferred dates.</p><a class="btn" href="mailto:info@meverdi.com?subject=MEVERDI%20advertising">info@meverdi.com</a></div>"""
     make('/advertise/','Advertise with MEVERDI','Advertising enquiries for companies in the pistachio industry.',out)
+def about_page():
+    label, heading, description, scope, scope_text, method, method_text, contact, contact_text = ABOUT_COPY['en']
+    out = title(label, heading, description) + (
+        '<div class="prose">'
+        f'<h2>{esc(scope)}</h2><p>{esc(scope_text)}</p>'
+        f'<h2>{esc(method)}</h2><p>{esc(method_text)}</p>'
+        f'<h2>{esc(contact)}</h2><p>{esc(contact_text)}</p>'
+        '<p><a class="textlink" href="mailto:editor@meverdi.com">editor@meverdi.com</a></p></div>'
+    )
+    out += toolsbar([('Prices', '/prices/'), ('Trade data', '/trade/'), ('Sources', '/sources/'), ('Methodology', '/methodology/')])
+    make(ABOUT_PATH, heading, description, out, labels='MEVERDI pistachio market editorial data sources')
+
+
 def compile_edition():
     home()
     archive(news,'news')
@@ -779,6 +793,7 @@ def compile_edition():
     price_landing_pages()
     product_page()
     sources_page()
+    about_page()
     generated_assets['index.js']=('window.edition='+json.dumps(index,ensure_ascii=False)+';\n').encode('utf-8')
 
 compile_edition()

@@ -132,6 +132,8 @@ def render_shared(request, lang, page, extra_publications):
     from .harvest import HARVEST_COPY
     translations={**ed.TRADE[lang],**UI[lang],**common,'Growing regions':HARVEST_COPY[lang]['Growing regions']}
     translations.update(BUYER_GUIDE_UI.get(lang, {}))
+    from .about import about_translations
+    translations.update(about_translations(lang))
     from .market_landing_copy import EN, LOCALED, ITALY_LOCALED, ITALY_PATH, PRICE_KEYS_BY_PATH
     translations.update({EN[key]: value for key, value in LOCALED[lang].items()})
     if page == ITALY_PATH:

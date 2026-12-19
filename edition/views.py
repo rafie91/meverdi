@@ -1,8 +1,11 @@
 """Serve the reviewed edition without changing the editorial database or source rights."""
+import json
+
 from django.conf import settings
 from django.utils.cache import add_never_cache_headers
 from django.http import Http404, HttpResponse
 from django.utils.html import format_html, format_html_join
+from django.utils.safestring import mark_safe
 from django.views.decorators.http import require_safe
 from django.views.decorators.cache import cache_control
 
@@ -96,6 +99,12 @@ def edition_page(request):
         headers += '<meta name="robots" content="noindex,nofollow">'
     if settings.PUBLIC_INDEXING:
         headers += alternates(settings.SITE_URL, url)
+    if url == '/':
+        site = {'@context': 'https://schema.org', '@type': 'WebSite',
+                'name': 'MEVERDI', 'alternateName': 'meverdi.com',
+                'url': settings.SITE_URL.rstrip('/') + '/'}
+        headers += format_html('<script type="application/ld+json">{}</script>',
+                               mark_safe(json.dumps(site).replace('<', r'\u003c')))
     body = pages[url].replace('<!--page-headers-->', headers)
     body = body.replace('<!--language-picker-->', language_picker('en', url))
     if '<!--published-updates-->' in body:

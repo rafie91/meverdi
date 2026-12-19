@@ -6,6 +6,7 @@ from django.http import Http404
 from django.utils.html import escape
 from .build import base, pages, stories, cited
 from .market_landing_copy import MARKET_PUBLIC_PATHS
+from .about import ABOUT_PATH
 
 DATA = json.loads((base / 'localized_content.json').read_text())
 UI, EDITORIAL, TRADE = (DATA[k] for k in ('ui','editorial','trade'))
@@ -22,7 +23,7 @@ TRADE_TITLE='Pistachio trade and production'
 TRADE_DESC='Annual imports and exports, selected bilateral flows and monthly shipment data.'
 
 def available(lang, page):
-    if page in ('/','/prices/','/markets/','/events/', *MARKET_PUBLIC_PATHS):
+    if page in ('/','/prices/','/markets/','/events/', ABOUT_PATH, *MARKET_PUBLIC_PATHS):
         return True
     if not lang or lang == 'en':
         return page in TOP or (page.strip('/').split('/')[-1] in stories and page in pages)
@@ -35,7 +36,7 @@ def available(lang, page):
 
 def public_paths(languages):
     originals=TOP+tuple(f'/{s["kind"]}/{slug}/' for slug,s in stories.items())
-    return [(lang,p) for lang in languages for p in ('/','/prices/','/markets/','/events/', *MARKET_PUBLIC_PATHS, *originals) if available(lang,p)]
+    return [(lang,p) for lang in languages for p in ('/','/prices/','/markets/','/events/', ABOUT_PATH, *MARKET_PUBLIC_PATHS, *originals) if available(lang,p)]
 
 def linked_title(lang, kind, t):
     return t.get(kind,kind)
