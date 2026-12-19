@@ -1,3 +1,5 @@
+import uuid
+
 from django.db import models
 from django.db.models import Q, F
 from django.core.exceptions import ValidationError
@@ -93,3 +95,18 @@ class NewsCandidate(models.Model):
     class Meta:
         ordering = ["-source_published_at","-pk"]
     def __str__(self): return self.title
+
+
+class NewsletterSubscriber(models.Model):
+    email = models.EmailField(unique=True)
+    language = models.CharField(max_length=2)
+    requested_at = models.DateTimeField(default=timezone.now)
+    confirmed_at = models.DateTimeField(null=True, blank=True)
+    last_sent_at = models.DateTimeField(null=True, blank=True)
+    reference = models.UUIDField(default=uuid.uuid4, editable=False)
+
+
+class NewsletterDispatchWindow(models.Model):
+    """A singleton shared by all web workers; does not store visitor identifiers."""
+    started_at = models.DateTimeField(default=timezone.now)
+    sent = models.PositiveIntegerField(default=0)

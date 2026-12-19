@@ -12,7 +12,10 @@ services:
     restart: unless-stopped
   web:
     build: .
-    env_file: .env
+    env_file:
+      - .env
+      - path: ../newsletter-web.env
+        required: false
     environment:
       POSTGRES_HOST: db
     depends_on:

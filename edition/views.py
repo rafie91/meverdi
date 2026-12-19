@@ -1,5 +1,6 @@
 """Serve the reviewed edition without changing the editorial database or source rights."""
 from django.conf import settings
+from django.utils.cache import add_never_cache_headers
 from django.http import Http404, HttpResponse
 from django.utils.html import format_html, format_html_join
 from django.views.decorators.http import require_safe
@@ -102,4 +103,11 @@ def edition_page(request):
     if url == '/':
         from .home_calendar import render_home_calendar
         body = body.replace('<!--home-calendar-->', render_home_calendar(request, 'en'))
-    return HttpResponse(body)
+    from market.newsletter import form_markup
+    if url in ('/', '/prices/'):
+        place = 'home' if url == '/' else 'prices'
+        body = body.replace(f'<!--newsletter-{place}-->', form_markup(request, 'en', place))
+    response = HttpResponse(body)
+    if url in ('/', '/prices/'):
+        add_never_cache_headers(response)
+    return response

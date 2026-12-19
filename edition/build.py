@@ -181,8 +181,9 @@ def western_price_sections():
                               table(['Product','Market and date','Latest price per kg'],rows,country)+fx,''))
     return ''.join(sections)
 
-def tail():
-    return f"""<footer><div class="wrap">
+def tail(home=False):
+    newsletter = '<!--newsletter-home-->' if home else ''
+    return f"""<footer><div class="wrap">{newsletter}
     <div class="footrow">{brand}<nav aria-label="Footer">{navlinks('none')}</nav></div>
     <div class="credits"><span>© 2026 MEVERDI</span><a href="/methodology/">Data &amp; editorial policy</a><a href="mailto:editor@meverdi.com">Corrections</a><a href="/advertise/">Advertise</a><a href="mailto:info@meverdi.com">info@meverdi.com</a></div>
     </div></footer>
@@ -200,9 +201,9 @@ def make(url,heading,sub,body,section=None,labels='',kind='Section'):
 <title>{esc(heading)} | MEVERDI</title><meta name="description" content="{esc(sub)}">
 <!--page-headers--><meta name="theme-color" content="#123e32">
 <link rel="icon" href="/assets/mark.svg" type="image/svg+xml"><link rel="preload" href="/assets/Headline.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/press.css?v=editorial-photos"><script type="application/ld+json">{json.dumps(data).replace('<',chr(92)+'u003c')}</script>
+<link rel="stylesheet" href="/assets/press.css?v=newsletter"><script type="application/ld+json">{json.dumps(data).replace('<',chr(92)+'u003c')}</script>
 <script defer src="/assets/index.js?v=editorial-series-v1"></script><script defer src="/assets/press.js?v=market-rotation-10m"></script></head><body>
-{mast(section)}<main id="main" class="wrap{' home-edition' if url=='/' else ''}">{body}</main>{tail()}</body></html>"""
+{mast(section)}<main id="main" class="wrap{' home-edition' if url=='/' else ''}">{body}</main>{tail(url=='/')}</body></html>"""
     if url in pages: raise ValueError('Duplicate edition route '+url)
     pages[url]=template
     index.append([heading,url,kind,labels,sub])
@@ -672,7 +673,7 @@ def prices_page():
     out+='<nav class="trade-shortcuts price-shortcuts" aria-label="Choose a market"><a href="#iran">Iran</a><a href="#nizip">Türkiye</a><a href="#spain">Spain</a><a href="#greece">Greece</a><a href="#us">United States</a><a href="#it">Italy</a><a href="#cn">China</a><a href="#units">Unit converter</a></nav>'
     links=''.join(f'<li><a class="textlink" href="/articles/{slug}/">{esc(stories[slug]["title"])}</a></li>' for slug in BUYER_GUIDE_SOURCES)
     out+='<!--buyer-links-start--><section class="price-buyer-guides" aria-labelledby="price-buyer-title"><h2 id="price-buyer-title">Wholesale buying guides</h2><ul>'+links+'</ul></section><!--buyer-links-end-->'
-    out+=latest_price_sections()+western_price_sections()+china_price_section()
+    out+=latest_price_sections()+western_price_sections()+china_price_section()+'<!--newsletter-prices-->'
     out+=inline_ad('prices')
     out+=block('units','Compare price units','This calculator changes weight units while keeping the currency and product unchanged.',"""<div class="convert"><label>Quoted price<input id="amount" type="number" min="0" step="any" value="11.30" inputmode="decimal"></label>
     <label>Currency<select id="currency"><option>EUR</option><option>USD</option><option>TRY</option><option>IRR</option><option>AUD</option><option>GBP</option><option>CNY</option></select></label>

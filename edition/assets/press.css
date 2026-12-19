@@ -578,3 +578,18 @@ th,td{padding:12px 8px}
 .editorial-photo{background:#e8e8dd;overflow:hidden}
 .editorial-photo>img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
 figcaption a{text-underline-offset:2px}
+
+/* Shared opt-in: logical spacing keeps the same layout in RTL and LTR editions. */
+.newsletter-signup{margin-block:1.5rem;padding:clamp(1rem,3vw,1.55rem);border:1px solid #cbd6cc;border-radius:1rem;background:#f1f5ec;color:#1d352d}
+.newsletter-signup h2{margin:0 0 .35rem;font-size:clamp(1.2rem,2.25vw,1.65rem)}
+.newsletter-signup p{margin:0 0 .65rem;color:#3c574a}
+.newsletter-signup form{max-inline-size:44rem}
+.newsletter-fields>label{display:block;font-weight:650;margin-block-end:.3rem}
+.newsletter-line{display:flex;align-items:stretch;gap:.55rem;flex-wrap:wrap}
+.newsletter-line input{flex:1 1 14rem;min-inline-size:0;padding:.6rem .7rem;font:inherit;border:1px solid #9dad9f;border-radius:.5rem;background:#fff;color:#20372c}
+.newsletter-line button,.newsletter-token button{padding:.65rem 1rem;font:inherit;font-weight:650;border:0;border-radius:.5rem;background:#145341;color:#fff;cursor:pointer}
+.newsletter-line button:disabled{cursor:not-allowed;opacity:.55}
+.newsletter-signup .newsletter-consent{display:flex;align-items:flex-start;gap:.55rem;margin-block-start:.65rem;font-size:.9rem;line-height:1.45}
+.newsletter-consent input{flex:none;margin-block-start:.25rem;accent-color:#145341}
+.newsletter-signup .newsletter-status{padding:.55rem .7rem;background:#fff;color:#20372c;border-radius:.35rem}
+.newsletter-token{max-inline-size:42rem;margin-block:3rem}

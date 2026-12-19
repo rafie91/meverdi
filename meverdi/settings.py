@@ -61,3 +61,14 @@ AUTH_PASSWORD_VALIDATORS = [
     {"NAME": "django.contrib.auth.password_validation.CommonPasswordValidator"},
     {"NAME": "django.contrib.auth.password_validation.NumericPasswordValidator"},
 ]
+
+
+# Use a dedicated SMTP sender configuration for permission-based market updates.
+NEWSLETTER_SMTP_HOST = os.getenv("MEVERDI_NEWSLETTER_SMTP_HOST", "")
+NEWSLETTER_SMTP_PORT = int(os.getenv("MEVERDI_NEWSLETTER_SMTP_PORT", "587"))
+NEWSLETTER_SMTP_USER = os.getenv("MEVERDI_NEWSLETTER_SMTP_USER", "")
+NEWSLETTER_SMTP_PASSWORD = os.getenv("MEVERDI_NEWSLETTER_SMTP_PASSWORD", "")
+NEWSLETTER_SMTP_SSL = os.getenv("MEVERDI_NEWSLETTER_SMTP_SSL", "0") == "1"
+NEWSLETTER_FROM = os.getenv("MEVERDI_NEWSLETTER_FROM", "")
+NEWSLETTER_EMAIL_BACKEND = "django.core.mail.backends.smtp.EmailBackend"
+NEWSLETTER_SMTP_READY = all((NEWSLETTER_SMTP_HOST, NEWSLETTER_SMTP_USER, NEWSLETTER_SMTP_PASSWORD, NEWSLETTER_FROM))

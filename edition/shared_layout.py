@@ -5,6 +5,7 @@ import re
 from html.parser import HTMLParser
 from urllib.parse import urlsplit
 from django.conf import settings
+from django.utils.cache import add_never_cache_headers
 from django.http import HttpResponse
 from .build import base, pages, stories, index, date, session
 from . import localized_editorial as ed
@@ -251,5 +252,12 @@ def render_shared(request, lang, page, extra_publications):
     head+='<script type="application/json" id="locale-interface">'+json.dumps(runtime,ensure_ascii=False).replace('<','\\u003c')+'</script>'
     body=body.replace('<html lang="en">',f'<html lang="{tag}" dir="{direction}">',1)
     body=body.replace('<!--page-headers-->',head).replace('<!--language-picker-->',language_picker(lang,page))
-    return HttpResponse(body,headers={'Content-Language':tag})
+    from market.newsletter import form_markup
+    if page in ('/', '/prices/'):
+        place = 'home' if page == '/' else 'prices'
+        body = body.replace(f'<!--newsletter-{place}-->', form_markup(request, lang, place))
+    response = HttpResponse(body,headers={'Content-Language':tag})
+    if page in ('/', '/prices/'):
+        add_never_cache_headers(response)
+    return response
 
