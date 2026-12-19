@@ -877,7 +877,9 @@
       "MEVERDI applies the median historical ratio of Azar shipments to total Mehr and Aban shipments (2022–2025 crops) to the current season, prorated by 28/30 days. Net weight uses the latest two months’ product mix. The range uses the lowest and highest historical ratios; it is not a confidence interval. There is no verified monthly dollar series here.": "مِوِردی نسبت صادرات آذر به مجموع مهر و آبان را در چهار فصل محصول ۲۰۲۲ تا ۲۰۲۵ محاسبه کرد، میانه را روی صادرات مهر و آبان امسال اعمال کرد و سهم ۲۸ روز از ۳۰ روز آذر را گرفت. وزن خالص با ترکیب محصول دو ماه اخیر برآورد شده است. بازه از کمترین و بیشترین نسبت تاریخی به دست آمده و فاصلهٔ اطمینان آماری نیست. آمار دلاری ماهانهٔ تأییدشده در دسترس نبود.",
       "IPA: 2025 crop annual report": "انجمن پسته: گزارش سالانهٔ محصول ۲۰۲۵",
       "IPA: 2026 crop annual report": "انجمن پسته: گزارش سالانهٔ محصول ۲۰۲۶",
-      "1405/09 · through day 28": "۱۴۰۵/۰۹ · تا روز ۲۸"
+      "1405/09 · through day 28": "۱۴۰۵/۰۹ · تا روز ۲۸",
+      "MEVERDI estimate": "برآورد مِوِردی",
+      "Iran: 2024 and 2025 are Gregorian-year estimates, not official annual returns. Net weight sums in-shell and kernel shipments from IPA reports, with the December–January boundary month split by calendar days. Values apply the corresponding Iranian customs-period unit values by product form. The original Solar Hijri customs records are listed below.": "ایران: ارقام ۲۰۲۴ و ۲۰۲۵ برآورد سال میلادی‌اند، نه آمار رسمی سالانه. وزن خالص از مجموع محموله‌های پسته با پوست و مغز در گزارش‌های انجمن پسته به دست آمده و ماه مشترک دسامبر و ژانویه به نسبت روزها تقسیم شده است. ارزش دلاری با میانگین ارزش گمرکی هر کیلو برای همان گروه محصول و دورهٔ شمسی برآورد شده است. آمار اصلی گمرک به تقویم شمسی در پایین آمده است."
     },
     "tr": {
       "Data centre": "Veri merkezi",
@@ -989,7 +991,9 @@
       "MEVERDI applies the median historical ratio of Azar shipments to total Mehr and Aban shipments (2022–2025 crops) to the current season, prorated by 28/30 days. Net weight uses the latest two months’ product mix. The range uses the lowest and highest historical ratios; it is not a confidence interval. There is no verified monthly dollar series here.": "MEVERDI, 2022–2025 sezonlarında 3. ayın ilk iki aya oranının medyanını bu sezonun ilk iki ayına uygulayıp 28/30 günle çarptı. Net ağırlık son iki ayın ürün dağılımına dayanır. Aralık tarihsel uç oranları gösterir, güven aralığı değildir. Doğrulanmış aylık dolar serisi yoktur.",
       "IPA: 2025 crop annual report": "IPA: 2025 sezonu yıllık raporu",
       "IPA: 2026 crop annual report": "IPA: 2026 sezonu yıllık raporu",
-      "1405/09 · through day 28": "1405/09 · 28. güne kadar"
+      "1405/09 · through day 28": "1405/09 · 28. güne kadar",
+      "MEVERDI estimate": "MEVERDI tahmini",
+      "Iran: 2024 and 2025 are Gregorian-year estimates, not official annual returns. Net weight sums in-shell and kernel shipments from IPA reports, with the December–January boundary month split by calendar days. Values apply the corresponding Iranian customs-period unit values by product form. The original Solar Hijri customs records are listed below.": "İran: 2024 ve 2025 rakamları resmî yıllık veri değil, miladi yıl tahminidir. Net ağırlık IPA’nın kabuklu ve iç fıstık sevkiyatlarının toplamıdır; aralık ve ocak arasındaki ay gün sayısına göre bölünmüştür. Değerler, ürün bazında ilgili İran gümrük döneminin birim değerleriyle hesaplanmıştır. İran takvimine göre resmî veriler aşağıdadır."
     },
     "ar": {
       "Data centre": "مركز البيانات",
@@ -1101,7 +1105,9 @@
       "MEVERDI applies the median historical ratio of Azar shipments to total Mehr and Aban shipments (2022–2025 crops) to the current season, prorated by 28/30 days. Net weight uses the latest two months’ product mix. The range uses the lowest and highest historical ratios; it is not a confidence interval. There is no verified monthly dollar series here.": "طبّق MEVERDI وسيط نسبة الشهر الثالث إلى الشهرين الأولين في مواسم 2022–2025 على الموسم الحالي، ثم احتسب 28 من 30 يومًا. يعتمد الوزن الصافي على مزيج منتجات الشهرين الأخيرين. النطاق بين أدنى وأعلى نسبتين تاريخيتين وليس فاصل ثقة. لا تتوفر سلسلة شهرية موثقة بالدولار.",
       "IPA: 2025 crop annual report": "IPA: التقرير السنوي لمحصول 2025",
       "IPA: 2026 crop annual report": "IPA: التقرير السنوي لمحصول 2026",
-      "1405/09 · through day 28": "1405/09 · حتى اليوم 28"
+      "1405/09 · through day 28": "1405/09 · حتى اليوم 28",
+      "MEVERDI estimate": "تقدير MEVERDI",
+      "Iran: 2024 and 2025 are Gregorian-year estimates, not official annual returns. Net weight sums in-shell and kernel shipments from IPA reports, with the December–January boundary month split by calendar days. Values apply the corresponding Iranian customs-period unit values by product form. The original Solar Hijri customs records are listed below.": "إيران: رقما 2024 و2025 تقديران بالتقويم الميلادي وليسا حصيلة جمركية سنوية رسمية. الوزن الصافي مجموع شحنات الفستق بقشره ولبّه في تقارير الجمعية، مع تقسيم الشهر الممتد عبر ديسمبر ويناير بحسب الأيام. تقدير القيمة مبني على القيم الجمركية للوحدة حسب فئة المنتج والفترة الإيرانية. السجلات الرسمية بالتقويم الهجري الشمسي أدناه."
     },
     "ru": {
       "Data centre": "Центр данных",
@@ -1213,7 +1219,9 @@
       "MEVERDI applies the median historical ratio of Azar shipments to total Mehr and Aban shipments (2022–2025 crops) to the current season, prorated by 28/30 days. Net weight uses the latest two months’ product mix. The range uses the lowest and highest historical ratios; it is not a confidence interval. There is no verified monthly dollar series here.": "MEVERDI применил медианное отношение третьего месяца к первым двум за сезоны 2022–2025 к первым двум месяцам текущего сезона и учёл 28 из 30 дней. Масса нетто рассчитана по структуре отгрузок последних двух месяцев. Диапазон основан на крайних исторических отношениях и не является доверительным интервалом. Подтверждённого месячного ряда в долларах нет.",
       "IPA: 2025 crop annual report": "IPA: годовой отчёт урожая 2025",
       "IPA: 2026 crop annual report": "IPA: годовой отчёт урожая 2026",
-      "1405/09 · through day 28": "1405/09 · по 28-й день"
+      "1405/09 · through day 28": "1405/09 · по 28-й день",
+      "MEVERDI estimate": "Оценка MEVERDI",
+      "Iran: 2024 and 2025 are Gregorian-year estimates, not official annual returns. Net weight sums in-shell and kernel shipments from IPA reports, with the December–January boundary month split by calendar days. Values apply the corresponding Iranian customs-period unit values by product form. The original Solar Hijri customs records are listed below.": "Иран: показатели за 2024 и 2025 годы — оценки по григорианскому календарю, а не официальные годовые итоги. Масса нетто суммирует отгрузки орехов в скорлупе и ядер из отчётов IPA; пограничный месяц распределён по дням декабря и января. Стоимость рассчитана по удельным таможенным стоимостям соответствующих иранских периодов по видам продукции. Официальные данные в иранском календаре приведены ниже."
     },
     "zh": {
       "Data centre": "数据中心",
@@ -1325,7 +1333,9 @@
       "MEVERDI applies the median historical ratio of Azar shipments to total Mehr and Aban shipments (2022–2025 crops) to the current season, prorated by 28/30 days. Net weight uses the latest two months’ product mix. The range uses the lowest and highest historical ratios; it is not a confidence interval. There is no verified monthly dollar series here.": "MEVERDI 取 2022–2025 年四个产季第 3 月对前两月合计的比例中位数，乘以本产季前两月出货量，再乘以 28/30。净重按最近两个月的产品构成换算。范围采用历史最低和最高比例，并非统计置信区间。没有已核实的月度美元数据。",
       "IPA: 2025 crop annual report": "IPA：2025 产季年度报告",
       "IPA: 2026 crop annual report": "IPA：2026 产季年度报告",
-      "1405/09 · through day 28": "1405/09 · 截至第 28 天"
+      "1405/09 · through day 28": "1405/09 · 截至第 28 天",
+      "MEVERDI estimate": "MEVERDI 估算",
+      "Iran: 2024 and 2025 are Gregorian-year estimates, not official annual returns. Net weight sums in-shell and kernel shipments from IPA reports, with the December–January boundary month split by calendar days. Values apply the corresponding Iranian customs-period unit values by product form. The original Solar Hijri customs records are listed below.": "伊朗 2024 年和 2025 年为公历年度估算，并非官方年度报表。净重合计 IPA 报告中的带壳果与果仁出货，跨 12 月和 1 月的月份按天数分摊。金额采用对应伊朗海关统计期内各产品的单位货值估算。伊朗太阳历官方海关记录见下表。"
     },
     "it": {
       "Data centre": "Centro dati",
@@ -1437,7 +1447,9 @@
       "MEVERDI applies the median historical ratio of Azar shipments to total Mehr and Aban shipments (2022–2025 crops) to the current season, prorated by 28/30 days. Net weight uses the latest two months’ product mix. The range uses the lowest and highest historical ratios; it is not a confidence interval. There is no verified monthly dollar series here.": "MEVERDI applica il rapporto mediano tra il terzo mese e i primi due delle campagne 2022–2025 ai primi due mesi della stagione corrente, proporzionandolo a 28 giorni su 30. Il peso netto usa il mix degli ultimi due mesi. Il range usa i rapporti storici minimo e massimo e non è un intervallo di confidenza. Non è disponibile una serie mensile verificata in dollari.",
       "IPA: 2025 crop annual report": "IPA: rapporto annuale 2025",
       "IPA: 2026 crop annual report": "IPA: rapporto annuale 2026",
-      "1405/09 · through day 28": "1405/09 · fino al giorno 28"
+      "1405/09 · through day 28": "1405/09 · fino al giorno 28",
+      "MEVERDI estimate": "Stima MEVERDI",
+      "Iran: 2024 and 2025 are Gregorian-year estimates, not official annual returns. Net weight sums in-shell and kernel shipments from IPA reports, with the December–January boundary month split by calendar days. Values apply the corresponding Iranian customs-period unit values by product form. The original Solar Hijri customs records are listed below.": "Iran: i dati 2024 e 2025 sono stime per anno gregoriano, non totali annuali ufficiali. Il peso netto somma le spedizioni in guscio e sgusciate dei rapporti IPA, ripartendo a giorni il mese a cavallo tra dicembre e gennaio. I valori sono stimati con il valore doganale unitario del corrispondente periodo iraniano per forma di prodotto. I dati doganali ufficiali secondo il calendario iraniano sono riportati sotto."
     },
     "de": {
       "Data centre": "Datenzentrum",
@@ -1549,7 +1561,9 @@
       "MEVERDI applies the median historical ratio of Azar shipments to total Mehr and Aban shipments (2022–2025 crops) to the current season, prorated by 28/30 days. Net weight uses the latest two months’ product mix. The range uses the lowest and highest historical ratios; it is not a confidence interval. There is no verified monthly dollar series here.": "MEVERDI überträgt den Median des Verhältnisses vom dritten Monat zu den ersten beiden Monaten der Erntejahre 2022–2025 auf die laufende Saison und rechnet auf 28 von 30 Tagen um. Das Nettogewicht basiert auf dem Produktmix der letzten zwei Monate. Die Spanne nutzt die historischen Extremwerte und ist kein Konfidenzintervall. Es liegen keine verifizierten Monatswerte in Dollar vor.",
       "IPA: 2025 crop annual report": "IPA: Jahresbericht Ernte 2025",
       "IPA: 2026 crop annual report": "IPA: Jahresbericht Ernte 2026",
-      "1405/09 · through day 28": "1405/09 · bis zum 28. Tag"
+      "1405/09 · through day 28": "1405/09 · bis zum 28. Tag",
+      "MEVERDI estimate": "MEVERDI-Schätzung",
+      "Iran: 2024 and 2025 are Gregorian-year estimates, not official annual returns. Net weight sums in-shell and kernel shipments from IPA reports, with the December–January boundary month split by calendar days. Values apply the corresponding Iranian customs-period unit values by product form. The original Solar Hijri customs records are listed below.": "Iran: Die Zahlen für 2024 und 2025 sind Schätzungen nach gregorianischem Kalender, keine amtlichen Jahressummen. Das Nettogewicht basiert auf IPA-Lieferdaten für Pistazien mit Schale und Kerne; der Monat über den Jahreswechsel wird tageweise aufgeteilt. Die Werte beruhen auf den Zollwerten je kg der jeweiligen iranischen Zeiträume und Produktformen. Die amtlichen Zolldaten nach iranischem Kalender stehen unten."
     }
   }
 }

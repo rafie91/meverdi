@@ -166,6 +166,11 @@ def toolsbar(items):
     return '<div class="inpage">'+''.join(f'<a href="{link}">{label}</a>' for label,link in items)+'</div>'
 def block(id,heading,intro,content,keys=''):
     return '<section class="datablock" id="'+id+'">'+section(heading)+'<p class="details">'+intro+'</p>'+content+(dataNote(keys) if keys else '')+'</section>'
+# MEVERDI Gregorian reconstruction from IPA crop years 2023–25 and IRICA solar-period unit values.
+# These are approximate figures, not WITS or original customs returns.
+iran_calendar_estimate = [[2024,146000000,1280000000],[2025,137000000,1120000000]]
+iran_calendar_yoy = -6.374
+iran_calendar_usd_kg = 8.168
 def customs_csv():
     filename='MEVERDI-pistachio-trade.csv'
     with StringIO(newline='') as file:
@@ -175,6 +180,11 @@ def customs_csv():
             origin=next((n for n,k in mirror.items() if k==key),'World')
             for name,(v,q) in entries.items():
                 writer.writerow([name,'Exports' if key.startswith('ex') else 'Imports',origin,2024 if key.endswith('24') else 2025,'080250',round(v*1000),q,round(v*1000/q,4) if q else None,refs[key][-1]])
+        for year, kg, usd in iran_calendar_estimate:
+            if 'Iran' in trade['ex24' if year == 2024 else 'exfull']:
+                continue
+            writer.writerow(['Iran','Exports','World',year,'080250',usd,kg,round(usd/kg,1),
+                             'MEVERDI estimate from IPA shipments and Iran Customs unit values; not an official annual return'])
         generated_assets[filename]=file.getvalue().encode('utf-8-sig')
     return f'<a href="/assets/{filename}" class="btn" download>Download customs data (CSV)</a>'
 def customs(direction):
@@ -184,7 +194,19 @@ def customs(direction):
     for n in countries:
         v,q=now.get(n,[None,None]);w,r=then.get(n,[None,None])
         matrix.append([regionlink(n),tonnes(r),tonnes(q),change(q,r),f'{w:,.2f}' if w else '—',f'{v:,.2f}' if v else '—',unit(v,q)])
-    return table(['Reporter','2024 t','2025 t','Weight YoY','2024 USD 000','2025 USD 000','2025 USD/kg'],matrix,'International trade')
+    if direction == 'ex' and 'Iran' not in countries:
+        (_, kg24, usd24), (_, kg25, usd25) = iran_calendar_estimate
+        matrix.append([
+            '<a href="#iran-exports">Iran</a><br><small>MEVERDI estimate</small>',
+            f'≈{tonnes(kg24)}', f'≈{tonnes(kg25)}', f'≈{iran_calendar_yoy:+.1f}%',
+            f'≈{usd24/1000:,.0f}', f'≈{usd25/1000:,.0f}', f'≈{iran_calendar_usd_kg:.1f}',
+        ])
+    rendered = table(['Reporter','2024 t','2025 t','Weight YoY','2024 USD 000','2025 USD 000','2025 USD/kg'],matrix,'International trade')
+    if direction == 'ex' and 'Iran' not in countries:
+        rendered += ('<p class="details">Iran: 2024 and 2025 are Gregorian-year estimates, not official annual returns. Net weight sums in-shell and kernel shipments from IPA reports, with the December–January boundary month split by calendar days. Values apply the corresponding Iranian customs-period unit values by product form. The original Solar Hijri customs records are listed below.</p>'
+                     '<p class="details"><a href="https://www.iranpistachio.org/en/statistical-archive/previous-years">'
+                     'Iran Pistachio Association</a></p>')
+    return rendered
 def routes(selected=None):
     rows=[]
     for origin,k in mirror.items():
