@@ -97,4 +97,7 @@ def edition_page(request):
     body = body.replace('<!--language-picker-->', language_picker('en', url))
     if '<!--published-updates-->' in body:
         body = body.replace('<!--published-updates-->', additional_publications(url))
+    if url == '/':
+        from .home_calendar import render_home_calendar
+        body = body.replace('<!--home-calendar-->', render_home_calendar(request, 'en'))
     return HttpResponse(body)

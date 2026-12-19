@@ -5,7 +5,7 @@ import json,html,csv,datetime,re,unicodedata
 from .content import NEWS,ARTICLES
 from . import features
 from .figures import regions,session,shipments,forms,crop,products
-from .events import EVENTS, calendar_markup, TITLE as EVENTS_TITLE, INTRO as EVENTS_INTRO
+from .events import calendar_markup, TITLE as EVENTS_TITLE, INTRO as EVENTS_INTRO
 from .harvest import YEAR, HARVEST, HARVEST_SOURCE, HARVEST_INTRO, HARVEST_NOTE, EXTRA_REGIONS, SUPPLEMENTARY_SOURCES
 base=Path(__file__).resolve().parent
 pages = {}
@@ -100,7 +100,7 @@ def make(url,heading,sub,body,section=None,labels='',kind='Section'):
 <title>{esc(heading)} | MEVERDI</title><meta name="description" content="{esc(sub)}">
 <!--page-headers--><meta name="theme-color" content="#123e32">
 <link rel="icon" href="/assets/mark.svg" type="image/svg+xml"><link rel="preload" href="/assets/Headline.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/press.css?v=frontpage-2027"><script type="application/ld+json">{json.dumps(data).replace('<',chr(92)+'u003c')}</script>
+<link rel="stylesheet" href="/assets/press.css?v=monthly-events"><script type="application/ld+json">{json.dumps(data).replace('<',chr(92)+'u003c')}</script>
 <script defer src="/assets/index.js?v=events-2027"></script><script defer src="/assets/press.js?v=harvest-2024"></script></head><body>
 {mast(section)}<main id="main" class="wrap{' home-edition' if url=='/' else ''}">{body}</main>{tail()}</body></html>"""
     if url in pages: raise ValueError('Duplicate edition route '+url)
@@ -128,9 +128,7 @@ def headline_area():
         {section('Featured story',id='feature-heading')}
         <a href="{path(lead)}" class="lead story">{pic('grove')}<div class="blurb">{meta(lead)}<h3>{esc(lead['title'])}</h3><p>{esc(lead['deck'])}</p></div></a>
       </section>
-      <aside class="home-agenda" aria-label="Exhibition calendar">
-        <a href="/events/"><bdi class="agenda-count">{len(EVENTS)}</bdi><span><b>Exhibition calendar</b><small>Trade shows in 2027</small></span></a>
-      </aside>
+      <!--home-calendar-->
     </div>
     <div class="mobilead">{ad}</div>"""
 

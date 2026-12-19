@@ -172,6 +172,9 @@ def render_shared(request, lang, page, extra_publications):
     parser=PageTranslator(translations,link)
     parser.feed(body);parser.close()
     body=''.join(parser.result)
+    if page == '/':
+        from .home_calendar import render_home_calendar
+        body=body.replace('<!--home-calendar-->',render_home_calendar(request,lang))
     head=f'<link rel="canonical" href="{html.escape(settings.SITE_URL+path,quote=True)}">'
     if settings.PUBLIC_INDEXING:
         head+=alternates(settings.SITE_URL,page)
