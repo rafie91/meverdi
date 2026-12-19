@@ -132,7 +132,7 @@ def frontdata():
     <p class="small">World Bank WITS · UN Comtrade · HS 080250</p></section></div>"""
 def home():
     out=headline_area()+'<!--published-updates-->'+inline_ad('home')
-    out+='<section class="sectiongap" id="features">'+section('Articles & analysis','/articles/','All articles')+'<div class="trio">'+''.join(card(a,'feature') for a in [ARTICLES[0],ARTICLES[2],ARTICLES[1]])+'</div></section>'
+    out+='<section class="sectiongap" id="features">'+section('Articles & analysis','/articles/','All articles')+'<div class="trio">'+''.join(card(a,'feature') for a in [stories[key] for key in ('organic-pistachios','iran-announced-rates','pistachio-coa')])+'</div></section>'
     out+='<div class="directory"><a href="/products/">Pistachios &amp; derivatives</a>'+toolsbar([(esc(n),'/products/#'+slug(n)) for n,*_ in products])+'</div>'
     out+=frontdata()
     out+='<section class="sectiongap">'+section('Around the world','/news/','All news')+'<div class="trio">'+''.join(card(s,'feature') for s in ['andalusia-jaen','gafsa-outlook','san-juan-orchards'])+'</div></section>'
@@ -464,8 +464,11 @@ def sources_page():
     out+='<section data-filterable>'+line_filter('Find a source, country or product')
     out+=section('Primary sources to follow')
     pinned=('ipaArchive','cali','niz','mapaArchive','rasff')
-    order=[k for k in pinned if k in refs]+[k for k in refs if k not in pinned]
+    remaining=[k for k in refs if k not in pinned]
+    order=[k for k in pinned if k in refs]+remaining
     for k in order:
+        if remaining and k==remaining[0]:
+            out+=section('Other references')
         publisher,item,period,url=refs[k]
         if k in ('cali','niz'):
             period='Monthly' if k=='cali' else 'Trading days'
@@ -488,7 +491,7 @@ def sources_page():
 def compile_edition():
     home()
     archive(news,'news')
-    archive(ARTICLES,'articles')
+    archive(sorted(ARTICLES, key=lambda a: a['slug'] not in ('organic-pistachios','iran-announced-rates','pistachio-coa')),'articles')
     for s in news+ARTICLES:story_page(s)
     markets()
     trade_page()

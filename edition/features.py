@@ -90,3 +90,30 @@ The result combines different shipments, origins and forms over twelve months. I
 Spain’s agriculture ministry separately publishes weekly market quotations, including a Kerman 20/22 series. It identifies the market, grade, currency and period. A buyer still needs to confirm quality and delivery terms before using the figure in a contract.
 
 The trade explorer shows how the customs calculation works. The price page keeps local quotations and registered exchange trades in separate tables.""",'imfull weekly niz')
+
+article("organic-pistachios",
+    "Global",
+    "Organic",
+    "grove",
+    "What makes a pistachio organic?",
+    "Understand what the EU organic label tells you, what it does not, and how to verify it before buying.",
+    "The word “organic” describes how food is produced and handled under a certification system. The EU rules restrict inputs, prohibit GMOs and require organic and non-organic processing to remain separate. They are designed to protect the environment and support biodiversity. They do not promise that every organic orchard achieves the same environmental results.\n\n# How to check the label\n\nLook for the EU organic leaf, the control-body code and the agricultural-origin indication printed alongside it. That origin indication describes where the raw materials were farmed, not necessarily where the pistachios were roasted or packed. For processed foods using the logo, at least 95% by weight of agricultural ingredients must be organic, and strict rules govern the remainder. That threshold does not tell you what percentage of a cream is actually pistachio; check the ingredient list for that.\n\n# What the label cannot tell you\n\nOrganic does not mean pesticide-free: EU rules allow certain approved substances. Nor is the label a nutrition comparison or a food-safety test for a particular lot. If you are buying professionally, check that the supplier’s certificate covers the relevant activity and product category, and ask which documents tie the shipment to its lot. Assess quality and any test results separately.",
+    "euOrganicRules euOrganicLogo euOrganicReg")
+
+article("iran-announced-rates",
+    "Iran",
+    "Market guides",
+    "shell",
+    "How to read Iran’s announced pistachio purchase rates",
+    "Compare like with like: variety, shell condition, size, date and payment terms can all change what the number means.",
+    "The figures in MEVERDI’s Iran table are announced purchase rates, not records of individual completed trades. In the 16 December 2026 snapshot, the stated payment term was 30 days, and the eventual price could vary by up to 5% in either direction with lot quality. That adjustment is not part of the displayed price ranges.\n\n# Match the line before comparing the rate\n\nStart with the variety, whether the shell is open or closed, and the reported size or grade. On 16 December, the quoted rate for Fandoghi 28–30 with open shells was 3,400,000 toman per kilogram. The listed closed-shell Fandoghi rate was for size 30–32, so the price difference cannot be attributed to shell condition alone. Keep a range as a range rather than treating its midpoint as a documented price.\n\n# What the dollar column means\n\nThe page divides the announced toman rate by TGJU’s open-market USD closing rate for the same date, after converting rials to toman. On 16 December the divisor was 287,500 toman per dollar; 3,400,000 toman per kilogram therefore comes to about $11.83 per kilogram. The conversion retains the original domestic payment basis. It is not an export quotation. When checking a price against other sources, count multiple reposts of the same bulletin as one observation.",
+    "iranMarketRates tgjuHistory")
+
+article("pistachio-coa",
+    "Global",
+    "Quality",
+    "sorting",
+    "How to read a pistachio certificate of analysis",
+    "Check the lot, the sampling record and the right food category before interpreting an aflatoxin result.",
+    "A certificate of analysis (COA) describes results from a sample. Start by checking that the lot identifier, product form and sampling date correspond to the consignment under review. If the paperwork does not explain who sampled the lot or how the sample was obtained, ask for the sampling record. A clear test result on an unrepresentative sample does not establish compliance for a shipment.\n\n# Check both results and their units\n\nLook for aflatoxin B1 and the reported total for B1, B2, G1 and G2. Confirm the units and compare each result against the limit that applies to it. If the report says “not detected” or “below the limit of quantification,” check the laboratory’s reporting threshold; neither expression means an exact zero. Ask for the method and, if relevant to your acceptance procedure, the laboratory’s accreditation scope.\n\n# Match the market and intended use\n\nIn the EU, the contaminants regulation distinguishes pistachios intended for sorting or other physical treatment before sale from those placed on the market for consumers or use as a food ingredient. Check the current rule for the destination and intended use instead of copying a limit from another order. EU rules also set sampling and analysis methods for official controls. A COA is an essential part of review, not a substitute for representative sampling, traceability or compliance checks.",
+    "euAflatoxin euSampling")
