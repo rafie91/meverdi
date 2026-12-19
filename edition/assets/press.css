@@ -415,14 +415,14 @@ th,td{padding:12px 8px}
 .ad[data-promo="aranik"] .ad-photos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px;direction:ltr;flex:0 0 130px;height:65px;border-radius:3px;overflow:hidden;background:#dedfcd}
 .ad[data-promo="aranik"] .ad-photos img{display:block;width:100%;height:65px;object-fit:cover;object-position:center}
 .ad[data-promo="aranik"] .ad-photos img:last-child{object-position:60% 58%}
-.ad[data-promo="aranik"] .ad-copy{display:flex;flex-direction:column;align-items:flex-start;min-width:0}
+.ad[data-promo="aranik"] .ad-copy{display:flex;flex-direction:column;align-items:flex-start;min-width:0;overflow-wrap:anywhere}
 .ad[data-promo="aranik"] .ad-label{display:flex;align-items:center;gap:6px;line-height:1}
 .ad[data-promo="aranik"] .ad-label img{width:15px;height:20px;object-fit:contain}
 .ad[data-promo="aranik"] .adtag{width:auto;font-size:10px}
 .ad[data-promo="aranik"] b{border:0;padding:0;font-size:14px;line-height:1.18}
 .ad[data-promo="aranik"] .adbtn{font-size:12px;line-height:1.2;margin-block-start:3px}
 @media(max-width:800px){
-  .mobilead .ad[data-promo="aranik"]{margin-inline:auto;justify-content:flex-start;flex-wrap:nowrap;max-width:546px;padding:10px}
+  .mobilead .ad[data-promo="aranik"]{margin-inline:auto;justify-content:flex-start;flex-wrap:nowrap;inline-size:min(100%,546px);padding:10px}
   .ad[data-promo="aranik"] .ad-copy{flex:1 1 0}
 }
 @media(max-width:380px){
@@ -433,6 +433,7 @@ th,td{padding:12px 8px}
 /* Allow room above the navigation for the shared ARANIK banner. */
 @media(min-width:801px){
   .mast:has(.ad[data-promo="aranik"]){min-height:112px}
+  .mast .ad[data-promo="aranik"]{flex:0 0 min(420px,46%);inline-size:min(420px,46%);min-inline-size:0}
 }
 /* Visible, labelled advertising banners. Keep them distinct from price and editorial cards. */
 .inline-ad{margin-block:clamp(22px,3vw,38px);scroll-margin-top:24px}
