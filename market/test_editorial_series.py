@@ -3,15 +3,21 @@ from html import unescape
 from django.test import TestCase, override_settings
 from edition.localized import localized_url
 from edition.editorial_series import LANGUAGES, SERIES_SLUGS, SERIES_TEXT, SERIES_PICTURES, SERIES_REFS
-from edition.editorial_series_art import COVER_ART
+from edition.editorial_photos import EDITORIAL_PHOTOS
 
 @override_settings(PUBLIC_INDEXING=True)
 class EditorialSeriesTests(TestCase):
-    def test_ten_original_covers_with_all_locale_editions(self):
+    def test_ten_real_photographs_with_all_locale_editions(self):
         self.assertEqual(len(SERIES_SLUGS), 10)
         self.assertEqual(len(set(SERIES_SLUGS)), 10)
         self.assertEqual(len(set(SERIES_PICTURES.values())), 10)
-        self.assertEqual(len(set(COVER_ART.values())), 10)
+        self.assertEqual(len({photo['file'] for photo in EDITORIAL_PHOTOS.values()}), 10)
+        self.assertEqual(len({photo['page'] for photo in EDITORIAL_PHOTOS.values()}), 10)
+        for photo in EDITORIAL_PHOTOS.values():
+            response = self.client.get('/assets/' + photo['file'])
+            self.assertEqual(response.status_code, 200)
+            self.assertTrue(response['Content-Type'].startswith('image/'))
+            response.close()
         sitemap = self.client.get('/sitemap.xml').content.decode()
         for lang in LANGUAGES:
             archive = self.client.get(localized_url(lang, '/articles/')).content.decode()
@@ -23,7 +29,14 @@ class EditorialSeriesTests(TestCase):
                     response = self.client.get(article)
                     self.assertEqual(response.status_code, 200)
                     html = response.content.decode()
-                    self.assertIn(f'buyer-illustration {SERIES_PICTURES[slug]}', html)
+                    key = SERIES_PICTURES[slug]
+                    photo = EDITORIAL_PHOTOS[key]
+                    self.assertIn(f'editorial-photo {key}', html)
+                    self.assertIn(f'src="/assets/{photo["file"]}"', html)
+                    self.assertIn(photo['labels'][lang], unescape(html))
+                    self.assertIn(photo['page'], unescape(html))
+                    self.assertIn(photo['license_url'], unescape(html))
+                    self.assertNotIn('buyer-illustration '+key, html)
                     self.assertIn(SERIES_TEXT[lang][slug]['title'], unescape(html))
                     self.assertGreaterEqual(len(re.findall(r'hreflang=', html)), len(LANGUAGES))
                     self.assertTrue(any(url in unescape(html) for key, (_, _, _, url) in SERIES_REFS.items()

@@ -573,3 +573,8 @@ th,td{padding:12px 8px}
 .price-buyer-guides h2{font-size:16px;margin:0 0 6px;line-height:1.3}
 .price-buyer-guides ul{margin:0;padding-inline-start:1.15em;display:flex;gap:4px 26px;flex-wrap:wrap}
 .price-buyer-guides li{font-size:14px}
+
+/* Real editorial photographs, served from the same site as the article. */
+.editorial-photo{background:#e8e8dd;overflow:hidden}
+.editorial-photo>img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
+figcaption a{text-underline-offset:2px}

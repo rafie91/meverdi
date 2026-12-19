@@ -9,6 +9,7 @@ from django.http import HttpResponse
 from .build import base, pages, stories, index, date, session
 from . import localized_editorial as ed
 from .buyer_guides import BUYER_GUIDE_UI, BUYER_GUIDE_SOURCES
+from .editorial_photos import EDITORIAL_PHOTOS, PHOTO_CAPTIONS
 
 UI = json.loads((base/'layout_ui.json').read_text())
 DATE_TEXT = {
@@ -130,6 +131,8 @@ def render_shared(request, lang, page, extra_publications):
     from .harvest import HARVEST_COPY
     translations={**ed.TRADE[lang],**UI[lang],**common,'Growing regions':HARVEST_COPY[lang]['Growing regions']}
     translations.update(BUYER_GUIDE_UI.get(lang, {}))
+    translations.update({photo['labels']['en']: photo['labels'][lang] for photo in EDITORIAL_PHOTOS.values()})
+    translations['Reference photo'] = PHOTO_CAPTIONS[lang]
     if lang in ('ar', 'ru', 'zh', 'it'):
         illustration = {
             'ar': 'رسم توضيحي من MEVERDI', 'ru': 'Иллюстрация редакции MEVERDI',

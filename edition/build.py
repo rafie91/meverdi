@@ -6,7 +6,7 @@ import json,html,csv,datetime,re,unicodedata
 from .content import NEWS,ARTICLES
 from .buyer_guides import BUYER_GUIDE_ART, BUYER_GUIDE_SOURCES
 from .editorial_series import SERIES_SLUGS, SERIES_TOPICS, SERIES_REFS
-from .editorial_series_art import COVER_ART
+from .editorial_photos import EDITORIAL_PHOTOS
 from . import features
 from .figures import regions,session,shipments,forms,crop,products
 from .events import calendar_markup, TITLE as EVENTS_TITLE, INTRO as EVENTS_INTRO
@@ -26,12 +26,24 @@ def path(s):return '/'+s['kind']+'/'+s['slug']+'/'
 def ic(name):
     paths={'search':'<circle cx="10.3" cy="10.3" r="7.4"/><path d="m16 16 5 5"/>','close':'<path d="m5 5 14 14M5 19 19 5"/>','world':'<circle cx="12" cy="12" r="9.6"/><ellipse cx="12" cy="12" rx="4.5" ry="9.6"/><path d="M2 12h20M4 6.5q8 3 16 0M4 17.5q8-3 16 0"/>','data':'<path d="M3 3v17h18M6 16l5-6 4 3 6-8"/>','menu':'<path d="M3 5h18M3 12h18M3 19h18"/>','mail':'<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m3 6 9 7 9-7"/>','copy':'<rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/>'}
     return '<svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+paths[name]+'</svg>'
-def pic(n):
-    art = COVER_ART.get(n) or BUYER_GUIDE_ART.get(n)
+def pic(n, *, article=False):
+    if n in EDITORIAL_PHOTOS:
+        photo=EDITORIAL_PHOTOS[n]
+        alt=photo['labels']['en'] if article else ''
+        loading='fetchpriority="high"' if article else 'loading="lazy"'
+        return (f'<span class="photo editorial-photo {n}">'
+                f'<img src="/assets/{esc(photo["file"])}" width="{photo["width"]}" height="{photo["height"]}" '
+                f'alt="{esc(alt)}" {loading} decoding="async"></span>')
+    art = BUYER_GUIDE_ART.get(n)
     if art:
         return (f'<span class="photo buyer-illustration {n}" aria-hidden="true">'
                 f'<svg viewBox="0 0 600 300" width="600" height="300" preserveAspectRatio="xMidYMid slice">{art}</svg></span>')
     return f'<span class="photo {n}" aria-hidden="true"><i></i></span>'
+def photo_caption(n):
+    photo=EDITORIAL_PHOTOS[n]
+    return (f'<span>Reference photo</span> · <a href="{esc(photo["page"])}" rel="noopener">{esc(photo["artist"])}</a>'
+            f' · <a href="{esc(photo["license_url"])}" rel="noopener">{esc(photo["license"])}</a>')
+
 def src(k,short=False):
     a,b,c,url=refs[k]
     return f'<a class="cite" rel="noopener noreferrer" target="_blank" href="{esc(url)}">{esc(a)}'+('' if short else f' · {esc(b)} · {esc(c)}')+'</a>'
@@ -188,7 +200,7 @@ def make(url,heading,sub,body,section=None,labels='',kind='Section'):
 <title>{esc(heading)} | MEVERDI</title><meta name="description" content="{esc(sub)}">
 <!--page-headers--><meta name="theme-color" content="#123e32">
 <link rel="icon" href="/assets/mark.svg" type="image/svg+xml"><link rel="preload" href="/assets/Headline.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/press.css?v=buyer-guides"><script type="application/ld+json">{json.dumps(data).replace('<',chr(92)+'u003c')}</script>
+<link rel="stylesheet" href="/assets/press.css?v=editorial-photos"><script type="application/ld+json">{json.dumps(data).replace('<',chr(92)+'u003c')}</script>
 <script defer src="/assets/index.js?v=editorial-series-v1"></script><script defer src="/assets/press.js?v=market-rotation-10m"></script></head><body>
 {mast(section)}<main id="main" class="wrap{' home-edition' if url=='/' else ''}">{body}</main>{tail()}</body></html>"""
     if url in pages: raise ValueError('Duplicate edition route '+url)
@@ -304,11 +316,13 @@ def story_page(s):
         name,loc,_,metric,period,*_=area
         market=f'<a class="marketfact" href="/markets/{slug(name)}/"><span class="kicker">{name}</span><strong>{metric}</strong><span>{esc(period)}</span><span class="textlink">View {name} market data</span></a>'
     caption='MEVERDI editorial illustration' if s['slug'] in BUYER_GUIDE_SOURCES or s['slug'] in SERIES_SLUGS else 'Illustration generated for MEVERDI'
+    if s['photo'] in EDITORIAL_PHOTOS:
+        caption=photo_caption(s['photo'])
     block=f"""<div class="storypage"><article>
     <div class="crumb"><a href="/{s['kind']}/">{s['kind'].title()}</a> / {regionlink(s['region'])} / {esc(s['topic'])}</div>
     <h1>{esc(s['title'])}</h1><p class="deck">{esc(s['deck'])}</p>
     <div class="byline"><span>MEVERDI &nbsp; · &nbsp; {s['date_kind']} &nbsp; {date(s['date'])}</span><button class="copy">{ic('copy')} Copy link</button></div>
-    <figure>{pic(s['photo'])}<figcaption>{caption}</figcaption></figure>
+    <figure>{pic(s['photo'],article=True)}<figcaption>{caption}</figcaption></figure>
     <div class="prose">{body}</div>
     <div class="footnotes"><h2>Sources</h2>{cited(s["refs"])}</div></article>
     <aside>{section("Related reading")}{briefList(related)}{market}<a class="textlink" href="/trade/">Explore trade data</a></aside></div>"""
