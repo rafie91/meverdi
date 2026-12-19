@@ -5,7 +5,7 @@ from edition.buyer_guides import BUYER_GUIDE_TEXT
 
 
 class BuyerGuidesAndTradeTests(TestCase):
-    def test_buying_guides_have_locale_routes_and_unique_illustrations(self):
+    def test_buying_guides_have_locale_routes_and_distinct_covers(self):
         for lang in ('en','de','tr','fa'):
             with self.subTest(lang=lang):
                 prices = self.client.get(localized_url(lang, '/prices/')).content.decode()
@@ -17,7 +17,7 @@ class BuyerGuidesAndTradeTests(TestCase):
                     self.assertIn(f'href="{href}"', archive)
                     item = self.client.get(href)
                     self.assertContains(item, entry['title'])
-                    self.assertContains(item, 'buyer-illustration '+('yield-guide' if slug.startswith('shell-') else 'receipt-guide'))
+                    self.assertContains(item, 'editorial-photo yield-guide' if slug.startswith('shell-') else 'buyer-illustration receipt-guide')
         russian = self.client.get('/ru/prices/').content.decode()
         self.assertNotIn('id="price-buyer-title"', russian)
 
