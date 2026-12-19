@@ -15,7 +15,7 @@ class HomepageRankingsTests(TestCase):
                                  ['498,950','383,000','316,142','83,796','78,986'])
                 self.assertIn(f'{localized_url(lang, "/markets/")}#harvest-china', production)
                 imports=page.split('id="home-pistachio-imports">',1)[1].split('</section>',1)[0]
-                self.assertEqual(re.findall(r'href="/markets/([a-z-]+)/"', imports),
+                self.assertEqual(re.findall(r'href="/(?:[a-z]{2}/)?markets/([a-z-]+)/"', imports),
                                  ['italy','turkiye'])
                 self.assertEqual(re.findall(r'<td>([0-9,]+) t</td>', imports),
                                  ['62,054','47,460','41,822','38,894','35,226'])

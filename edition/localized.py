@@ -6,6 +6,7 @@ from django.utils.html import escape
 from django.views.decorators.http import require_safe
 from .build import base, latest_price_sections
 from . import localized_editorial as editorial
+from .market_landing_copy import LOCALED
 
 KEYS = """name home prices news articles trade markets products sources method language english home_title home_intro prices_intro_title prices_intro iran turkey spain greece product form size toman usd low high mean weight trades market eur open closed dried iran_note fx_note tr_note es_note gr_note viewprice explore english_note""".split()
 LOCALES = {code: dict(zip(KEYS, terms.split('|'), strict=True)) for code, terms in json.loads((base / 'locales.json').read_text()).items()}
@@ -49,14 +50,14 @@ PRICE_LABELS = {
     'de': ('Art, Markt oder Klasse', 'Letzter Preis / kg', 'Toman', 'Angegeben ist der gemeldete Durchschnitt je Kategorie.'),
 }
 
-def price_tables(lang, t):
-    basis, price, toman, mean_note = PRICE_LABELS[lang]
+def price_tables(lang, t, *, keys=None):
+    basis, price, toman, _ = PRICE_LABELS[lang]
     return latest_price_sections({
         'headings': (t['product'], basis, price),
         'titles': tuple(t[k] for k in ('turkey', 'spain', 'greece', 'iran')),
-        'notes': (t['tr_note'] + ' ' + mean_note, t['es_note'], t['gr_note'], t['iran_note']),
+        'notes': (LOCALED[lang]['nizip_note'], t['es_note'], t['gr_note'], t['iran_note']),
         'toman': toman, 'fx': t['fx_note'], 'dried': t['dried'], 'open': t['open'], 'closed': t['closed'],
-    }, VARIETIES.get(lang), TR_PRODUCTS[lang])
+    }, VARIETIES.get(lang), TR_PRODUCTS[lang], keys=keys)
 
 @require_safe
 def localized_page(request, lang, page):

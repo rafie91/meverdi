@@ -7,6 +7,7 @@ from .content import NEWS,ARTICLES
 from .buyer_guides import BUYER_GUIDE_ART, BUYER_GUIDE_SOURCES
 from .editorial_series import SERIES_SLUGS, SERIES_TOPICS, SERIES_REFS
 from .editorial_photos import EDITORIAL_PHOTOS
+from .market_landing_copy import EN as MARKET_COPY, PRICE_PATHS, BRONTE_SOURCES
 from . import features
 from .figures import regions,session,shipments,forms,crop,products
 from .events import calendar_markup, TITLE as EVENTS_TITLE, INTRO as EVENTS_INTRO
@@ -143,7 +144,7 @@ def market_rotation():
         grade = ('Dried unripe pistachios' if form == 'Kaldar' else variety, form, size)
         iran.append(('/prices/#iran', dollars, latest_date, 'Announced rate', grade, ''))
     turkey = [('/prices/#nizip', f'${market_usd(mean,"TRY",ECB_MARKET_FIXING["nizip"]):,.2f}',
-               '2026-12-18', 'Registered trade', (product, kind), '')
+               nizip_observation_date(), 'Registered trade', (product, kind), '')
               for product,kind,_,_,mean,_,_ in session]
     # Preserve the featured Boz HMS rate for browsers without JavaScript.
     turkey.insert(0,turkey.pop(next(i for i, row in enumerate(turkey) if row[4] == ('Boz kernel · grade 1','HMS'))))
@@ -202,7 +203,7 @@ def make(url,heading,sub,body,section=None,labels='',kind='Section'):
 <!--page-headers--><meta name="theme-color" content="#123e32">
 <link rel="icon" href="/assets/mark.svg" type="image/svg+xml"><link rel="preload" href="/assets/Headline.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/press.css?v=newsletter"><script type="application/ld+json">{json.dumps(data).replace('<',chr(92)+'u003c')}</script>
-<script defer src="/assets/index.js?v=editorial-series-v1"></script><script defer src="/assets/press.js?v=market-rotation-10m"></script></head><body>
+<script defer src="/assets/index.js?v=market-landing-v1"></script><script defer src="/assets/press.js?v=market-rotation-10m"></script></head><body>
 {mast(section)}<main id="main" class="wrap{' home-edition' if url=='/' else ''}">{body}</main>{tail(url=='/')}</body></html>"""
     if url in pages: raise ValueError('Duplicate edition route '+url)
     pages[url]=template
@@ -494,6 +495,21 @@ def harvest_stats(name):
         out += f'<div><dt>{label}</dt><dd>{value}</dd></div>'
     return out + '</dl>'
 
+def italy_bronte_panel():
+    c = MARKET_COPY
+    links = '<ul class="citations">' + ''.join(
+        f'<li><a class="cite" href="{esc(url)}" rel="noopener noreferrer">{esc(c[key])}</a></li>'
+        for key, url in BRONTE_SOURCES.items()
+    ) + '</ul>'
+    body = ''.join(
+        f'<h3>{esc(c[key + "_title"])}</h3><p>{esc(c[key + "_text"])}</p>'
+        for key in ('sicily', 'market')
+    )
+    return block('bronte', esc(c['bronte_title']), esc(c['bronte_text']), body + links
+                 + toolsbar([(esc(c['italy_quotes']), '/prices/#it'),
+                             (esc(c['italy_news']), '/news/sicily-origin/')]))
+
+
 def markets():
     out=title(str(YEAR),'Growing regions',esc(HARVEST_INTRO))
     cards = [(name, area, True) for name, _, area, *_ in regions] + [
@@ -523,7 +539,10 @@ def markets():
               f'<span class="kicker">{esc(area)}</span><h2>{esc(name)}</h2>{harvest_stats(name)}</{tag}>')
     for name,loc,area,metric,period,r,paragraph,r2,related in regions:
         key=slug(name)
-        country=title(f'<a href="/markets/">Growing regions</a> &nbsp; / &nbsp; {area}',name,esc(loc))
+        heading, summary = (MARKET_COPY['italy_title'], MARKET_COPY['italy_deck']) if key=='italy' else (name, loc)
+        country=title(f'<a href="/markets/">Growing regions</a> &nbsp; / &nbsp; <span>{esc(area)}</span>',esc(heading),esc(summary))
+        if key=='italy':
+            country+=italy_bronte_panel()
         country+=f'<div class="report"><div><strong>{metric}</strong><span>{esc(period)}</span></div><p>{esc(paragraph)}</p></div>'+dataNote(' '.join(dict.fromkeys([r,r2])))
         rows=[];ks=[]
         for label,k in [('Imports','im'),('Exports','ex')]:
@@ -545,7 +564,7 @@ def markets():
         country+=toolsbar(actions)
         relateds=[stories[related]]+[s for s in news+ARTICLES if s['region']==name and s['slug']!=related]
         country+='<section class="sectiongap">'+section('Related coverage')+''.join(card(s,'liststory',True) for s in relateds)+'</section>'
-        make('/markets/'+key+'/',name,loc,country,labels=aliases.get(name,'')+' '+area,kind='Growing region')
+        make('/markets/'+key+'/',heading,summary,country,labels=aliases.get(name,'')+' '+area,kind='Growing region')
     out+='</div><p data-empty hidden>No matching country. Try another region or continent.</p></section>'
     make('/markets/','Growing regions',HARVEST_INTRO,out,labels='FAOSTAT harvested area hectares production tonnes orchards pistachio')
 
@@ -562,7 +581,7 @@ EN_PRICE_COPY = {
     'headings': ('Product', 'Type, market or grade', 'Latest price per kg'),
     'titles': ('Türkiye · Nizip', 'Spain · Reus and Albacete', 'Greece · Thessaly', 'Iran · Announced purchase rates'),
     'notes': (
-        '18 December 2026 · Registered exchange trades. The table shows the reported mean for each sale category (HMS or HTS).',
+        MARKET_COPY['nizip_note'],
         'Week ending 6 December 2026 · Spanish agriculture ministry quotations. No traded volume was reported.',
         '4 December 2026 · Reported agreement of a growers’ cooperative, not a Greek market average.',
         '30-day payment terms. The final purchase price may vary by up to 5% in either direction with lot quality.',
@@ -607,7 +626,16 @@ def ecb_fx_note(fixing_date, include_try=False):
     return (f'<p class="details">{usd_link} · '
             f'<time datetime="{fixing_date}"><bdi>{fixing_date}</bdi></time> · <bdi>{fx}</bdi></p>')
 
-def latest_price_sections(copy=None, varieties=None, nizip_products=None):
+def nizip_observation_date():
+    """Use the dated bulletin's period, not the date of the FX rate."""
+    label = refs['niz'][2]
+    try:
+        return datetime.date.fromisoformat(label).isoformat()
+    except ValueError:
+        return datetime.datetime.strptime(label, '%d %b %Y').date().isoformat()
+
+
+def latest_price_sections(copy=None, varieties=None, nizip_products=None, *, keys=None):
     """Render one latest rate per grade/basis using the same table in every locale."""
     copy = EN_PRICE_COPY if copy is None else copy
     varieties = varieties or {}
@@ -635,11 +663,17 @@ def latest_price_sections(copy=None, varieties=None, nizip_products=None):
     )):
         heading = esc(copy['titles'][i])
         note = esc(copy['notes'][i])
-        if key == 'iran':
-            note = f'<time datetime="{latest_date}"><bdi>{latest_date}</bdi></time> · ' + note
+        if keys is not None and key not in keys:
+            continue
+        if key in ('iran', 'nizip'):
+            observed = latest_date if key == 'iran' else nizip_observation_date()
+            note = f'<time datetime="{observed}"><bdi>{observed}</bdi></time> · ' + note
         local_fx = fx_text if key == 'iran' else ecb_fx_note(ECB_MARKET_FIXING[key], include_try=key == 'nizip')
+        details = ''
+        if keys is None and key in PRICE_PATHS:
+            details = f'<p class="details"><a class="textlink" href="{PRICE_PATHS[key]}">{esc(MARKET_COPY[key + "_link"])}</a></p>'
         sections.append(block(key, heading, note,
-                              table([esc(h) for h in copy['headings']], rows, copy['titles'][i]) + local_fx, source))
+                              table([esc(h) for h in copy['headings']], rows, copy['titles'][i]) + local_fx + details, source))
     return ''.join(sections)
 
 # Daily published range from Shuangfu's own market bulletin (开心果, 公斤).
@@ -667,6 +701,20 @@ def ecb_reference(currency):
     ccy=esc(currency)
     return ('<a class="textlink" href="https://www.ecb.europa.eu/stats/policy_and_exchange_rates/'
             f'euro_reference_exchange_rates/html/eurofxref-graph-{ccy.lower()}.en.html">ECB · EUR/{ccy}</a>')
+
+def price_landing_pages():
+    for key, url in PRICE_PATHS.items():
+        c = MARKET_COPY
+        heading, desc = c[key+'_title'], c[key+'_deck']
+        out = title('Market watch', esc(heading), esc(desc))
+        guide = (c['iran_method'], '/articles/iran-announced-rates/') if key == 'iran' else (
+            c['nizip_report'], '/news/nizip-kernels/')
+        out += toolsbar([(esc(c['all_prices']), '/prices/'), (esc(guide[0]), guide[1])])
+        out += latest_price_sections(keys=(key,))
+        out += f'<p class="details">{esc(c[key+"_guide"])}</p>'
+        labels = 'Iran Iranian pistachio domestic toman kilo Fandoghi Akbari Ahmad Aghaei' if key == 'iran' else 'Türkiye Turkey Nizip Antep fıstığı TRY kg Boz kavlak HMS HTS'
+        make(url, heading, desc, out, section='prices', labels=labels)
+
 
 def prices_page():
     out=title('Market watch','Pistachio prices','Latest published rates by market. Each list shows its observation date, currency and price basis.')
@@ -728,6 +776,7 @@ def compile_edition():
     make('/events/', EVENTS_TITLE, EVENTS_INTRO, calendar_markup(title, line_filter), labels='pistachio exhibitions fairs food trade calendar 2027')
     trade_page()
     prices_page()
+    price_landing_pages()
     product_page()
     sources_page()
     generated_assets['index.js']=('window.edition='+json.dumps(index,ensure_ascii=False)+';\n').encode('utf-8')

@@ -132,6 +132,10 @@ def render_shared(request, lang, page, extra_publications):
     from .harvest import HARVEST_COPY
     translations={**ed.TRADE[lang],**UI[lang],**common,'Growing regions':HARVEST_COPY[lang]['Growing regions']}
     translations.update(BUYER_GUIDE_UI.get(lang, {}))
+    from .market_landing_copy import EN, LOCALED, ITALY_LOCALED, ITALY_PATH, PRICE_KEYS_BY_PATH
+    translations.update({EN[key]: value for key, value in LOCALED[lang].items()})
+    if page == ITALY_PATH:
+        translations.update(ITALY_LOCALED[lang])
     translations.update({photo['labels']['en']: photo['labels'][lang] for photo in EDITORIAL_PHOTOS.values()})
     translations['Reference photo'] = PHOTO_CAPTIONS[lang]
     if lang in ('ar', 'ru', 'zh', 'it'):
@@ -207,9 +211,10 @@ def render_shared(request, lang, page, extra_publications):
         localized_link=f'<p class="details">{html.escape(ed.UI[lang][2])} · <a href="{page}" data-original hreflang="en">{html.escape(ed.UI[lang][3])}</a></p>'
         body,n=re.subn(r'<div class="prose">.*?</div>',lambda m:localized_link+'<div class="prose">'+translated+'</div>',body,count=1, flags=re.S)
         assert n==1,page
-    if page=='/prices/':
-        localized=price_tables(lang,t)
-        for id in ('nizip','spain','greece','iran'):
+    if page == '/prices/' or page in PRICE_KEYS_BY_PATH:
+        keys = None if page == '/prices/' else (PRICE_KEYS_BY_PATH[page],)
+        localized=price_tables(lang,t,keys=keys)
+        for id in keys or ('nizip','spain','greece','iran'):
             pattern=rf'<section class="datablock" id="{id}">.*?</section>'
             source=re.search(pattern,localized,re.S)
             assert source is not None,id
