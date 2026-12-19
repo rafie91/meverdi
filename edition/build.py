@@ -52,7 +52,15 @@ def navlinks(active):
 def regionlink(name):
     return f'<a href="/markets/{slug(name)}/">{name}</a>' if any(r[0]==name for r in regions) else esc(name)
 brand='<a href="/" class="brand" aria-label="MEVERDI home"><img width="39" height="44" src="/assets/mark.svg" alt="">MEVERDI</a>'
-ad='<a class="ad" href="https://aranikco.com/products/" rel="sponsored" data-promo="aranik"><span class="adtag">Advertisement</span><b>ARANIK · Pistachio kernels, paste &amp; cream</b><span class="adbtn">View ARANIK products</span></a>'
+ad=('<a class="ad" href="https://aranikco.com/products/" rel="sponsored" data-promo="aranik">'
+    '<span class="ad-photos" aria-hidden="true">'
+    '<img src="/assets/aranik-kernel.webp" width="192" height="192" loading="lazy" decoding="async" alt="">'
+    '<img src="/assets/aranik-paste.webp" width="192" height="192" loading="lazy" decoding="async" alt=""></span>'
+    '<span class="ad-copy"><span class="ad-label">'
+    '<img src="/assets/aranik-mark.webp" width="72" height="96" decoding="async" alt="">'
+    '<span class="adtag">Advertisement</span></span>'
+    '<b>ARANIK · Pistachio kernels, paste &amp; cream</b>'
+    '<span class="adbtn">View ARANIK products</span></span></a>')
 def mast(active):
     return f"""<a class="skip" href="#main">Skip to content</a>
     <header class="header">
@@ -80,7 +88,7 @@ def make(url,heading,sub,body,section=None,labels='',kind='Section'):
 <title>{esc(heading)} | MEVERDI</title><meta name="description" content="{esc(sub)}">
 <!--page-headers--><meta name="theme-color" content="#123e32">
 <link rel="icon" href="/assets/mark.svg" type="image/svg+xml"><link rel="preload" href="/assets/Headline.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/press.css?v=market-usd"><script type="application/ld+json">{json.dumps(data).replace('<',chr(92)+'u003c')}</script>
+<link rel="stylesheet" href="/assets/press.css?v=aranik-banner"><script type="application/ld+json">{json.dumps(data).replace('<',chr(92)+'u003c')}</script>
 <script defer src="/assets/index.js"></script><script defer src="/assets/press.js"></script></head><body>
 {mast(section)}{tape() if url=='/' else ''}<main id="main" class="wrap">{body}</main>{tail()}</body></html>"""
     if url in pages: raise ValueError('Duplicate edition route '+url)

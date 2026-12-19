@@ -22,6 +22,9 @@ files = {
     'produce.webp': 'image/webp',
     'press.js': 'text/javascript; charset=utf-8',
     'press.css': 'text/css; charset=utf-8',
+    'aranik-kernel.webp': 'image/webp',
+    'aranik-paste.webp': 'image/webp',
+    'aranik-mark.webp': 'image/webp',
 }
 assets = {n: ((base / 'assets' / n).read_bytes(), t) for n, t in files.items()}
 assets['index.js'] = (generated_assets['index.js'], 'text/javascript; charset=utf-8')
