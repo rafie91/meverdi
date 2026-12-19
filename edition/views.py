@@ -8,6 +8,7 @@ from django.views.decorators.cache import cache_control
 from market import views as market
 from .build import base, pages, generated_assets, briefList, news, path
 from .localized import localized_page, language_picker, alternates
+from .editorial_photos import EDITORIAL_PHOTOS
 
 # Explicit list of public assets. Never resolve a file name supplied by a visitor.
 files = {
@@ -26,6 +27,7 @@ files = {
     'aranik-paste.webp': 'image/webp',
     'aranik-mark.webp': 'image/webp',
 }
+files.update({photo['file']: 'image/webp' for photo in EDITORIAL_PHOTOS.values()})
 assets = {n: ((base / 'assets' / n).read_bytes(), t) for n, t in files.items()}
 assets['index.js'] = (generated_assets['index.js'], 'text/javascript; charset=utf-8')
 csv_name = 'MEVERDI-pistachio-trade.csv'
