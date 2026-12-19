@@ -100,4 +100,32 @@ if(calculator){
   calculator.addEventListener('input',convert);
   convert();
 }
+const marketCards = Array.from(document.querySelectorAll('.market-cards > a[data-market]'))
+  .map(link => {
+    const template = document.querySelector('template[data-market-options="' + link.dataset.market + '"]');
+    return {link, options: template ? Array.from(template.content.children) : [], active: -1};
+  }).filter(card => card.options.length > 1);
+if (marketCards.length) {
+  const period = 10 * 60 * 1000;
+  let timer;
+  function rotateMarketCards() {
+    clearTimeout(timer);
+    const now = Date.now(), slot = Math.floor(now / period);
+    for (const card of marketCards) {
+      const i = slot % card.options.length;
+      if (card.active === i || document.activeElement === card.link) continue;
+      const next = card.options[i].cloneNode(true);
+      card.link.setAttribute('href', next.getAttribute('href'));
+      card.link.replaceChildren(...next.childNodes);
+      card.active = i;
+    }
+    timer = setTimeout(rotateMarketCards, Math.max(1, (slot + 1) * period - Date.now()));
+  }
+  for (const card of marketCards) card.link.addEventListener('blur', rotateMarketCards);
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) rotateMarketCards();
+  });
+  window.addEventListener('pageshow', rotateMarketCards);
+  rotateMarketCards();
+}
 })();

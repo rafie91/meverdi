@@ -16,3 +16,27 @@ class MarketWatchTests(TestCase):
                     self.assertIn(datum, part)
                 self.assertIn('ams_2293_01701.pdf',part)
                 self.assertIn('ismeamercati.it/ortofrutta/frutta-in-guscio',part)
+
+    def test_rotation_has_distinct_quotes_and_preserves_localized_links(self):
+        import re
+        for lang in ('en', *LOCALES):
+            with self.subTest(lang=lang):
+                body = self.client.get(localized_url(lang, '/')).content.decode()
+                for code in ('ir', 'tr', 'us', 'it'):
+                    deck = re.search(rf'<template data-market-options="{code}">(.*?)</template>', body).group(1)
+                    values = re.findall(r'<b><bdi>([^<]+)</bdi>', deck)
+                    self.assertGreater(len(values), 1)
+                    self.assertEqual(len(set(values)), len(values))
+                self.assertIn(localized_url(lang, '/prices/')+'#iran', body)
+
+    def test_price_list_has_all_six_markets(self):
+        for lang in ('en', *LOCALES):
+            with self.subTest(lang=lang):
+                body = self.client.get(localized_url(lang, '/prices/')).content.decode()
+                for key in ('iran', 'nizip', 'spain', 'greece', 'us', 'it'):
+                    self.assertIn(f'<section class="datablock" id="{key}">', body)
+                    self.assertIn(f'href="#{key}"', body)
+                for rate in ('$20.67', '$17.14', '$32.13'):
+                    self.assertIn(rate, body)
+                for ref in ('ams_2288_01705.pdf', 'O.17.12.2026.pdf'):
+                    self.assertIn(ref, body)

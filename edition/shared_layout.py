@@ -38,6 +38,17 @@ ARANIK_AD = {
 }
 
 
+MARKET_ROTATION_KEYS = ["Published prices rotate every 10 minutes. This is not a live price feed.","Boston wholesale · USDA","California · 1-lb packs","Rome wholesale · CAR","California · 18–20","California · Shelled","Market and date","Latest price per kg"]
+MARKET_ROTATION_COPY = {
+    "fa": ["نرخ‌های منتشرشده هر ۱۰ دقیقه عوض می‌شوند؛ این نرخ زنده نیست.","عمده‌فروشی بوستون · USDA","کالیفرنیا · بسته‌های یک پوندی","عمده‌فروشی رم · CAR","کالیفرنیا · سایز ۱۸–۲۰","کالیفرنیا · مغز پسته","بازار و تاریخ","آخرین نرخ / کیلوگرم"],
+    "tr": ["Yayımlanmış fiyatlar 10 dakikada bir değişir; canlı fiyat akışı değildir.","Boston toptan · USDA","Kaliforniya · 1 lb paketler","Roma toptan · CAR","Kaliforniya · 18–20","Kaliforniya · Kabuksuz","Pazar ve tarih","Son fiyat / kg"],
+    "ar": ["تُعرض أسعار منشورة مختلفة كل ١٠ دقائق؛ لا تُحدَّث الأسعار لحظيًا.","جملة بوسطن · USDA","كاليفورنيا · عبوات رطل واحد","جملة روما · CAR","كاليفورنيا · ١٨–٢٠","كاليفورنيا · فستق مقشّر","السوق والتاريخ","أحدث سعر / كغ"],
+    "ru": ["Опубликованные цены меняются каждые 10 минут. Это не цены в реальном времени.","Опт в Бостоне · USDA","Калифорния · упаковки 1 фунт","Опт в Риме · CAR","Калифорния · 18–20","Калифорния · очищенные","Рынок и дата","Последняя цена / кг"],
+    "zh": ["每 10 分钟轮播已发布报价，并非实时报价。","波士顿批发 · USDA","加州 · 1 磅包装","罗马批发 · CAR","加州 · 18–20","加州 · 去壳","市场与日期","每千克最新报价"],
+    "it": ["Le quotazioni pubblicate ruotano ogni 10 minuti. Non sono prezzi in tempo reale.","Ingrosso Boston · USDA","California · Confezioni da 1 lb","Ingrosso Roma · CAR","California · 18–20","California · Sgusciati","Mercato e data","Ultimo prezzo / kg"],
+    "de": ["Veröffentlichte Preise wechseln alle 10 Minuten. Es sind keine Echtzeitpreise.","Großhandel Boston · USDA","Kalifornien · 1-lb-Packungen","Großhandel Rom · CAR","Kalifornien · 18–20","Kalifornien · geschält","Markt und Datum","Letzter Preis / kg"],
+}
+
 class PageTranslator(HTMLParser):
     SENSITIVE_TEXT=('script','style')
     def __init__(self, mapping, link):
@@ -86,7 +97,7 @@ class PageTranslator(HTMLParser):
     def close(self): super().close(); self.flush()
 
 def render_shared(request, lang, page, extra_publications):
-    from .localized import LOCALES, LABELS, LANG_TAG, localized_url, language_picker, alternates, price_tables
+    from .localized import LOCALES, LABELS, LANG_TAG, localized_url, language_picker, alternates, price_tables, VARIETIES, TR_PRODUCTS
     t=LOCALES[lang]
     extra=EXTRA[lang]
     common={
@@ -106,6 +117,12 @@ def render_shared(request, lang, page, extra_publications):
     }
     from .harvest import HARVEST_COPY
     translations={**ed.TRADE[lang],**UI[lang],**common,'Growing regions':HARVEST_COPY[lang]['Growing regions']}
+    if page in ('/', '/prices/'):
+        translations.update(zip(MARKET_ROTATION_KEYS, MARKET_ROTATION_COPY[lang], strict=True))
+    if page == '/':
+        translations.update(VARIETIES.get(lang, {}))
+        translations.update(zip((row[0] for row in session), TR_PRODUCTS[lang], strict=True))
+        translations.update({'Open shell': t['open'], 'Closed shell': t['closed'], 'Dried unripe pistachios': t['dried']})
     from .events import COPY as EVENT_COPY
     translations['2027 exhibitions']=EVENT_COPY[lang]['2027 exhibitions']
     if page == '/events/':

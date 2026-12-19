@@ -1,6 +1,7 @@
 from pathlib import Path
 from io import StringIO
 from decimal import Decimal
+from random import Random
 import json,html,csv,datetime,re,unicodedata
 from .content import NEWS,ARTICLES
 from . import features
@@ -70,31 +71,92 @@ def mast(active):
     <div class="wrap mast">{brand}<span class="tagline">Pistachio news<br>&amp; market data</span>{ad}<div class="mobiletools"><button class="openq" aria-label="Search">{ic('search')}</button><button id="toggle" aria-label="Menu" aria-expanded="false" aria-controls="nav">{ic('menu')}</button></div></div>
     <!--language-picker--><div class="navline"><div class="wrap navrow"><nav id="nav" aria-label="Sections">{navlinks(active)}</nav><button class="openq" aria-label="Search MEVERDI">{ic('search')} Search</button></div></div>
     </header>"""
-# A single, dated observation per source, not a replicated or automated feed.
-# Catania conversion uses the ECB USD/EUR reference rate on the observation date:
-# https://www.ecb.europa.eu/stats/exchange/eurofxref/shared/pdf/2026/12/20261217.pdf
-US_CHICAGO_REPORT = 'https://mymarketnews.ams.usda.gov/filerepo/sites/default/files/2293/2026-12-18/1373045/ams_2293_01701.pdf'
+# Selected dated observations, not a replicated or real-time price feed.
+_USDA = 'https://mymarketnews.ams.usda.gov/filerepo/sites/default/files/'
 IT_CATANIA_REPORT = 'https://www.ismeamercati.it/ortofrutta/frutta-in-guscio'
-US_CHICAGO_USD_KG = Decimal('143.75') / (Decimal('25') * Decimal('0.45359237'))
-IT_CATANIA_USD_KG = Decimal('14.00') * Decimal('1.0711')
+IT_ROME_REPORT = 'https://agroalimroma.it/wp-content/uploads/2026/12/O.17.12.2026.pdf#page=5'
+IT_FX_REPORT = 'https://www.ecb.europa.eu/stats/exchange/eurofxref/shared/pdf/2026/12/20261217.pdf'
+
+def western_quotes():
+    # Tuple: source, USD/kg, observation date, market/basis, grade, original unit/price.
+    date_us, date_it = '2026-12-18', '2026-12-17'
+    lb = Decimal('0.45359237')
+    eur = Decimal('1.0711')
+    return {
+        'us': [
+            (_USDA + '2293/2026-12-18/1373045/ams_2293_01701.pdf',
+             f'${Decimal("143.75")/(25*lb):.2f}', date_us, 'Chicago wholesale · USDA',
+             ('Roasted & salted · California',), '$143.75 / 25 lb'),
+            (_USDA + '2288/2026-12-18/1373031/ams_2288_01705.pdf',
+             f'${Decimal("225.00")/(24*lb):.2f}', date_us, 'Boston wholesale · USDA',
+             ('California · 1-lb packs',), '$225.00 / 24 lb'),
+        ],
+        'it': [
+            (IT_CATANIA_REPORT, f'${Decimal("14.00")*eur:.2f}', date_it, 'Origin quote · ISMEA',
+             ('Catania · Grade 1',), '€14.00/kg'),
+            (IT_ROME_REPORT, f'${Decimal("16.00")*eur:.2f}', date_it, 'Rome wholesale · CAR',
+             ('California · 18–20',), '€16.00/kg'),
+            (IT_ROME_REPORT, f'${Decimal("30.00")*eur:.2f}', date_it, 'Rome wholesale · CAR',
+             ('California · Shelled',), '€30.00/kg'),
+        ],
+    }
+
+def market_card(key, country, quote, visible=True):
+    url, dollars, day, basis, grade, original = quote
+    product=' · '.join(f'<span>{esc(part)}</span>' for part in grade)
+    market_attr=f' data-market="{key}"' if visible else ''
+    return (f'<a href="{esc(url)}"{market_attr}><span>{esc(country)}</span>'
+            f'<b><bdi>{esc(dollars)}</bdi> <small>USD/kg</small></b><small>{product}</small>'
+            f'<small><time datetime="{esc(day)}"><bdi>{esc(day)}</bdi></time> · <span>{esc(basis)}</span></small>'
+            + (f'<small><bdi>{esc(original)}</bdi></small>' if original else '') + '</a>')
+
+def market_rotation():
+    latest_date, fx_rate = max(IRAN_FX)
+    iran = []
+    for variety, form, size, raw in IRAN_ROWS:
+        dollars = '$' + '–'.join(f'{Decimal(v.replace(",",""))/fx_rate:,.2f}' for v in raw.split('–'))
+        grade = ('Dried unripe pistachios' if form == 'Kaldar' else variety, form, size)
+        iran.append(('/prices/#iran', dollars, latest_date, 'Announced rate', grade, ''))
+    turkey = [('/prices/#nizip', f'${market_usd(mean,"TRY",ECB_MARKET_FIXING["nizip"]):,.2f}',
+               '2026-12-18', 'Registered trade', (product, kind), '')
+              for product,kind,_,_,mean,_,_ in session]
+    # Preserve the featured Boz HMS rate for browsers without JavaScript.
+    turkey.insert(0,turkey.pop(next(i for i, row in enumerate(turkey) if row[4] == ('Boz kernel · grade 1','HMS'))))
+    return {'ir':iran,'tr':turkey,**western_quotes()}
 
 def tape():
-    latest_date, fx_rate = max(IRAN_FX)
-    tr = next(row for row in session if row[:2] == ('Boz kernel · grade 1','HMS'))
-    iran_amount = int(next(row[3] for row in IRAN_ROWS if row[:3] == ['Fandoghi','Open shell','28–30']).replace(',',''))
-    markets = [
-        ('ir','Iran','/prices/#iran',f'${iran_amount/fx_rate:,.2f}',latest_date,'Announced rate','Fandoghi 28–30',''),
-        ('tr','Türkiye','/prices/#nizip',f'${market_usd(tr[4],"TRY",ECB_MARKET_FIXING["nizip"]):,.2f}','2026-12-18','Registered trade','Boz 1',''),
-        ('us','United States',US_CHICAGO_REPORT,f'${US_CHICAGO_USD_KG:.2f}','2026-12-18','Chicago wholesale · USDA','Roasted & salted · California','$143.75 / 25 lb'),
-        ('it','Italy',IT_CATANIA_REPORT,f'${IT_CATANIA_USD_KG:.2f}','2026-12-17','Origin quote · ISMEA','Catania · Grade 1','€14.00/kg'),
-    ]
-    cards = ''.join(f'<a href="{esc(url)}" data-market="{key}"><span>{esc(country)}</span><b><bdi>{enumber}</bdi> <small>USD/kg</small></b>'
-                    f'<small>{esc(grade)}</small><small><time datetime="{day}"><bdi>{day}</bdi></time> · <span>{esc(kind)}</span></small>'
-                    + (f'<small><bdi>{esc(original)}</bdi></small>' if original else '') + '</a>'
-                    for key,country,url,enumber,day,kind,grade,original in markets)
+    market_names=(('ir','Iran'),('tr','Türkiye'),('us','United States'),('it','Italy'))
+    pools=market_rotation()
+    cards=''.join(market_card(key,country,pools[key][0]) for key,country in market_names)
+    alternatives=[]
+    for key,country in market_names:
+        distinct={quote[1]:quote for quote in reversed(pools[key])}
+        deck=list(distinct.values())
+        Random(key).shuffle(deck)
+        alternatives.append(f'<template data-market-options="{key}">'
+                            +''.join(market_card(key,country,quote,visible=False) for quote in deck)
+                            +'</template>')
     return ('<section class="watch market-overview" aria-labelledby="market-heading"><div class="market-heading"><h2 class="watchtag" id="market-heading">'
             +ic('data')+' Market watch</h2><a class="textlink" href="/prices/">All prices</a></div><div class="market-cards">'+cards+'</div>'
-            '<small class="details">Products and price bases differ by market.</small></section>')
+            +''.join(alternatives)+'<small class="details"><span>Products and price bases differ by market.</span> '
+            '<span>Published prices rotate every 10 minutes. This is not a live price feed.</span></small></section>')
+
+def western_price_sections():
+    sections=[]
+    quotes=western_quotes()
+    for key, country in [('us','United States'),('it','Italy')]:
+        rows=[]
+        for url,dollars,day,basis,grade,original in quotes[key]:
+            product=' · '.join(f'<span>{esc(part)}</span>' for part in grade)
+            market=(f'<a class="textlink" href="{esc(url)}">{esc(basis)}</a> · '
+                    f'<time datetime="{esc(day)}"><bdi>{esc(day)}</bdi></time>')
+            rows.append((product,market,highlighted_price(dollars.removeprefix('$'),esc(original))))
+        fx=(f'<p class="details"><a class="textlink" href="{esc(IT_FX_REPORT)}">ECB · EUR/USD</a>'
+            ' · <bdi>1 EUR = 1.0711 USD</bdi></p>' if key=='it' else '')
+        sections.append(block(key,country,'Products and price bases differ by market.',
+                              table(['Product','Market and date','Latest price per kg'],rows,country)+fx,''))
+    return ''.join(sections)
+
 def tail():
     return f"""<footer><div class="wrap">
     <div class="footrow">{brand}<nav aria-label="Footer">{navlinks('none')}</nav></div>
@@ -113,7 +175,7 @@ def make(url,heading,sub,body,section=None,labels='',kind='Section'):
 <!--page-headers--><meta name="theme-color" content="#123e32">
 <link rel="icon" href="/assets/mark.svg" type="image/svg+xml"><link rel="preload" href="/assets/Headline.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/press.css?v=aranik-uniform-size"><script type="application/ld+json">{json.dumps(data).replace('<',chr(92)+'u003c')}</script>
-<script defer src="/assets/index.js?v=events-2027"></script><script defer src="/assets/press.js?v=harvest-2024"></script></head><body>
+<script defer src="/assets/index.js?v=events-2027"></script><script defer src="/assets/press.js?v=market-rotation-10m"></script></head><body>
 {mast(section)}<main id="main" class="wrap{' home-edition' if url=='/' else ''}">{body}</main>{tail()}</body></html>"""
     if url in pages: raise ValueError('Duplicate edition route '+url)
     pages[url]=template
@@ -514,14 +576,14 @@ def latest_price_sections(copy=None, varieties=None, nizip_products=None):
 
 def prices_page():
     out=title('Market watch','Pistachio prices','Latest published rates by market. Each list shows its observation date, currency and price basis.')
-    out+='<nav class="trade-shortcuts price-shortcuts" aria-label="Choose a market"><a href="#iran">Iran</a><a href="#nizip">Türkiye</a><a href="#spain">Spain</a><a href="#greece">Greece</a><a href="#units">Unit converter</a></nav>'
-    out+=latest_price_sections()
+    out+='<nav class="trade-shortcuts price-shortcuts" aria-label="Choose a market"><a href="#iran">Iran</a><a href="#nizip">Türkiye</a><a href="#spain">Spain</a><a href="#greece">Greece</a><a href="#us">United States</a><a href="#it">Italy</a><a href="#units">Unit converter</a></nav>'
+    out+=latest_price_sections()+western_price_sections()
     out+=inline_ad('prices')
     out+=block('units','Compare price units','This calculator changes weight units while keeping the currency and product unchanged.',"""<div class="convert"><label>Quoted price<input id="amount" type="number" min="0" step="any" value="11.30" inputmode="decimal"></label>
     <label>Currency<select id="currency"><option>EUR</option><option>USD</option><option>TRY</option><option>IRR</option><option>AUD</option><option>GBP</option><option>CNY</option></select></label>
     <label>Per<select id="weight"><option value="1">Kilogram</option><option value="0.45359237">Pound</option><option value="1000">Tonne</option></select></label>
     <output id="result" for="amount weight currency" aria-live="polite"></output></div>""")
-    make('/prices/','Pistachio prices','Latest published prices for Spain, Türkiye, Greece and Iran.',out,labels='Nizip Turkish lira Reus Kerman Albacete Jaén Thessaly Iran Fandoghi Akbari Ahmad Aghaei Kaleh Ghouchi toman unit calculator')
+    make('/prices/','Pistachio prices','Latest published rates by market. Each list shows its observation date, currency and price basis.',out,labels='Nizip Turkish lira Reus Kerman Albacete Jaén Thessaly Iran Fandoghi Akbari Ahmad Aghaei Kaleh Ghouchi toman unit calculator')
 def product_page():
     out=title('Product guide','Pistachios & ingredients','Follow the nut from the shell to the factory. Each entry identifies a trade code, a market observation or a specific product formulation.')
     out+=toolsbar([(esc(a),'#'+slug(a)) for a,*_ in products])
