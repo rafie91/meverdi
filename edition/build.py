@@ -5,6 +5,7 @@ import json,html,csv,datetime,re,unicodedata
 from .content import NEWS,ARTICLES
 from . import features
 from .figures import regions,session,shipments,forms,crop,products
+from .harvest import YEAR, HARVEST, HARVEST_SOURCE, HARVEST_INTRO, HARVEST_NOTE, EXTRA_REGIONS, SUPPLEMENTARY_SOURCES
 base=Path(__file__).resolve().parent
 pages = {}
 generated_assets = {}
@@ -98,8 +99,8 @@ def make(url,heading,sub,body,section=None,labels='',kind='Section'):
 <title>{esc(heading)} | MEVERDI</title><meta name="description" content="{esc(sub)}">
 <!--page-headers--><meta name="theme-color" content="#123e32">
 <link rel="icon" href="/assets/mark.svg" type="image/svg+xml"><link rel="preload" href="/assets/Headline.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/press.css?v=market-ui"><script type="application/ld+json">{json.dumps(data).replace('<',chr(92)+'u003c')}</script>
-<script defer src="/assets/index.js"></script><script defer src="/assets/press.js?v=market-ui"></script></head><body>
+<link rel="stylesheet" href="/assets/press.css?v=harvest-2024"><script type="application/ld+json">{json.dumps(data).replace('<',chr(92)+'u003c')}</script>
+<script defer src="/assets/index.js"></script><script defer src="/assets/press.js?v=harvest-2024"></script></head><body>
 {mast(section)}{tape() if url=='/' else ''}<main id="main" class="wrap">{body}</main>{tail()}</body></html>"""
     if url in pages: raise ValueError('Duplicate edition route '+url)
     pages[url]=template
@@ -313,13 +314,52 @@ def compare_panel(name):
     if not parts:return ''
     note='<p class="small">Each chart uses its own scale. Percentages show the annual change in tonnes.</p>' if len(parts)>1 else ''
     return '<div class="compare">'+''.join(parts)+'</div>'+note
+def harvest_stats(name):
+    pair = HARVEST.get(name, {})
+    out = '<dl class="harvest-stats">'
+    for key, label, unit in (('area','Area harvested','ha'), ('production','In-shell production','t')):
+        obs = pair.get(key)
+        if obs is None:
+            value = '<span class="harvest-missing">Not reported</span>'
+        else:
+            amount, flag = obs
+            value = f'<strong><bdi>{amount:,.0f}</bdi> <small>{unit}</small></strong>'
+            if flag in ('E', 'I'):
+                value += '<small class="harvest-flag">FAO estimate</small>'
+            elif flag == 'INC':
+                value += '<small class="harvest-flag">INC estimate</small>'
+        out += f'<div><dt>{label}</dt><dd>{value}</dd></div>'
+    return out + '</dl>'
+
 def markets():
-    out=title('World coverage','Growing regions','Follow local harvests and processing alongside the national customs figures. Choose a country for its sources, trade and reporting.')
-    out+='<section data-filterable>'+line_filter('Find a region or country',[('','All continents')]+[(x,x) for x in sorted({r[2] for r in regions})])+'<div class="marketgrid">'
-    aliases={'Spain':'andalucia andalucía jaen jaén southern spain','Türkiye':'turkey','United States':'usa america','Italy':'sicilia etna'}
+    out=title(str(YEAR),'Growing regions',esc(HARVEST_INTRO))
+    cards = [(name, area, True) for name, _, area, *_ in regions] + [
+        (name, area, False) for name, area in EXTRA_REGIONS.items() if name in HARVEST
+    ]
+    continents = sorted({area for _, area, _ in cards})
+    options = [('','All continents')] + [(x,x) for x in continents]
+    filters = line_filter('Find a region or country',options)
+    rank = ('<select data-harvest-sort aria-label="Sort countries">'
+            '<option value="production">Sort by production</option>'
+            '<option value="area">Sort by harvested area</option></select>')
+    out+='<section data-filterable class="harvest-index">'+filters.replace('<span role="status"',rank+'<span role="status"',1)
+    out+=f'<p class="details">{esc(HARVEST_NOTE)}</p><p class="details"><a class="textlink" href="{HARVEST_SOURCE}">FAOSTAT · Crops and livestock products</a>'
+    out+=''.join(f' · <a class="textlink" href="{esc(url)}">{esc(label)}</a>' for label,url in SUPPLEMENTARY_SOURCES.items())
+    out+='</p><div class="marketgrid" data-harvest-grid>'
+    aliases={'Spain':'andalucia andalucía jaen jaén kerman southern spain','Türkiye':'turkey gaziantep nizip','United States':'usa america california','Italy':'sicilia etna bronte raffadali'}
+    locs = {row[0]:row[1] for row in regions}
+    def amount(name, key):
+        return HARVEST.get(name, {}).get(key, (-1, ''))[0]
+    for name, area, has_profile in sorted(cards, key=lambda row: (-amount(row[0],'production'), row[0])):
+        key=slug(name)
+        tag='a' if has_profile else 'article'
+        href=f' href="/markets/{key}/"' if has_profile else ''
+        extra=aliases.get(name,'') + ' ' + locs.get(name,'')
+        out+=(f'<{tag}{href} class="harvest-card" data-item data-key="{esc(area)}" data-words="{esc(name+" "+extra)}" '
+              f'data-area="{amount(name,"area")}" data-production="{amount(name,"production")}">'
+              f'<span class="kicker">{esc(area)}</span><h2>{esc(name)}</h2>{harvest_stats(name)}</{tag}>')
     for name,loc,area,metric,period,r,paragraph,r2,related in regions:
         key=slug(name)
-        out+=f'<a href="/markets/{key}/" data-item data-key="{area}" data-words="{aliases.get(name,"")}"><span class="kicker">{area}</span><h2>{name}</h2><p>{esc(loc)}</p><strong>{metric}</strong><span>{period}</span></a>'
         country=title(f'<a href="/markets/">Growing regions</a> &nbsp; / &nbsp; {area}',name,esc(loc))
         country+=f'<div class="report"><div><strong>{metric}</strong><span>{esc(period)}</span></div><p>{esc(paragraph)}</p></div>'+dataNote(' '.join(dict.fromkeys([r,r2])))
         rows=[];ks=[]
@@ -344,7 +384,7 @@ def markets():
         country+='<section class="sectiongap">'+section('Related coverage')+''.join(card(s,'liststory',True) for s in relateds)+'</section>'
         make('/markets/'+key+'/',name,loc,country,labels=aliases.get(name,'')+' '+area,kind='Growing region')
     out+='</div><p data-empty hidden>No matching country. Try another region or continent.</p></section>'
-    make('/markets/','Growing regions','Regional production, trade and market coverage across five continents.',out)
+    make('/markets/','Growing regions',HARVEST_INTRO,out,labels='FAOSTAT harvested area hectares production tonnes orchards pistachio')
 
 
 IRAN_ROWS = [["Fandoghi","Open shell","28–30","3,400,000"],["Fandoghi","Open shell","30–32","3,370,000"],["Fandoghi","Closed shell","30–32","3,100,000"],["Akbari","Open shell","20–22","3,800,000–4,000,000"],["Akbari","Open shell","22–24","3,600,000–3,800,000"],["Akbari","Closed shell","20–22","3,300,000"],["Akbari","Closed shell","22–24","3,250,000"],["Ahmad Aghaei","Open shell","24–26","3,500,000–3,600,000"],["Ahmad Aghaei","Open shell","26–28","3,400,000–3,500,000"],["Ahmad Aghaei","Closed shell","24–26","3,200,000"],["Ahmad Aghaei","Closed shell","26–28","3,150,000"],["Kaleh Ghouchi","Open shell","22–24","3,400,000–3,500,000"],["Kaleh Ghouchi","Open shell","24–26","3,300,000–3,400,000"],["Kaleh Ghouchi","Closed shell","22–24","3,150,000"],["Dried unripe pistachios","Kaldar","10–20%","7,300,000–7,500,000"],["Dried unripe pistachios","Kaldar","20–30%","6,800,000–7,000,000"],["Dried unripe pistachios","Kaldar","30–40%","6,400,000–6,600,000"]]

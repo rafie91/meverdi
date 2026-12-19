@@ -62,6 +62,19 @@ all('[data-filterable]').forEach(panel=>{
   topic?.addEventListener('change',update);
   q.addEventListener('input',update);update();
 });
+const harvestSort=$('[data-harvest-sort]'), harvestGrid=$('[data-harvest-grid]');
+if(harvestSort && harvestGrid){
+  const cards=all('[data-item]',harvestGrid);
+  function sortHarvest(){
+    const field=harvestSort.value==='area'?'area':'production';
+    const language=document.documentElement.lang;
+    const value=(card)=>Number(card.dataset[field]);
+    cards.slice().sort((a,b)=>value(b)-value(a)||$('h2',a).textContent.localeCompare($('h2',b).textContent,language))
+      .forEach(card=>harvestGrid.append(card));
+  }
+  harvestSort.addEventListener('change',sortHarvest);
+  if(harvestSort.value==='area')sortHarvest();
+}
 const copy=$('.copy');
 copy?.addEventListener('click',async()=>{
   try{

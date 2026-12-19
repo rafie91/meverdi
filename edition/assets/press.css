@@ -489,3 +489,14 @@ th,td{padding:12px 8px}
   [data-tables] td:first-child{background:#fffdf8}
   [data-tables] th:first-child{background:var(--soft);z-index:2}
 }
+/* Shared regional comparison, with no change to the country profile layouts. */
+.harvest-index .details{margin-block:12px 0}
+.harvest-card{min-inline-size:0;border-top:2px solid var(--green);padding-block:18px 10px}
+.harvest-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-block:14px 0}
+.harvest-stats>div{background:var(--paper-alt,#f0f3eb);border-radius:8px;padding:10px;min-inline-size:0}
+.harvest-stats dt{color:var(--muted);font-size:.82rem;line-height:1.35}
+.harvest-stats dd{margin:4px 0 0}
+.harvest-stats strong{margin:0;font-size:clamp(1rem,2vw,1.52rem);white-space:nowrap;letter-spacing:normal}
+.harvest-stats strong small,.harvest-flag{font-size:.73rem;color:var(--muted);font-weight:500}
+.harvest-flag{display:block}
+.harvest-stats .harvest-missing{font-size:.84rem}

@@ -104,7 +104,10 @@ def render_shared(request, lang, page, extra_publications):
       'US exports':ed.TRADE[lang]['US export shipments'],'Front page':t['home'],
       'Filter by category':ed.TRADE[lang]['Filter by category'],
     }
-    translations={**ed.TRADE[lang],**UI[lang],**common}
+    from .harvest import HARVEST_COPY
+    translations={**ed.TRADE[lang],**UI[lang],**common,'Growing regions':HARVEST_COPY[lang]['Growing regions']}
+    if page == '/markets/':
+        translations.update(HARVEST_COPY[lang])
     # Titles and decks in the original cards remain in the same positions.
     for slug, translation in ed.EDITORIAL[lang].items():
         original=stories[slug]
