@@ -70,19 +70,31 @@ def mast(active):
     <div class="wrap mast">{brand}<span class="tagline">Pistachio news<br>&amp; market data</span>{ad}<div class="mobiletools"><button class="openq" aria-label="Search">{ic('search')}</button><button id="toggle" aria-label="Menu" aria-expanded="false" aria-controls="nav">{ic('menu')}</button></div></div>
     <!--language-picker--><div class="navline"><div class="wrap navrow"><nav id="nav" aria-label="Sections">{navlinks(active)}</nav><button class="openq" aria-label="Search MEVERDI">{ic('search')} Search</button></div></div>
     </header>"""
+# A single, dated observation per source, not a replicated or automated feed.
+# Catania conversion uses the ECB USD/EUR reference rate on the observation date:
+# https://www.ecb.europa.eu/stats/exchange/eurofxref/shared/pdf/2026/12/20261217.pdf
+US_CHICAGO_REPORT = 'https://mymarketnews.ams.usda.gov/filerepo/sites/default/files/2293/2026-12-18/1373045/ams_2293_01701.pdf'
+IT_CATANIA_REPORT = 'https://www.ismeamercati.it/ortofrutta/frutta-in-guscio'
+US_CHICAGO_USD_KG = Decimal('143.75') / (Decimal('25') * Decimal('0.45359237'))
+IT_CATANIA_USD_KG = Decimal('14.00') * Decimal('1.0711')
+
 def tape():
     latest_date, fx_rate = max(IRAN_FX)
     tr = next(row for row in session if row[:2] == ('Boz kernel · grade 1','HMS'))
     iran_amount = int(next(row[3] for row in IRAN_ROWS if row[:3] == ['Fandoghi','Open shell','28–30']).replace(',',''))
     markets = [
-        ('Iran','#iran',f'${iran_amount/fx_rate:,.2f}',latest_date,'Announced rate','Fandoghi 28–30'),
-        ('Türkiye','#nizip',f'${market_usd(tr[4],"TRY",ECB_MARKET_FIXING["nizip"]):,.2f}','2026-12-18','Registered trade','Boz 1'),
-        ('Spain','#spain',f'${market_usd(SPAIN_QUOTES[0][2],"EUR",ECB_MARKET_FIXING["spain"]):,.2f}','2026-12-06','Published quote','Reus · Kerman 20/22'),
-        ('Greece','#greece',f'${market_usd(GREECE_QUOTES[0][2],"EUR",ECB_MARKET_FIXING["greece"]):,.2f}','2026-12-04','Cooperative agreement','Open shell'),
+        ('ir','Iran','/prices/#iran',f'${iran_amount/fx_rate:,.2f}',latest_date,'Announced rate','Fandoghi 28–30',''),
+        ('tr','Türkiye','/prices/#nizip',f'${market_usd(tr[4],"TRY",ECB_MARKET_FIXING["nizip"]):,.2f}','2026-12-18','Registered trade','Boz 1',''),
+        ('us','United States',US_CHICAGO_REPORT,f'${US_CHICAGO_USD_KG:.2f}','2026-12-18','Chicago wholesale · USDA','Roasted & salted · California','$143.75 / 25 lb'),
+        ('it','Italy',IT_CATANIA_REPORT,f'${IT_CATANIA_USD_KG:.2f}','2026-12-17','Origin quote · ISMEA','Catania · Grade 1','€14.00/kg'),
     ]
-    cards = ''.join(f'<a href="/prices/{anchor}"><span>{esc(country)}</span><b><bdi>{enumber}</bdi> <small>USD/kg</small></b><small>{esc(grade)}</small><small><time datetime="{day}"><bdi>{day}</bdi></time> · <span>{esc(kind)}</span></small></a>'
-                    for country,anchor,enumber,day,kind,grade in markets)
-    return '<section class="watch market-overview" aria-labelledby="market-heading"><div class="market-heading"><h2 class="watchtag" id="market-heading">'+ic('data')+' Market watch</h2><a class="textlink" href="/prices/">All prices</a></div><div class="market-cards">'+cards+'</div></section>'
+    cards = ''.join(f'<a href="{esc(url)}" data-market="{key}"><span>{esc(country)}</span><b><bdi>{enumber}</bdi> <small>USD/kg</small></b>'
+                    f'<small>{esc(grade)}</small><small><time datetime="{day}"><bdi>{day}</bdi></time> · <span>{esc(kind)}</span></small>'
+                    + (f'<small><bdi>{esc(original)}</bdi></small>' if original else '') + '</a>'
+                    for key,country,url,enumber,day,kind,grade,original in markets)
+    return ('<section class="watch market-overview" aria-labelledby="market-heading"><div class="market-heading"><h2 class="watchtag" id="market-heading">'
+            +ic('data')+' Market watch</h2><a class="textlink" href="/prices/">All prices</a></div><div class="market-cards">'+cards+'</div>'
+            '<small class="details">Products and price bases differ by market.</small></section>')
 def tail():
     return f"""<footer><div class="wrap">
     <div class="footrow">{brand}<nav aria-label="Footer">{navlinks('none')}</nav></div>
