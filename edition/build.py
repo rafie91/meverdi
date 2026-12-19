@@ -78,7 +78,7 @@ def tape():
         ('Spain','#spain',f'${market_usd(SPAIN_QUOTES[0][2],"EUR",ECB_MARKET_FIXING["spain"]):,.2f}','2026-12-06','Published quote','Reus · Kerman 20/22'),
         ('Greece','#greece',f'${market_usd(GREECE_QUOTES[0][2],"EUR",ECB_MARKET_FIXING["greece"]):,.2f}','2026-12-04','Cooperative agreement','Open shell'),
     ]
-    cards = ''.join(f'<a href="/prices/{anchor}"><span>{esc(country)}</span><b><bdi>{enumber}</bdi> <small>USD/kg</small></b><small>{esc(grade)}</small><small><time datetime="{day}"><bdi>{day}</bdi></time> · {esc(kind)}</small></a>'
+    cards = ''.join(f'<a href="/prices/{anchor}"><span>{esc(country)}</span><b><bdi>{enumber}</bdi> <small>USD/kg</small></b><small>{esc(grade)}</small><small><time datetime="{day}"><bdi>{day}</bdi></time> · <span>{esc(kind)}</span></small></a>'
                     for country,anchor,enumber,day,kind,grade in markets)
     return '<div class="watch market-overview"><div class="wrap"><a class="watchtag" href="/prices/">'+ic('data')+' Market watch</a><div class="market-cards">'+cards+'</div></div></div>'
 def tail():
