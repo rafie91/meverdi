@@ -7,6 +7,7 @@ from django.views.decorators.cache import cache_control
 
 from market import views as market
 from .build import base, pages, generated_assets
+from .localized import localized_page, language_picker, alternates
 
 # Explicit list of public assets. Never resolve a file name supplied by a visitor.
 files = {
@@ -78,7 +79,10 @@ def edition_page(request):
     headers = format_html('<link rel="canonical" href="{}{}">', settings.SITE_URL, url)
     if not settings.PUBLIC_INDEXING:
         headers += '<meta name="robots" content="noindex,nofollow">'
+    if settings.PUBLIC_INDEXING:
+        headers += alternates(settings.SITE_URL, url)
     body = pages[url].replace('<!--page-headers-->', headers)
+    body = body.replace('<!--language-picker-->', language_picker('en', url))
     if '<!--published-updates-->' in body:
         body = body.replace('<!--published-updates-->', additional_publications(url))
     return HttpResponse(body)

@@ -5,10 +5,12 @@ from django.contrib.sitemaps.views import sitemap
 from django.urls import path
 from market import views
 from edition import views as edition
+from edition.localized import LOCALES, localized_url
+from edition.localized_editorial import public_paths
 
 class StaticSitemap(Sitemap):
     protocol="https"
-    def items(self): return list(edition.pages)
+    def items(self): return list(edition.pages) + [localized_url(lang, page) for lang, page in public_paths(LOCALES)]
     def location(self,item): return item
 
 class SeriesSitemap(Sitemap):
@@ -33,6 +35,8 @@ urlpatterns = [
     path(url.lstrip("/"), edition.edition_page, name=route_names.get(url))
     for url in edition.pages
 ] + [
+    *[path(localized_url(lang, page).lstrip("/"), edition.localized_page, {"lang": lang, "page": page})
+      for lang, page in public_paths(LOCALES)],
     path("assets/<str:name>", edition.asset, name="edition_asset"),
     path("admin/",admin.site.urls),
     path("prices/<slug:slug>/",views.series,name="series"),

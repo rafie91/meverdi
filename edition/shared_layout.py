@@ -1,0 +1,171 @@
+"""Localize the same compiled MEVERDI page design; retain its component tree."""
+import html
+import json
+import re
+from html.parser import HTMLParser
+from urllib.parse import urlsplit
+from django.conf import settings
+from django.http import HttpResponse
+from .build import base, pages, stories, index, date, session
+from . import localized_editorial as ed
+
+UI = json.loads((base/'layout_ui.json').read_text())
+DATE_TEXT = {
+ 'fa':('دسامبر','نوامبر','اکتبر','سپتامبر','اوت','ژوئیه','مه','۱۹ دسامبر ۲۰۲۶'),
+ 'tr':('Ara','Kas','Eki','Eyl','Ağu','Tem','May','19 Aralık 2026'),
+ 'ar':('ديسمبر','نوفمبر','أكتوبر','سبتمبر','أغسطس','يوليو','مايو','19 ديسمبر 2026'),
+ 'ru':('дек.','нояб.','окт.','сент.','авг.','июля','мая','19 декабря 2026'),
+ 'zh':('12月','11月','10月','9月','8月','7月','5月','2026年12月19日'),
+ 'it':('dic','nov','ott','set','ago','lug','mag','19 dicembre 2026'),
+ 'de':('Dez.','Nov.','Okt.','Sept.','Aug.','Juli','Mai','19. Dezember 2026')}
+EXTRA = {
+ 'fa':('تاریخچه و نرخ‌ها به تفکیک بازار','نرخ‌های اسپانیا','توافق یونان','معاملات نیزیپ','نرخ‌های ایران','نرخ اعلامی','شرایط توافق','تاریخ و مبنای نرخ روی هر جدول درج شده‌اند.','آمار تجارت','آگهی'),
+ 'tr':('Pazara göre fiyatlar ve geçmiş veriler','İspanya fiyatları','Yunanistan anlaşması','Nizip işlemleri','İran fiyatları','Açıklanan fiyat','Bildirilen anlaşma','Her tabloda tarih ve fiyatın dayanağı belirtilmiştir.','Ticaret verileri','Reklam'),
+ 'ar':('الأسعار وسجلها بحسب السوق','أسعار إسبانيا','اتفاق اليونان','معاملات نيزيب','أسعار إيران','السعر المعلن','الاتفاق المبلّغ عنه','يوضّح كل جدول التاريخ وأساس السعر.','بيانات التجارة','إعلان'),
+ 'ru':('Цены и история по рынкам','Котировки Испании','Соглашение в Греции','Сделки в Низипе','Цены в Иране','Котировка','Цена соглашения','Дата и основа цены приведены в каждой таблице.','Торговые данные','Реклама'),
+ 'zh':('各市场价格与历史数据','西班牙报价','希腊协议价','尼济普成交','伊朗价格','公布报价','报告的协议价','各表均标明日期与价格口径。','贸易数据','广告'),
+ 'it':('Prezzi e storico per mercato','Quotazioni spagnole','Accordo greco','Scambi di Nizip','Prezzi iraniani','Quotazione','Accordo riportato','Ogni tabella indica la data e la base del prezzo.','Dati commerciali','Pubblicità'),
+ 'de':('Preise und Verlauf nach Markt','Spanische Notierungen','Griechische Vereinbarung','Geschäfte in Nizip','Iranische Preise','Notierung','Gemeldete Vereinbarung','Jede Tabelle nennt Datum und Preisgrundlage.','Handelsdaten','Anzeige')}
+TERM_KEYS='prices_intro_title home_title home_intro prices_intro'.split()
+
+class PageTranslator(HTMLParser):
+    SENSITIVE_TEXT=('script','style')
+    def __init__(self, mapping, link):
+        super().__init__(convert_charrefs=False)
+        self.mapping=mapping
+        self.link=link
+        self.result=[]
+        self.parts=[]
+        self.raw=None
+    def flush(self):
+        raw=''.join(self.parts)
+        self.parts.clear()
+        k=html.unescape(raw).strip()
+        if self.raw is None and k in self.mapping:
+            self.result.append(raw[:len(raw)-len(raw.lstrip())]+html.escape(self.mapping[k])+raw[len(raw.rstrip()):])
+        else:
+            self.result.append(raw)
+    def start(self,tag,attrs,raw):
+        self.flush()
+        attrs=dict(attrs)
+        if tag in self.SENSITIVE_TEXT:
+            self.raw=tag
+        # Never rewrite catalog assets, source URLs, canonical/alternate metadata, or original-language links.
+        def replace(m):
+            attr,quoted,value=m.groups()
+            value=html.unescape(value)
+            target=None
+            if attr=='href' and tag=='a' and 'data-original' not in attrs:
+                target=self.link(value)
+            elif attr in ('aria-label','placeholder','title','alt') or (attr=='content' and tag=='meta' and attrs.get('name')=='description'):
+                target=self.mapping.get(value)
+            return m.group(0) if target is None else f'{attr}={quoted}{html.escape(target,quote=True)}{quoted}'
+        self.result.append(re.sub(r'\b(href|aria-label|placeholder|title|alt|content)=(["\'])(.*?)\2',replace,raw))
+    def handle_starttag(self,tag,attrs): self.start(tag,attrs,self.get_starttag_text())
+    def handle_startendtag(self,tag,attrs): self.start(tag,attrs,self.get_starttag_text())
+    def handle_endtag(self,tag):
+        self.flush()
+        self.result.append(f'</{tag}>')
+        if self.raw==tag:
+            self.raw=None
+    def handle_data(self,data): self.parts.append(data)
+    def handle_entityref(self,name): self.parts.append(f'&{name};')
+    def handle_charref(self,name): self.parts.append(f'&#{name};')
+    def handle_decl(self, decl): self.flush(); self.result.append('<!'+decl+'>')
+    def handle_comment(self,data): self.flush(); self.result.append('<!--'+data+'-->')
+    def close(self): super().close(); self.flush()
+
+def render_shared(request, lang, page, extra_publications):
+    from .localized import LOCALES, LABELS, LANG_TAG, localized_url, language_picker, alternates, price_tables, VARIETIES, TR_PRODUCTS, DATES
+    t=LOCALES[lang]
+    extra=EXTRA[lang]
+    common={
+      'Home':t['home'],'Prices':t['prices'],'News':t['news'],'Articles':t['articles'],'Trade data':t['trade'],
+      'Growing regions':t['markets'],'Products':t['products'],'Sources':t['sources'],'Methodology':t['method'],
+      'Pistachio news, prices and global trade':t['home_title'],
+      'International coverage of pistachio orchards, prices, exports and food ingredients.':t['home_intro'],
+      'Pistachio prices':t['prices_intro_title'],
+      'Local prices and exchange trades in Spain, Türkiye, Greece and Iran. Compare prices by weight.':extra[0],
+      'Compare the same grade, market and unit. Each observation carries its original date, currency and reporting basis.':t['prices_intro'],
+      'Market reporting by origin and topic.':ed.UI[lang][0 if page=='/news/' else 1],
+      'Greece contract':extra[2],'Nizip trades':extra[3],'Spain quotes':extra[1],'Iran rates':extra[4],
+      'Nizip · Boz 1':t['turkey'],'Reus · Kerman':t['spain'],'Thessaly · Open':t['greece'],
+      'US exports':ed.TRADE[lang]['US export shipments'],'Front page':t['home'],
+      'Filter by category':ed.TRADE[lang]['Filter by category'],
+    }
+    translations={**ed.TRADE[lang],**UI[lang],**common}
+    # Titles and decks in the original cards remain in the same positions.
+    for slug, translation in ed.EDITORIAL[lang].items():
+        original=stories[slug]
+        for field in ('title','deck'):
+            translations[original[field]]=translation[field]
+    d=DATE_TEXT[lang]
+    translations['Saturday, 19 December 2026']=d[-1]
+    for entry in stories.values():
+        iso=entry['date']
+        day,mon,year=date(iso).split(' ')
+        mi=('Dec','Nov','Oct','Sep','Aug','Jul','May').index(mon) if mon in ('Dec','Nov','Oct','Sep','Aug','Jul','May') else None
+        if mi is not None:
+            translations[date(iso)]=f'{year}年{int(iso[5:7])}月{int(day)}日' if lang=='zh' else f'{day} {d[mi]} {year}'
+    def link(url):
+        if not url.startswith('/') or url.startswith('//'):
+            return None
+        parsed=urlsplit(url)
+        if not ed.available(lang,parsed.path):
+            return None
+        return localized_url(lang,parsed.path)+(('?' + parsed.query) if parsed.query else '')+(('#'+parsed.fragment) if parsed.fragment else '')
+
+    body=pages[page]
+    parts=page.strip('/').split('/')
+    article=len(parts)==2 and parts[0] in ('news','articles')
+    tag=LANG_TAG.get(lang,lang)
+    rtl=lang in ('fa','ar')
+    direction='rtl' if rtl else 'ltr'
+    if article:
+        row=ed.EDITORIAL[lang][parts[1]]
+        translated=''.join('<h2>'+html.escape(line[2:])+'</h2>' if line.startswith('# ') else '<p>'+html.escape(line)+'</p>' for line in row['copy'].splitlines() if line.strip())
+        localized_link=f'<p class="details">{html.escape(ed.UI[lang][2])} · <a href="{page}" data-original hreflang="en">{html.escape(ed.UI[lang][3])}</a></p>'
+        body,n=re.subn(r'<div class="prose">.*?</div>',lambda m:localized_link+'<div class="prose">'+translated+'</div>',body,count=1, flags=re.S)
+        assert n==1,page
+    if page=='/prices/':
+        localized=price_tables(lang,t)
+        for id in ('nizip','spain','greece','iran'):
+            pattern=rf'<section class="datablock" id="{id}">.*?</section>'
+            source=re.search(pattern,localized,re.S)
+            assert source is not None,id
+            body,n=re.subn(pattern,lambda m:source.group(),body,count=1,flags=re.S)
+            assert n==1,id
+    body=body.replace('<!--published-updates-->',str(extra_publications(page)))
+    path=localized_url(lang,page)
+    def fix_structured(m):
+        schema=json.loads(m.group(1)); schema['inLanguage']=tag; schema['url']=settings.SITE_URL+path
+        for k in ('name','description','headline'):
+            if k in schema:
+                schema[k]=translations.get(schema[k],schema[k])
+        return '<script type="application/ld+json">'+json.dumps(schema,ensure_ascii=False).replace('<','\\u003c')+'</script>'
+    body=re.sub(r'<script type="application/ld\+json">(.*?)</script>',fix_structured,body,flags=re.S)
+    def replace_title(m):
+        raw=html.unescape(m.group(1))
+        name=raw.removesuffix(' | MEVERDI')
+        return f'<title>{html.escape(translations.get(name,name))} | MEVERDI</title>'
+    body=re.sub(r'<title>(.*?)</title>',replace_title,body,count=1,flags=re.S)
+    parser=PageTranslator(translations,link)
+    parser.feed(body);parser.close()
+    body=''.join(parser.result)
+    head=f'<link rel="canonical" href="{html.escape(settings.SITE_URL+path,quote=True)}">'
+    if settings.PUBLIC_INDEXING:
+        head+=alternates(settings.SITE_URL,page)
+    else:
+        head+='<meta name="robots" content="noindex,nofollow">'
+    if rtl:
+        head+='<style>html[dir=rtl] body,html[dir=rtl] h1,html[dir=rtl] h2,html[dir=rtl] h3{font-family:system-ui,sans-serif}html[dir=rtl] th,html[dir=rtl] td{text-align:start}html[dir=rtl] td bdi{unicode-bidi:isolate}html[dir=rtl] .credits,html[dir=rtl] .blurb,html[dir=rtl] .details{text-align:start}</style>'
+    localized_index=[]
+    for title,url,kind,labels,desc in index:
+        localized_index.append([translations.get(title,title), link(url) or url,translations.get(kind,kind),labels,translations.get(desc,desc)])
+    runtime={'messages':{x:translations[x] for x in ('No results. Try a country, market or product.','Explore the edition','result','results','Link copied','Page link','Enter a valid price of zero or more.')}, 'index':localized_index,
+             'defaults':[localized_url(lang,'/'+k+'/') if ed.available(lang,'/'+k+'/') else '/'+k+'/' for k in ('news','articles','trade','markets','products')]}
+    head+='<script type="application/json" id="locale-interface">'+json.dumps(runtime,ensure_ascii=False).replace('<','\\u003c')+'</script>'
+    body=body.replace('<html lang="en">',f'<html lang="{tag}" dir="{direction}">',1)
+    body=body.replace('<!--page-headers-->',head).replace('<!--language-picker-->',language_picker(lang,page))
+    return HttpResponse(body,headers={'Content-Language':tag})
+

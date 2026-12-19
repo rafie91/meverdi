@@ -1,5 +1,9 @@
 (() => {
 'use strict';
+const localeScript=document.querySelector('#locale-interface');
+const locale=localeScript ? JSON.parse(localeScript.textContent) : null;
+const text=s=>locale?.messages?.[s] || s;
+const edition=locale?.index || window.edition;
 const $=(s,o=document)=>o.querySelector(s), all=(s,o=document)=>[...o.querySelectorAll(s)];
 const normalize=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\bturkey\b/g,'turkiye').replace(/[’']/g,'').trim();
 function matches(text,query) {
@@ -13,12 +17,12 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.conta
 const dialog=$('#search'), field=$('input',dialog), list=$('.qresults');
 function showResults(){
   const q=field.value.trim();
-  const rows=q ? window.edition.filter(r=>matches(r.join(' '),q)).sort((a,b)=>Number(matches(b[0],q))-Number(matches(a[0],q))) :
-      ['/news/','/articles/','/trade/','/markets/','/products/'].map(u=>window.edition.find(r=>r[1]===u));
+  const rows=q ? edition.filter(r=>matches(r.join(' '),q)).sort((a,b)=>Number(matches(b[0],q))-Number(matches(a[0],q))) :
+      (locale?.defaults || ['/news/','/articles/','/trade/','/markets/','/products/']).map(u=>edition.find(r=>r[1]===u)).filter(Boolean);
   list.replaceChildren();
   if(!rows.length||!q){
     const msg=document.createElement('p');
-    msg.textContent=q?'No results. Try a country, market or product.':'Explore the edition';
+    msg.textContent=text(q?'No results. Try a country, market or product.':'Explore the edition');
     list.append(msg);
   }
   rows.forEach(([heading,url,kind])=>{
@@ -46,12 +50,12 @@ all('[data-filterable]').forEach(panel=>{
     let count=0;
     items.forEach(el=>{
       const text=pairs ? el.cells[0].textContent+' '+el.cells[1].textContent : tables ? el.cells[0].textContent : el.textContent+' '+(el.dataset.words||'');
-      el.hidden=!matches(text,q.value)||(!!group?.value&&(pairs ? el.cells[0].textContent : el.dataset.key)!==group.value);
+      el.hidden=!matches(text,q.value)||(!!group?.value&&(pairs ? el.cells[0].textContent : el.dataset.key)!==(pairs && locale ? group.selectedOptions[0].textContent : group.value));
       if(!el.hidden)count++;
     });
     if(pairs) $('.scroll',panel).hidden=!count;
     if(tables)all('section.datablock',panel).forEach(el=>el.hidden=!$('tbody tr:not([hidden])',el));
-    $('[data-count]',panel).textContent=count+(count===1?' result':' results');
+    $('[data-count]',panel).textContent=count+' '+(locale?.messages?.[count===1?'result':'results'] || (count===1?'result':'results'));
     $('[data-empty]',panel).hidden=!!count;
   }
   group?.addEventListener('change',update);
@@ -62,11 +66,11 @@ copy?.addEventListener('click',async()=>{
   try{
     await navigator.clipboard.writeText(location.href);
     const prev=copy.innerHTML;
-    copy.disabled=true;copy.textContent='Link copied';
+    copy.disabled=true;copy.textContent=text('Link copied');
     setTimeout(()=>{copy.innerHTML=prev;copy.disabled=false},2100);
   }catch{
     const link=document.createElement('input');
-    link.readOnly=true;link.value=location.href;link.setAttribute('aria-label','Page link');
+    link.readOnly=true;link.value=location.href;link.setAttribute('aria-label',text('Page link'));
     copy.replaceWith(link);link.focus();link.select();
   }
 });
@@ -74,10 +78,10 @@ const calculator=$('.convert');
 if(calculator){
   function convert(){
     const amount=$('#amount').valueAsNumber/Number($('#weight').value);
-    const fmt=new Intl.NumberFormat('en-US',{minimumFractionDigits:2,maximumFractionDigits:3});
+    const fmt=new Intl.NumberFormat(locale ? document.documentElement.lang : 'en-US',{minimumFractionDigits:2,maximumFractionDigits:3});
     $('#result').textContent=Number.isFinite(amount*1000)&&amount>=0 ?
        $('#currency').value+'   '+fmt.format(amount)+'/kg  ·  '+fmt.format(amount*0.45359237)+'/lb  ·  '+fmt.format(amount*1000)+'/t' :
-       'Enter a valid price of zero or more.';
+       text('Enter a valid price of zero or more.');
   }
   calculator.addEventListener('input',convert);
   convert();

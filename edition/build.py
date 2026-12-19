@@ -57,7 +57,7 @@ def mast(active):
     <header class="header">
     <div class="utility wrap"><span>{ic('world')} International edition</span><time datetime="2026-12-19">Saturday, 19 December 2026</time><a href="/methodology/">Methodology</a><a href="/advertise/">Advertise</a></div>
     <div class="wrap mast">{brand}<span class="tagline">Pistachio news<br>&amp; market data</span>{ad}<div class="mobiletools"><button class="openq" aria-label="Search">{ic('search')}</button><button id="toggle" aria-label="Menu" aria-expanded="false" aria-controls="nav">{ic('menu')}</button></div></div>
-    <div class="navline"><div class="wrap navrow"><nav id="nav" aria-label="Sections">{navlinks(active)}</nav><button class="openq" aria-label="Search MEVERDI">{ic('search')} Search</button></div></div>
+    <!--language-picker--><div class="navline"><div class="wrap navrow"><nav id="nav" aria-label="Sections">{navlinks(active)}</nav><button class="openq" aria-label="Search MEVERDI">{ic('search')} Search</button></div></div>
     </header>"""
 watch=[('Nizip · Boz 1','₺1,965.16/kg','18 Dec · HMS','/prices/#nizip'),('Reus · Kerman','€5.60/kg','6 Dec · Quote','/prices/#spain'),('Thessaly · Open','€11.30/kg','4 Dec · Contract','/prices/#greece'),('US exports','33,808 t','Nov · −52.1% YoY','/trade/#shipments')]
 def tape():
@@ -233,7 +233,7 @@ def markets():
             check=forms if name=='United States' else [entry for entry in shipments if entry[0]==name]
             country+=block('shipments','US export shipments','Monthly physical shipments as reported by US handlers.',comparison(check,'Product form' if name=='United States' else 'Destination','Nov 2025 t','Nov 2026 t'),'nov')
         actions=[('Global trade','/trade/'),('All regions','/markets/')]
-        if name in ('Spain','Türkiye','Greece'):actions.insert(0,('Local prices','/prices/#'+('nizip' if name=='Türkiye' else key)))
+        if name in ('Spain','Türkiye','Greece','Iran'):actions.insert(0,('Local prices','/prices/#'+('nizip' if name=='Türkiye' else key)))
         country+=toolsbar(actions)
         relateds=[stories[related]]+[s for s in news+ARTICLES if s['region']==name and s['slug']!=related]
         country+='<section class="sectiongap">'+section('Related coverage')+''.join(card(s,'liststory',True) for s in relateds)+'</section>'
@@ -242,20 +242,43 @@ def markets():
     make('/markets/','Growing regions','Regional production, trade and market coverage across five continents.',out)
 
 
+IRAN_ROWS = [["Fandoghi","Open shell","28–30","3,400,000"],["Fandoghi","Open shell","30–32","3,370,000"],["Fandoghi","Closed shell","30–32","3,100,000"],["Akbari","Open shell","20–22","3,800,000–4,000,000"],["Akbari","Open shell","22–24","3,600,000–3,800,000"],["Akbari","Closed shell","20–22","3,300,000"],["Akbari","Closed shell","22–24","3,250,000"],["Ahmad Aghaei","Open shell","24–26","3,500,000–3,600,000"],["Ahmad Aghaei","Open shell","26–28","3,400,000–3,500,000"],["Ahmad Aghaei","Closed shell","24–26","3,200,000"],["Ahmad Aghaei","Closed shell","26–28","3,150,000"],["Kaleh Ghouchi","Open shell","22–24","3,400,000–3,500,000"],["Kaleh Ghouchi","Open shell","24–26","3,300,000–3,400,000"],["Kaleh Ghouchi","Closed shell","22–24","3,150,000"],["Dried unripe pistachios","Kaldar","10–20%","73,000–75,000"],["Dried unripe pistachios","Kaldar","20–30%","68,000–70,000"],["Dried unripe pistachios","Kaldar","30–40%","64,000–66,000"]]
+
+IRAN_FX = [('13 Dec', 288500), ('14 Dec', 285200), ('15 Dec', 285500), ('16 Dec', 287500)]
+
+SPAIN_QUOTES = [['Reus','Kerman grano 20/22','5.60'],['Albacete','Kerman grano 20/22','9.50']]
+
+GREECE_QUOTES = [['Open shell','Reported agreement','11.30'],['Closed shell','Reported agreement','10.60']]
+
 def prices_page():
     out=title('Market watch','Pistachio prices','Compare the same grade, market and unit. Each observation carries its original date, currency and reporting basis.')
     out+='<!--published-updates-->'
-    out+=toolsbar([('Nizip trades','#nizip'),('Spain quotes','#spain'),('Greece contract','#greece'),('Unit converter','#units')])
+    out+=toolsbar([('Nizip trades','#nizip'),('Spain quotes','#spain'),('Greece contract','#greece'),('Iran rates','#iran'),('Unit converter','#units')])
     matrix=[[a,b]+[f'{x:,.2f}' for x in (c,d,e,f)]+[g] for a,b,c,d,e,f,g in session]
     out+=block('nizip','Türkiye · Nizip','18 December 2026 · Registered exchange transactions · Turkish lira per kilogram. HMS and HTS are distinct sale categories in the daily bulletin. Select the date in its calendar to check the entries.',table(['Product','Sale','Low ₺','High ₺','Mean ₺','Weight kg','Trades'],matrix,'Nizip daily trades'),'niz')
-    out+=block('spain','Spain · Reus and Albacete','30 November to 6 December 2026 · Weekly market quotations from the Spanish agriculture ministry. The bulletin does not give a traded volume for these entries.',table(['Market','Product as listed','EUR/kg'],[['Reus','Kerman grano 20/22','5.60'],['Albacete','Kerman grano 20/22','9.50']],'Spanish weekly quotes'),'weekly')
+    out+=block('spain','Spain · Reus and Albacete','30 November to 6 December 2026 · Weekly market quotations from the Spanish agriculture ministry. The bulletin does not give a traded volume for these entries.',table(['Market','Product as listed','EUR/kg'],SPAIN_QUOTES,'Spanish weekly quotes'),'weekly')
     out+='<p class="details">In Andalusia, Canal Sur separately reported a local payment of €7.40/kg on 10 September. The report does not establish an equivalent grade. <a class="textlink" href="/news/andalusia-jaen/">Read the Jaén report</a></p>'
-    out+=block('greece','Greece · Thessaly','4 December 2026 · Reported terms of a growers’ cooperative agreement. The two prices apply to different shell conditions.',table(['Product','Basis','EUR/kg'],[['Open shell','Reported agreement','11.30'],['Closed shell','Reported agreement','10.60']],'Thessaly cooperative agreement'),'greeceDec')
+    out+=block('greece','Greece · Thessaly','4 December 2026 · Reported terms of a growers’ cooperative agreement. The two prices apply to different shell conditions.',table(['Product','Basis','EUR/kg'],GREECE_QUOTES,'Thessaly cooperative agreement'),'greeceDec')
+    iran_rows = IRAN_ROWS
+    iran_fx = IRAN_FX
+    iran_usd = []
+    for variety, form, size, toman in iran_rows:
+        bounds = [int(value.replace(',', '')) for value in toman.split('–')]
+        precision = 3 if max(bounds) < min(rate for _, rate in iran_fx) else 2
+        iran_usd.append([variety, form, size, toman] + [
+            '–'.join(f'{value / rate:.{precision}f}' for value in bounds)
+            for _, rate in iran_fx])
+    iran_fx_note = '<p class="details">USD equivalents use the <a class="textlink" href="https://www.tgju.org/profile/price_dollar_rl/history">TGJU open-market USD closing rate</a> on each date (listed in rials, converted to toman): ' + '; '.join(f'{day}: {rate:,}' for day, rate in iran_fx) + ' toman per USD. These are currency conversions of domestic announced purchase rates, not export prices. The quality adjustment is not included in the conversion.</p>'
+    out+=block('iran','Iran · Announced purchase rates',
+        '13–16 December 2026 · 30-day payment terms. The announced rates in toman per kilogram were unchanged across the four dates. Depending on lot quality, the final purchase price may be up to 5% higher or lower.',
+        table(['Variety / product','Type','Size / grade as reported','Toman/kg'] +
+            [day + ' · USD/kg' for day, _ in iran_fx],
+            iran_usd,'Announced Iranian pistachio purchase rates and daily USD equivalents') + iran_fx_note)
     out+=block('units','Compare price units','This calculator changes weight units while keeping the currency and product unchanged.',"""<div class="convert"><label>Quoted price<input id="amount" type="number" min="0" step="any" value="11.30" inputmode="decimal"></label>
     <label>Currency<select id="currency"><option>EUR</option><option>USD</option><option>TRY</option><option>IRR</option><option>AUD</option><option>GBP</option><option>CNY</option></select></label>
     <label>Per<select id="weight"><option value="1">Kilogram</option><option value="0.45359237">Pound</option><option value="1000">Tonne</option></select></label>
     <output id="result" for="amount weight currency" aria-live="polite"></output></div>""")
-    make('/prices/','Pistachio prices','Local prices and exchange trades in Spain, Türkiye and Greece. Compare prices by weight.',out,labels='Nizip Turkish lira Reus Kerman Albacete Jaén Thessaly unit calculator')
+    make('/prices/','Pistachio prices','Local prices and exchange trades in Spain, Türkiye, Greece and Iran. Compare prices by weight.',out,labels='Nizip Turkish lira Reus Kerman Albacete Jaén Thessaly Iran Fandoghi Akbari Ahmad Aghaei Kaleh Ghouchi toman unit calculator')
 def product_page():
     out=title('Product guide','Pistachios & ingredients','Follow the nut from the shell to the factory. Each entry identifies a trade code, a market observation or a specific product formulation.')
     out+=toolsbar([(esc(a),'#'+slug(a)) for a,*_ in products])
