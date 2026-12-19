@@ -8,6 +8,10 @@ from .build import base, pages, stories, cited
 
 DATA = json.loads((base / 'localized_content.json').read_text())
 UI, EDITORIAL, TRADE = (DATA[k] for k in ('ui','editorial','trade'))
+from .buyer_guides import BUYER_GUIDE_TEXT
+for _lang, _entries in BUYER_GUIDE_TEXT.items():
+    if _lang != 'en':
+        EDITORIAL[_lang].update(_entries)
 TOP = ('/news/','/articles/','/trade/')
 TRADE_TITLE='Pistachio trade and production'
 TRADE_DESC='Annual imports and exports, selected bilateral flows and monthly shipment data.'

@@ -8,6 +8,7 @@ from django.conf import settings
 from django.http import HttpResponse
 from .build import base, pages, stories, index, date, session
 from . import localized_editorial as ed
+from .buyer_guides import BUYER_GUIDE_UI, BUYER_GUIDE_SOURCES
 
 UI = json.loads((base/'layout_ui.json').read_text())
 DATE_TEXT = {
@@ -128,6 +129,7 @@ def render_shared(request, lang, page, extra_publications):
     }
     from .harvest import HARVEST_COPY
     translations={**ed.TRADE[lang],**UI[lang],**common,'Growing regions':HARVEST_COPY[lang]['Growing regions']}
+    translations.update(BUYER_GUIDE_UI.get(lang, {}))
     if page in ('/', '/prices/'):
         translations.update(zip(MARKET_ROTATION_KEYS, MARKET_ROTATION_COPY[lang], strict=True))
     if page == '/prices/':
@@ -166,6 +168,11 @@ def render_shared(request, lang, page, extra_publications):
         return localized_url(lang,parsed.path)+(('?' + parsed.query) if parsed.query else '')+(('#'+parsed.fragment) if parsed.fragment else '')
 
     body=pages[page]
+    if lang not in BUYER_GUIDE_UI:
+        if page=='/prices/':
+            body=re.sub(r'<!--buyer-links-start-->.*?<!--buyer-links-end-->','',body,flags=re.S)
+        if page=='/articles/':
+            body=re.sub(r'<div data-item data-buying-guide\b.*?</a></div>','',body,flags=re.S)
     parts=page.strip('/').split('/')
     article=len(parts)==2 and parts[0] in ('news','articles')
     tag=LANG_TAG.get(lang,lang)
@@ -214,6 +221,8 @@ def render_shared(request, lang, page, extra_publications):
         head+='<style>html[dir=rtl] body,html[dir=rtl] h1,html[dir=rtl] h2,html[dir=rtl] h3{font-family:system-ui,sans-serif}html[dir=rtl] th,html[dir=rtl] td{text-align:start}html[dir=rtl] td bdi{unicode-bidi:isolate}html[dir=rtl] .credits,html[dir=rtl] .blurb,html[dir=rtl] .details{text-align:start}</style>'
     localized_index=[]
     for title,url,kind,labels,desc in index:
+        if lang not in BUYER_GUIDE_UI and url.strip('/').split('/')[-1] in BUYER_GUIDE_SOURCES:
+            continue
         localized_index.append([translations.get(title,title), link(url) or url,translations.get(kind,kind),labels,translations.get(desc,desc)])
     runtime={'messages':{x:translations[x] for x in ('No results. Try a country, market or product.','Explore the edition','result','results','Link copied','Page link','Enter a valid price of zero or more.')}, 'index':localized_index,
              'defaults':[localized_url(lang,'/'+k+'/') if ed.available(lang,'/'+k+'/') else '/'+k+'/' for k in ('news','articles','trade','markets','products')]}

@@ -114,3 +114,9 @@ brief('uzbekistan-nurabad','2026-05-05','Uzbekistan','Orchards','grove',
     """The programme identifies 5,000 hectares of intensive planting for 2026 within a longer plan for the district. Those areas describe planned development. The announcement does not establish how many trees have survived or started bearing.
 
 Trade records offer a separate baseline. Uzbekistan reported about 303 tonnes of pistachio exports in 2025, up from 195 tonnes in 2024. Those earlier shipments cannot be attributed to newly announced orchards.""",'uzb exfull ex24')
+
+# These guides share the editorial template, with distinct explanatory diagrams.
+from .buyer_guides import BUYER_GUIDE_TEXT, BUYER_GUIDE_SOURCES
+for _guide, (_art, _sources) in BUYER_GUIDE_SOURCES.items():
+    _copy = BUYER_GUIDE_TEXT['en'][_guide]
+    article(_guide,'Global','Market guides',_art,_copy['title'],_copy['deck'],_copy['copy'],_sources)

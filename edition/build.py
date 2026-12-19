@@ -4,6 +4,7 @@ from decimal import Decimal
 from random import Random
 import json,html,csv,datetime,re,unicodedata
 from .content import NEWS,ARTICLES
+from .buyer_guides import BUYER_GUIDE_ART, BUYER_GUIDE_SOURCES
 from . import features
 from .figures import regions,session,shipments,forms,crop,products
 from .events import calendar_markup, TITLE as EVENTS_TITLE, INTRO as EVENTS_INTRO
@@ -22,7 +23,11 @@ def path(s):return '/'+s['kind']+'/'+s['slug']+'/'
 def ic(name):
     paths={'search':'<circle cx="10.3" cy="10.3" r="7.4"/><path d="m16 16 5 5"/>','close':'<path d="m5 5 14 14M5 19 19 5"/>','world':'<circle cx="12" cy="12" r="9.6"/><ellipse cx="12" cy="12" rx="4.5" ry="9.6"/><path d="M2 12h20M4 6.5q8 3 16 0M4 17.5q8-3 16 0"/>','data':'<path d="M3 3v17h18M6 16l5-6 4 3 6-8"/>','menu':'<path d="M3 5h18M3 12h18M3 19h18"/>','mail':'<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m3 6 9 7 9-7"/>','copy':'<rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/>'}
     return '<svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+paths[name]+'</svg>'
-def pic(n):return f'<span class="photo {n}" aria-hidden="true"><i></i></span>'
+def pic(n):
+    if n in BUYER_GUIDE_ART:
+        return (f'<span class="photo buyer-illustration {n}" aria-hidden="true">'
+                f'<svg viewBox="0 0 600 300" width="600" height="300" preserveAspectRatio="xMidYMid slice">{BUYER_GUIDE_ART[n]}</svg></span>')
+    return f'<span class="photo {n}" aria-hidden="true"><i></i></span>'
 def src(k,short=False):
     a,b,c,url=refs[k]
     return f'<a class="cite" rel="noopener noreferrer" target="_blank" href="{esc(url)}">{esc(a)}'+('' if short else f' · {esc(b)} · {esc(c)}')+'</a>'
@@ -47,8 +52,12 @@ def change(current,last):
     if current is None or not last:return '—'
     n=100*(current/last-1)
     return f'<span class="{"pos" if n>=0 else "neg"}">{n:+.1f}%</span>'
-def table(heads,rows,caption='Data table',klass=''):
-    return f'<div class="scroll {klass}" tabindex="0" role="region" aria-label="{esc(caption)}"><table><thead><tr>'+''.join('<th scope="col">'+h+'</th>' for h in heads)+'</tr></thead><tbody>'+''.join('<tr>'+''.join('<td>'+str(z)+'</td>' for z in row)+'</tr>' for row in rows)+'</tbody></table></div>'
+def table(heads,rows,caption='Data table',klass='',totals=()):
+    def render_rows(items):
+        return ''.join('<tr>'+''.join('<td>'+str(z)+'</td>' for z in row)+'</tr>' for row in items)
+    return (f'<div class="scroll {klass}" tabindex="0" role="region" aria-label="{esc(caption)}"><table><thead><tr>'
+            +''.join('<th scope="col">'+h+'</th>' for h in heads)+'</tr></thead><tbody>'+render_rows(rows)
+            +'</tbody>'+('<tfoot>'+render_rows(totals)+'</tfoot>' if totals else '')+'</table></div>')
 def navlinks(active):
     menu=[('','Home'),('news','News'),('articles','Articles'),('prices','Prices'),('trade','Trade data'),('markets','Growing regions'),('products','Products'),('sources','Sources')]
     return ''.join('<a href="'+('/'+k+'/' if k else '/')+'"'+(' aria-current="page"' if k==active else '')+'>'+v+'</a>' for k,v in menu)
@@ -138,8 +147,7 @@ def tape():
                             +'</template>')
     return ('<section class="watch market-overview" aria-labelledby="market-heading"><div class="market-heading"><h2 class="watchtag" id="market-heading">'
             +ic('data')+' Market watch</h2><a class="textlink" href="/prices/">All prices</a></div><div class="market-cards">'+cards+'</div>'
-            +''.join(alternatives)+'<small class="details"><span>Products and price bases differ by market.</span> '
-            '<span>Published prices rotate every 10 minutes. This is not a live price feed.</span></small></section>')
+            +''.join(alternatives)+'</section>')
 
 def western_price_sections():
     sections=[]
@@ -174,7 +182,7 @@ def make(url,heading,sub,body,section=None,labels='',kind='Section'):
 <title>{esc(heading)} | MEVERDI</title><meta name="description" content="{esc(sub)}">
 <!--page-headers--><meta name="theme-color" content="#123e32">
 <link rel="icon" href="/assets/mark.svg" type="image/svg+xml"><link rel="preload" href="/assets/Headline.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/press.css?v=aranik-uniform-size"><script type="application/ld+json">{json.dumps(data).replace('<',chr(92)+'u003c')}</script>
+<link rel="stylesheet" href="/assets/press.css?v=buyer-guides"><script type="application/ld+json">{json.dumps(data).replace('<',chr(92)+'u003c')}</script>
 <script defer src="/assets/index.js?v=events-2027"></script><script defer src="/assets/press.js?v=market-rotation-10m"></script></head><body>
 {mast(section)}<main id="main" class="wrap{' home-edition' if url=='/' else ''}">{body}</main>{tail()}</body></html>"""
     if url in pages: raise ValueError('Duplicate edition route '+url)
@@ -253,23 +261,25 @@ def archive(rows,kind):
     opts=[('','All markets' if isn else 'All topics')]+[(t,t) for t in tags]
     out+='<!--published-updates--><section data-filterable>'+line_filter('Search '+kind,opts,topics)
     for s in rows:
-        out+=f'<div data-item data-key="{esc(field(s))}" data-topic-key="{esc(s["topic"])}" data-words="{esc(s["topic"])}">{card(s,"liststory",True)}</div>'
+        guide_attr=' data-buying-guide' if s['slug'] in BUYER_GUIDE_SOURCES else ''
+        out+=f'<div data-item{guide_attr} data-key="{esc(field(s))}" data-topic-key="{esc(s["topic"])}" data-words="{esc(s["topic"])}">{card(s,"liststory",True)}</div>'
     out+='<p data-empty hidden>No results. Try a shorter search or choose another category.</p></section>'
     make('/'+kind+'/', 'News' if isn else 'Articles & analysis','Market reporting by origin and topic.',out)
 def story_page(s):
     n=s['kind']=='news'
-    related=sorted([x for x in NEWS+ARTICLES if x!=s],key=lambda x:(x['region']!=s['region'],x['photo']==s['photo'],x['kind']==s['kind']))[:3]
+    related=sorted([x for x in NEWS+ARTICLES if x!=s and x['slug'] not in BUYER_GUIDE_SOURCES],key=lambda x:(x['region']!=s['region'],x['photo']==s['photo'],x['kind']==s['kind']))[:3]
     body=''.join('<h2>'+esc(t[2:])+'</h2>' if t.startswith('# ') else '<p>'+esc(t)+'</p>' for t in s['copy'].splitlines() if t.strip())
     area=next((r for r in regions if r[0]==s["region"]),None)
     market=''
     if area:
         name,loc,_,metric,period,*_=area
         market=f'<a class="marketfact" href="/markets/{slug(name)}/"><span class="kicker">{name}</span><strong>{metric}</strong><span>{esc(period)}</span><span class="textlink">View {name} market data</span></a>'
+    caption='MEVERDI editorial illustration' if s['slug'] in BUYER_GUIDE_SOURCES else 'Illustration generated for MEVERDI'
     block=f"""<div class="storypage"><article>
     <div class="crumb"><a href="/{s['kind']}/">{s['kind'].title()}</a> / {regionlink(s['region'])} / {esc(s['topic'])}</div>
     <h1>{esc(s['title'])}</h1><p class="deck">{esc(s['deck'])}</p>
     <div class="byline"><span>MEVERDI &nbsp; · &nbsp; {s['date_kind']} &nbsp; {date(s['date'])}</span><button class="copy">{ic('copy')} Copy link</button></div>
-    <figure>{pic(s['photo'])}<figcaption>Illustration generated for MEVERDI</figcaption></figure>
+    <figure>{pic(s['photo'])}<figcaption>{caption}</figcaption></figure>
     <div class="prose">{body}</div>
     <div class="footnotes"><h2>Sources</h2>{cited(s["refs"])}</div></article>
     <aside>{section("Related reading")}{briefList(related)}{market}<a class="textlink" href="/trade/">Explore trade data</a></aside></div>"""
@@ -304,20 +314,20 @@ def customs_csv():
                              'Calculated from IPA shipments and Iran Customs unit values; not an official annual return'])
         generated_assets[filename]=file.getvalue().encode('utf-8-sig')
     return f'<a href="/assets/{filename}" class="btn" download>Download customs data (CSV)</a>'
+def descending_weight(weight, *tie_breakers):
+    """For weight rankings, missing values follow all reported values."""
+    return (weight is None, -(weight or 0), *tie_breakers)
+
 def customs(direction):
     now=trade[direction+'full'];then=trade[direction+'24']
     countries = set(now) | set(then)
     iran_estimated = direction == 'ex' and 'Iran' not in countries
     (_, kg24, usd24), (_, kg25, usd25) = iran_calendar_estimate
-    if direction == 'ex':
-        if iran_estimated:
-            countries.add('Iran')
-        countries = sorted(
-            countries,
-            key=lambda n: (-(kg25 if iran_estimated and n == 'Iran' else (now.get(n, [None, None])[1] or 0)), n),
-        )
-    else:
-        countries = sorted(countries, key=lambda n: (-now.get(n, [0])[0], n))
+    if iran_estimated:
+        countries.add('Iran')
+    def latest_weight(n):
+        return kg25 if iran_estimated and n == 'Iran' else now.get(n, (None, None))[1]
+    countries = sorted(countries, key=lambda n: descending_weight(latest_weight(n), n))
     matrix=[]
     for n in countries:
         if iran_estimated and n == 'Iran':
@@ -332,17 +342,27 @@ def customs(direction):
     rendered = table(['Reporter','2024 t','2025 t','Weight YoY','2024 USD 000','2025 USD 000','2025 USD/kg'],matrix,'International trade')
     return rendered
 def routes(selected=None):
-    rows=[]
-    for origin,k in mirror.items():
-        if selected and selected!=origin:continue
-        for name,(v,q) in sorted(trade[k].items(),key=lambda x:-x[1][0]):
-            rows.append([regionlink(origin),regionlink(name),tonnes(q),f'{v:,.2f}',unit(v,q)])
+    entries=[(origin,name,value,weight)
+             for origin,k in mirror.items() if not selected or origin==selected
+             for name,(value,weight) in trade[k].items()]
+    entries.sort(key=lambda row: descending_weight(row[3], row[0], row[1]))
+    rows=[[regionlink(origin),regionlink(name),tonnes(weight),f'{value:,.2f}',unit(value,weight)]
+          for origin,name,value,weight in entries]
     return table(['Origin','Importer','Tonnes','USD 000','USD/kg'],rows,'Imports by origin')
 def route_finder():
     countries=[('','All origins')]+[(x,x) for x in sorted(mirror)]
     return '<div data-filterable data-pairs>'+line_filter('Search origin or importer',countries)+routes()+'<p data-empty hidden>No matching route in this selection.</p></div>'
-def comparison(data,what,a,b):
-    return table([what,a,b,'Change'],[[k,f'{x:,.2f}' if data is not crop else f'{x:,}',f'{y:,.2f}' if data is not crop else f'{y:,}',change(y,x)] for k,x,y in data],what+' comparison','total' if data is not shipments else '')
+def comparison(data,what,a,b,rank_weight=False):
+    def row(k,x,y):
+        return [k,f'{x:,.2f}' if data is not crop else f'{x:,}',
+                f'{y:,.2f}' if data is not crop else f'{y:,}',change(y,x)]
+    rows, summary = list(data), []
+    if rank_weight:
+        summary = [r for r in rows if r[0] in ('Total exports', 'World')]
+        rows = sorted((r for r in rows if r[0] not in ('Total exports','World')),
+                      key=lambda r: descending_weight(r[2],r[0]))
+    return table([what,a,b,'Change'],[row(*r) for r in rows],what+' comparison',
+                 'total' if data is not shipments else '',totals=[row(*r) for r in summary])
 def iran_export_panel():
     # IPA crop years begin in Mehr. Product weights sum the five reported shipment forms.
     reported = [
@@ -361,14 +381,18 @@ def iran_export_panel():
         return f'{round(value,-2):,.0f}'
     def interval(low, high):
         return f'{round(low,-2):,.0f}–{round(high,-2):,.0f}'
-    data = [[f'<bdi>{period}</bdi>', f'{net:,}', f'{eq:,}', 'Reported (IPA)'] for period,net,eq in reported]
+    observations = [(net,[f'<bdi>{period}</bdi>', f'{net:,}', f'{eq:,}', 'Reported (IPA)'])
+                    for period,net,eq in reported]
+    observations.append((scenario_net[1],['1405/09 · through day 28', rounded_estimate(scenario_net[1]),
+                                          rounded_estimate(scenario_eq[1]), '<strong>Estimated</strong>']))
+    data = [row for _,row in sorted(observations,key=lambda item: descending_weight(item[0]))]
     net_total, eq_total = (sum(row[i] for row in reported) for i in [1,2])
-    data += [
-        ['1405/09 · through day 28', rounded_estimate(scenario_net[1]), rounded_estimate(scenario_eq[1]), '<strong>Estimated</strong>'],
+    totals = [
         ['Total · 11 reported months', f'{net_total:,}', f'{eq_total:,}', 'Reported (IPA)'],
         ['Total · including estimate', rounded_estimate(net_total+scenario_net[1]), rounded_estimate(eq_total+scenario_eq[1]), 'Estimated'],
     ]
-    monthly = table(['Period (Solar Hijri)', 'Net weight (t)', 'In-shell equivalent (t)', 'Status'], data, 'Monthly shipments and estimate')
+    monthly = table(['Period (Solar Hijri)', 'Net weight (t)', 'In-shell equivalent (t)', 'Status'],
+                    data,'Monthly shipments and estimate','total',totals=totals)
     sensitivity = table(['Period (Solar Hijri)', 'Net weight (t)', 'In-shell equivalent (t)'],
                         [['Azar 1405 estimate through day 28', interval(scenario_net[0], scenario_net[-1]), interval(scenario_eq[0], scenario_eq[-1])]],
                         'Azar 1405 estimate through day 28')
@@ -392,8 +416,8 @@ def trade_page():
     out+='<p data-empty hidden>No matching reporter. Check the selected bilateral routes below.</p></div>'
     out+=iran_export_panel()
     out+=block('partners','Imports by origin · 2025','Selected routes as reported by the importing country. These figures overlap with national totals and cover only selected destinations. Import and export reports can differ because of valuation, timing and transit.',route_finder(),' '.join(mirror.values()))
-    out+=block('shipments','US export shipments','November 2026 compared with the same month a year earlier. The Administrative Committee for Pistachios tracks handler shipments. The total covers all destinations.',comparison(forms,'Product form','Nov 2025 t','Nov 2026 t')+'<h3>Selected destinations</h3>'+comparison(shipments,'Destination','Nov 2025 t','Nov 2026 t'),'nov novlb cali')
-    out+=block('crop','Pistachio production','In-shell tonnes by marketing year, USDA’s October 2026 assessment. The EU aggregate includes Spain, Italy and Greece.',comparison(crop,'Market','2024/25 t','2025/26 t'),'usdanew')
+    out+=block('shipments','US export shipments','November 2026 compared with the same month a year earlier. The Administrative Committee for Pistachios tracks handler shipments. The total covers all destinations.',comparison(forms,'Product form','Nov 2025 t','Nov 2026 t',rank_weight=True)+'<h3>Selected destinations</h3>'+comparison(shipments,'Destination','Nov 2025 t','Nov 2026 t',rank_weight=True),'nov novlb cali')
+    out+=block('crop','Pistachio production','In-shell tonnes by marketing year, USDA’s October 2026 assessment. The EU aggregate includes Spain, Italy and Greece.',comparison(crop,'Market','2024/25 t','2025/26 t',rank_weight=True),'usdanew')
     make('/trade/','Pistachio trade and production','Annual imports and exports, selected bilateral flows and monthly shipment data.',out,labels="Comtrade customs WITS origin shipments production volume")
 def compare_panel(name):
     parts=[]
@@ -603,6 +627,8 @@ def ecb_reference(currency):
 def prices_page():
     out=title('Market watch','Pistachio prices','Latest published rates by market. Each list shows its observation date, currency and price basis.')
     out+='<nav class="trade-shortcuts price-shortcuts" aria-label="Choose a market"><a href="#iran">Iran</a><a href="#nizip">Türkiye</a><a href="#spain">Spain</a><a href="#greece">Greece</a><a href="#us">United States</a><a href="#it">Italy</a><a href="#cn">China</a><a href="#units">Unit converter</a></nav>'
+    links=''.join(f'<li><a class="textlink" href="/articles/{slug}/">{esc(stories[slug]["title"])}</a></li>' for slug in BUYER_GUIDE_SOURCES)
+    out+='<!--buyer-links-start--><section class="price-buyer-guides" aria-labelledby="price-buyer-title"><h2 id="price-buyer-title">Wholesale buying guides</h2><ul>'+links+'</ul></section><!--buyer-links-end-->'
     out+=latest_price_sections()+western_price_sections()+china_price_section()
     out+=inline_ad('prices')
     out+=block('units','Compare price units','This calculator changes weight units while keeping the currency and product unchanged.',"""<div class="convert"><label>Quoted price<input id="amount" type="number" min="0" step="any" value="11.30" inputmode="decimal"></label>
@@ -644,7 +670,7 @@ def sources_page():
     <p><a href="https://www.iranpistachio.org/en/statistical-archive/previous-years">Iran Pistachio Association</a></p>
     <h2>Contracts, shipments and crops</h2><p>We distinguish exchange registrations, reported contracts and indicative market quotations. A handler shipment may reach customs in another period. Agricultural statistics use their publisher’s reporting season. Forecasts, new plantings and bearing areas each describe a different stage of production.</p>
     <h2>Ingredients</h2><p>The two modern fresh or dried pistachio headings separate in-shell nuts and kernels. Broad processed food headings can include other nuts or formulations. We use named product specifications and individual market reports for derivatives when separate customs data are unavailable.</p>
-    <h2>Editorial policy</h2><p>MEVERDI’s summaries link to the underlying material. Images are AI-generated illustrations. They do not document specific events. Commercial examples describe a supplier’s product. The small slot marked Advertisement currently promotes ARANIK and is separate from editorial coverage.</p>
+    <h2>Editorial policy</h2><p>MEVERDI’s summaries link to the underlying material. Editorial illustrations do not document specific events. Commercial examples describe a supplier’s product. The small slot marked Advertisement currently promotes ARANIK and is separate from editorial coverage.</p>
     <h2>Corrections</h2><p>Send the page link, the disputed figure and its source to <a class="textlink" href="mailto:editor@meverdi.com">editor@meverdi.com</a>.</p></div>"""+toolsbar([('Source directory','/sources/'),('Trade tables','/trade/')])
     make('/methodology/','How to read the data','Reporting periods, price types, trade coverage and corrections.',out)
     out=title('Advertisement','Advertise with MEVERDI','Clearly labelled placements for businesses in the pistachio trade.')+"""<div class="prose"><h2>Placement</h2><p>The main banner sits alongside the masthead on desktop and follows the headlines on the mobile front page. Additional placements are available between news and articles on the home page, and below the market tables before the converter on the prices page. Advertising is labelled and separate from editorial coverage and market data.</p><h2>Enquiries</h2><p>Include your business name, destination link, target market and preferred dates.</p><a class="btn" href="mailto:info@meverdi.com?subject=MEVERDI%20advertising">info@meverdi.com</a></div>"""
@@ -652,7 +678,7 @@ def sources_page():
 def compile_edition():
     home()
     archive(news,'news')
-    archive(sorted(ARTICLES, key=lambda a: a['slug'] not in ('organic-pistachios','iran-announced-rates','pistachio-coa')),'articles')
+    archive(sorted(ARTICLES, key=lambda a: 0 if a['slug'] in BUYER_GUIDE_SOURCES else 1 if a['slug'] in ('organic-pistachios','iran-announced-rates','pistachio-coa') else 2),'articles')
     for s in news+ARTICLES:story_page(s)
     markets()
     make('/events/', EVENTS_TITLE, EVENTS_INTRO, calendar_markup(title, line_filter), labels='pistachio exhibitions fairs food trade calendar 2027')

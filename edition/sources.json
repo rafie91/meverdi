@@ -334,5 +334,10 @@
     "Sampling and analysis for mycotoxins: Implementing Regulation (EU) 2023/2782",
     "Official sampling methods",
     "https://eur-lex.europa.eu/eli/reg_impl/2023/2782/oj"
-  ]
+  ],
+  "ucDavisPistachio": ["UC Davis Postharvest Research and Extension Center","Pistachio quality and storage","2025","https://postharvest.ucdavis.edu/produce-facts-sheets/pistachio"],
+  "usdaPistachioKernels": ["USDA Agricultural Marketing Service","Shelled pistachio grades and standards","Official standard","https://www.ams.usda.gov/grades-standards/shelled-pistachio-nut-grades-and-standards"],
+  "usdaPistachioInshell": ["USDA Agricultural Marketing Service","In-shell pistachio grades and standards","Official standard","https://www.ams.usda.gov/grades-standards/pistachios-shell-grades-and-standards"],
+  "euMycotoxinSampling": ["European Union","Sampling and analysis for mycotoxins","Implementing Regulation (EU) 2023/2782","https://eur-lex.europa.eu/eli/reg_impl/2023/2782/oj"],
+  "euContaminants": ["European Union","Maximum levels for certain contaminants in food","Regulation (EU) 2023/915","https://eur-lex.europa.eu/eli/reg/2023/915/oj/eng"]
 }
