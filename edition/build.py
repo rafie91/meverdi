@@ -570,9 +570,10 @@ def markets():
     make('/markets/','Growing regions',HARVEST_INTRO,out,labels='FAOSTAT harvested area hectares production tonnes orchards pistachio')
 
 
-IRAN_ROWS = [["Fandoghi","Open shell","28–30","3,400,000"],["Fandoghi","Open shell","30–32","3,370,000"],["Fandoghi","Closed shell","30–32","3,100,000"],["Akbari","Open shell","20–22","3,800,000–4,000,000"],["Akbari","Open shell","22–24","3,600,000–3,800,000"],["Akbari","Closed shell","20–22","3,300,000"],["Akbari","Closed shell","22–24","3,250,000"],["Ahmad Aghaei","Open shell","24–26","3,500,000–3,600,000"],["Ahmad Aghaei","Open shell","26–28","3,400,000–3,500,000"],["Ahmad Aghaei","Closed shell","24–26","3,200,000"],["Ahmad Aghaei","Closed shell","26–28","3,150,000"],["Kaleh Ghouchi","Open shell","22–24","3,400,000–3,500,000"],["Kaleh Ghouchi","Open shell","24–26","3,300,000–3,400,000"],["Kaleh Ghouchi","Closed shell","22–24","3,150,000"],["Dried unripe pistachios","Kaldar","10–20%","7,300,000–7,500,000"],["Dried unripe pistachios","Kaldar","20–30%","6,800,000–7,000,000"],["Dried unripe pistachios","Kaldar","30–40%","6,400,000–6,600,000"]]
+IRAN_ROWS = [["Fandoghi","Open shell","28–30","3,450,000"],["Fandoghi","Open shell","30–32","3,400,000"],["Fandoghi","Open shell","32–34","3,350,000"],["Fandoghi","Closed shell","30–32","3,150,000"],["Akbari","Open shell","20–22","3,700,000"],["Akbari","Open shell","22–24","3,600,000"],["Akbari","Closed shell","20–22","3,250,000"],["Akbari","Closed shell","22–24","3,200,000"],["Ahmad Aghaei","Open shell","24–26","3,500,000"],["Ahmad Aghaei","Open shell","26–28","3,450,000"],["Ahmad Aghaei","Closed shell","24–26","3,250,000"],["Ahmad Aghaei","Closed shell","26–28","3,200,000"],["Kaleh Ghouchi","Open shell","22–24","3,500,000"],["Kaleh Ghouchi","Open shell","24–26","3,450,000"],["Kaleh Ghouchi","Closed shell","22–24","3,200,000"],["Dried unripe pistachios","Kaldar","10–20%","6,700,000"],["Dried unripe pistachios","Kaldar","20–30%","6,600,000"],["Dried unripe pistachios","Kaldar","30–40%","6,500,000"]]
 
-IRAN_FX = [('2026-12-13', 288500), ('2026-12-14', 285200), ('2026-12-15', 285500), ('2026-12-16', 287500)]
+IRAN_FX = [('2026-12-13', 288500), ('2026-12-14', 285200), ('2026-12-15', 285500), ('2026-12-16', 287500), ('2026-12-20', 289710)]
+# 2026-12-20: TGJU same-day USD free-market bulletin (not a closing quote): https://www.tgju.org/news/4046778
 
 SPAIN_QUOTES = [['Reus','Kerman grano 20/22','5.60'],['Albacete','Kerman grano 20/22','9.50']]
 
