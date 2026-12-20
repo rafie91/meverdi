@@ -8,6 +8,15 @@ def article(slug,market,topic,photo,title,deck,copy,sources):
     ARTICLES.append(dict(slug=slug,date='2026-12-19',region=market,topic=topic,photo=photo,
         title=title,deck=deck,copy=copy,refs=sources.split(),kind='articles',date_kind='Edition'))
 
+brief('nizip-week-51-in-shell','2026-12-18','Türkiye','Exchange','shell',
+    "Nizip records 608 tonnes of in-shell Antep pistachio trades in a week",
+    "Boz Kavlak made up 56% of the registered weight in the exchange’s Antep in-shell category for 14–18 December.",
+    """The Nizip Commodity Exchange logged 160 transactions covering 608.27 tonnes in its Antep in-shell pistachio category in the week ending 18 December 2026. That category includes a separate roasted line and excludes the separately listed Siirt pistachios.
+
+Boz Kavlak accounted for 340.42 tonnes across 85 transactions. The exchange reported averages of TRY 727.66 per kg for HMS and TRY 712.33 per kg for HTS. These are separate registration codes, not two dates or two quotes for delivery.
+
+For buyers, the weekly figures give a local benchmark for this product. Compare offers on the same grade, preparation and delivery terms; the bulletin is not an export quotation or a Türkiye-wide average.""",'nizw51','Period end')
+
 brief('nizip-kernels','2026-12-18','Türkiye','Exchange','kernels',
     'Nizip records 16 kernel trades in a single session',
     'A little over 10.29 tonnes of pistachio kernels changed hands across the categories listed by the exchange.',
