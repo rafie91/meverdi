@@ -142,6 +142,7 @@ def render_shared(request, lang, page, extra_publications):
         translations.update(ITALY_LOCALED[lang])
     translations.update({photo['labels']['en']: photo['labels'][lang] for photo in EDITORIAL_PHOTOS.values()})
     translations['Reference photo'] = PHOTO_CAPTIONS[lang]
+    translations['Resized for web'] = {'fa':'تغییر اندازه برای وب','tr':'Web için yeniden boyutlandırıldı','ar':'تغيير الحجم للويب','ru':'Размер изменён для веба','zh':'已调整为网页尺寸','it':'Ridimensionata per il web','de':'Für das Web verkleinert'}[lang]
     if lang in ('ar', 'ru', 'zh', 'it'):
         illustration = {
             'ar': 'رسم توضيحي من MEVERDI', 'ru': 'Иллюстрация редакции MEVERDI',

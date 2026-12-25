@@ -147,3 +147,17 @@ from .daily_news_20261225 import DAILY_META, DAILY_TEXT
 for _slug, _day, _market, _topic, _refs in DAILY_META:
     _item=DAILY_TEXT['en'][_slug]
     brief(_slug,_day,_market,_topic,'',_item['title'],_item['deck'],_item['copy'],_refs)
+
+# Source-verified reference photographs for the seven 25 December newsroom briefs.
+_NEWS_PHOTO_MAP = {
+  "iran-export-offers-december": "news-iran-offers",
+  "mahvelat-psyllid-prototype": "news-iran-orchard",
+  "turkiye-production-2026-final": "news-turkiye-harvest",
+  "turkiye-pistachio-export-rebound-2026": "news-turkiye-trade",
+  "us-farm-law-export-promotion": "news-usa-farm",
+  "bronte-pdo-consultation": "news-italy-bronte",
+  "italy-pistachio-import-reliance": "news-italy-imports"
+}
+for _story in NEWS:
+    if _story['slug'] in _NEWS_PHOTO_MAP:
+        _story['photo'] = _NEWS_PHOTO_MAP[_story['slug']]

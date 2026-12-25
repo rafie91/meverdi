@@ -48,8 +48,10 @@ def pic(n, *, article=False):
     return f'<span class="photo {n}" aria-hidden="true"><i></i></span>'
 def photo_caption(n):
     photo=EDITORIAL_PHOTOS[n]
-    return (f'<span>Reference photo</span> · <a href="{esc(photo["page"])}" rel="noopener">{esc(photo["artist"])}</a>'
-            f' · <a href="{esc(photo["license_url"])}" rel="noopener">{esc(photo["license"])}</a>')
+    label = f' · <span>{esc(photo["labels"]["en"])}</span>' if photo.get("resized") else ''
+    resized = ' · <span>Resized for web</span>' if photo.get("resized") else ''
+    return (f'<span>Reference photo</span>{label} · <a href="{esc(photo["page"])}" rel="noopener">{esc(photo["artist"])}</a>'
+            f' · <a href="{esc(photo["license_url"])}" rel="noopener">{esc(photo["license"])}</a>{resized}')
 
 def src(k,short=False):
     a,b,c,url=refs[k]

@@ -264,5 +264,145 @@
     "width": 900,
     "height": 675,
     "file": "editorial-photo-export-grades.webp"
+  },
+  "news-iran-offers": {
+    "page": "https://commons.wikimedia.org/wiki/File:Pistacchi_iraniani.jpg",
+    "artist": "SIG SG 510",
+    "license": "CC0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "labels": {
+      "en": "Iranian in-shell pistachios",
+      "fa": "پسته ایرانی با پوست",
+      "tr": "İran kabuklu fıstığı",
+      "ar": "فستق إيراني بقشره",
+      "ru": "Иранские фисташки в скорлупе",
+      "zh": "伊朗带壳开心果",
+      "it": "Pistacchi iraniani in guscio",
+      "de": "Iranische Pistazien in der Schale"
+    },
+    "width": 544,
+    "height": 800,
+    "file": "news-iran-offers.webp",
+    "resized": true
+  },
+  "news-iran-orchard": {
+    "page": "https://commons.wikimedia.org/wiki/File:%D8%A8%D8%A7%D8%BA%D8%A7%D8%AA_%D9%BE%D8%B3%D8%AA%D9%87_%D8%AC%D8%B9%D9%81%D8%B1%D8%A2%D8%A8%D8%A7%D8%AF_%D8%A7%D9%84%D8%A8%D8%B1%D8%B2_01.jpg",
+    "artist": "Bashiri.ba",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "labels": {
+      "en": "Pistachios on a branch in Jafarabad, Alborz, Iran",
+      "fa": "پسته روی شاخه در جعفرآباد البرز ایران",
+      "tr": "İran, Elburz Caferabad’da dalında fıstık",
+      "ar": "فستق على غصن في جعفر آباد، ألبرز، إيران",
+      "ru": "Фисташки на ветке в Джафарабаде, Альборз, Иран",
+      "zh": "伊朗厄尔布尔士贾法拉巴德枝头的开心果",
+      "it": "Pistacchi sui rami a Jafarabad, Alborz, Iran",
+      "de": "Pistazien am Zweig in Jafarabad, Alborz, Iran"
+    },
+    "width": 600,
+    "height": 800,
+    "file": "news-iran-orchard.webp",
+    "resized": true
+  },
+  "news-turkiye-harvest": {
+    "page": "https://commons.wikimedia.org/wiki/File:Pistacia_vera_harvest_in_Gaziantep,_Turkey.jpg",
+    "artist": "Orhan Erkılıç (VOA)",
+    "license": "Public domain",
+    "license_url": "https://commons.wikimedia.org/wiki/File:Pistacia_vera_harvest_in_Gaziantep,_Turkey.jpg",
+    "labels": {
+      "en": "Pistachio harvest in Gaziantep, Türkiye",
+      "fa": "برداشت پسته در غازی‌عینتاب ترکیه",
+      "tr": "Gaziantep’te Antep fıstığı hasadı",
+      "ar": "حصاد الفستق في غازي عنتاب، تركيا",
+      "ru": "Сбор фисташек в Газиантепе, Турция",
+      "zh": "土耳其加济安泰普开心果采收",
+      "it": "Raccolta di pistacchi a Gaziantep, Turchia",
+      "de": "Pistazienernte in Gaziantep, Türkei"
+    },
+    "width": 1100,
+    "height": 619,
+    "file": "news-turkiye-harvest.webp",
+    "resized": true
+  },
+  "news-turkiye-trade": {
+    "page": "https://commons.wikimedia.org/wiki/File:Gaziantep_1250638.jpg",
+    "artist": "Nevit Dilmen (talk)",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "labels": {
+      "en": "Close-up of in-shell pistachios in Gaziantep",
+      "fa": "نمای نزدیک پسته با پوست در غازی‌عینتاب",
+      "tr": "Gaziantep’te kabuklu Antep fıstığı",
+      "ar": "لقطة مقرّبة للفستق بقشره في غازي عنتاب",
+      "ru": "Фисташки в скорлупе в Газиантепе крупным планом",
+      "zh": "加济安泰普带壳开心果特写",
+      "it": "Pistacchi in guscio a Gaziantep, dettaglio",
+      "de": "Pistazien in der Schale in Gaziantep, Nahaufnahme"
+    },
+    "width": 1067,
+    "height": 800,
+    "file": "news-turkiye-trade.webp",
+    "resized": true
+  },
+  "news-usa-farm": {
+    "page": "https://commons.wikimedia.org/wiki/File:Kaleghouchi_pistachio_trees_at_Roney_Farms_(2024)-104A6838.jpg",
+    "artist": "Frank Schulenburg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "labels": {
+      "en": "Kaleghouchi pistachio orchard at Roney Farms, California, 2024",
+      "fa": "باغ پسته کله‌قوچی مزرعه رونی در کالیفرنیا، ۲۰۲۴",
+      "tr": "Kaliforniya Roney Farms Kaleghouchi fıstık bahçesi, 2024",
+      "ar": "بستان فستق كاله قوتشي في مزرعة روني، كاليفورنيا، 2024",
+      "ru": "Сад фисташек Калегучи на ферме Рони, Калифорния, 2024",
+      "zh": "加利福尼亚州Roney农场的Kaleghouchi开心果园，2024年",
+      "it": "Pistacchieto Kaleghouchi a Roney Farms, California, 2024",
+      "de": "Kaleghouchi-Pistazienplantage bei Roney Farms, Kalifornien, 2024"
+    },
+    "width": 1100,
+    "height": 733,
+    "file": "news-usa-farm.webp",
+    "resized": true
+  },
+  "news-italy-bronte": {
+    "page": "https://commons.wikimedia.org/wiki/File:Pistacchio_di_Bronte_in_maturazione.jpg",
+    "artist": "Fabio Ingrosso from Italy",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "labels": {
+      "en": "Ripening Bronte pistachios in Sicily",
+      "fa": "پسته برونته در حال رسیدن در سیسیل",
+      "tr": "Sicilya’da olgunlaşan Bronte fıstığı",
+      "ar": "فستق برونتي في مرحلة النضج بصقلية",
+      "ru": "Созревающие фисташки Бронте на Сицилии",
+      "zh": "西西里岛正在成熟的布龙泰开心果",
+      "it": "Pistacchi di Bronte in maturazione in Sicilia",
+      "de": "Reifende Bronte-Pistazien auf Sizilien"
+    },
+    "width": 500,
+    "height": 375,
+    "file": "news-italy-bronte.webp",
+    "resized": true
+  },
+  "news-italy-imports": {
+    "page": "https://commons.wikimedia.org/wiki/File:Pistacchi.jpg",
+    "artist": "Assianir",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "labels": {
+      "en": "A pile of in-shell pistachios",
+      "fa": "توده‌ای از پسته با پوست",
+      "tr": "Kabuklu fıstık yığını",
+      "ar": "كومة من الفستق بقشره",
+      "ru": "Фисташки в скорлупе",
+      "zh": "一堆带壳开心果",
+      "it": "Pistacchi in guscio",
+      "de": "Pistazien in der Schale"
+    },
+    "width": 600,
+    "height": 800,
+    "file": "news-italy-imports.webp",
+    "resized": true
   }
 }
