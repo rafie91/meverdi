@@ -31,7 +31,7 @@ def ic(name):
 def pic(n, *, article=False):
     if n in EDITORIAL_PHOTOS:
         photo=EDITORIAL_PHOTOS[n]
-        alt=photo['labels']['en'] if article else ''
+        alt=photo['labels']['en']
         loading='fetchpriority="high"' if article else 'loading="lazy"'
         return (f'<span class="photo editorial-photo {n}">'
                 f'<img src="/assets/{esc(photo["file"])}" width="{photo["width"]}" height="{photo["height"]}" '
@@ -159,22 +159,16 @@ def tape():
     market_names=(('ir','Iran'),('tr','Türkiye'),('us','United States'),('it','Italy'))
     from .market_trends import series_for, source_links
     pools=market_rotation()
-    # Rotate only comparable grades while retaining the complete prices table.
-    pools={key: ([q for q in quotes if len(series_for(key,q)[1])>=2] or quotes) for key,quotes in pools.items()}
-    cards=''.join(market_card(key,country,pools[key][0]) for key,country in market_names)
-    alternatives=[]
-    for key,country in market_names:
-        distinct={quote[1]:quote for quote in reversed(pools[key])}
-        deck=list(distinct.values())
-        Random(key).shuffle(deck)
-        alternatives.append(f'<template data-market-options="{key}">'
-                            +''.join(market_card(key,country,quote,visible=False) for quote in deck)
-                            +'</template>')
+    # Stable, named benchmarks; do not rotate a kernel into an in-shell card.
+    benchmarks={'ir':('Fandoghi','Open shell','28–30'),'tr':('Boz kavlak','HMS'),
+                'us':('Roasted & salted · California',),'it':('Catania · Grade 1',)}
+    cards=''.join(market_card(key,country,next(q for q in pools[key] if q[4]==benchmarks[key])) for key,country in market_names)
     return ('<section class="watch market-overview" aria-labelledby="market-heading"><div class="market-heading"><h2 class="watchtag" id="market-heading">'
-            +ic('data')+' Market watch</h2><a class="textlink" href="/prices/">All prices</a></div><div class="market-cards">'+cards+'</div>'
-            +''.join(alternatives)+source_links()+'</section>')
+            +ic('data')+' <span>Selected benchmarks by product</span></h2><a class="textlink" href="/prices/">All prices</a></div><p class="benchmark-note">Market prices are not like-for-like across different grades and markets.</p><div class="market-cards">'+cards+'</div>'
+            +source_links()+'</section>')
 
 def western_price_sections():
+    from .market_trends import price_trend_cell
     sections=[]
     quotes=western_quotes()
     for key, country in [('us','United States'),('it','Italy')]:
@@ -183,11 +177,11 @@ def western_price_sections():
             product=' · '.join(f'<span>{esc(part)}</span>' for part in grade)
             market=(f'<a class="textlink" href="{esc(url)}">{esc(basis)}</a> · '
                     f'<time datetime="{esc(day)}"><bdi>{esc(day)}</bdi></time>')
-            rows.append((product,market,highlighted_price(dollars.removeprefix('$'),esc(original))))
+            rows.append((product,market,highlighted_price(dollars.removeprefix('$'),esc(original)),price_trend_cell(key,(url,dollars,day,basis,grade,original))))
         fx=(f'<p class="details"><a class="textlink" href="{esc(IT_FX_REPORT)}">ECB · EUR/USD</a>'
             ' · <bdi>1 EUR = 1.0711 USD</bdi></p>' if key=='it' else '')
         sections.append(block(key,country,'Products and price bases differ by market.',
-                              table(['Product','Market and date','Latest price per kg'],rows,country)+fx,''))
+                              table(['Product','Market and date','Latest price per kg','Price change and history'],rows,country)+fx,''))
     return ''.join(sections)
 
 def tail(home=False):
@@ -202,7 +196,7 @@ index=[]
 def make(url,heading,sub,body,section=None,labels='',kind='Section'):
     if section is None:section=url.strip('/').split('/')[0]
     data={'@context':'https://schema.org','@type':'NewsArticle' if kind=='News' else ('Article' if kind=='Article' else ('AboutPage' if url==ABOUT_PATH else 'WebPage')),'name':heading,'description':sub,'inLanguage':'en'}
-    if kind in ['News','Article']:data.update(headline=heading,publisher={'@type':'Organization','name':'MEVERDI'})
+    if kind in ['News','Article']:data.update(headline=heading,publisher={'@type':'Organization','name':'MEVERDI'},author={'@type':'Organization','name':'MEVERDI Editorial Team','url':'https://meverdi.com/about/'})
     if kind == 'Article' and url.strip('/').split('/')[-1] in SERIES_SLUGS:
         data['datePublished'] = stories[url.strip('/').split('/')[-1]]['date']
     template=f"""<!doctype html>
@@ -210,8 +204,8 @@ def make(url,heading,sub,body,section=None,labels='',kind='Section'):
 <title>{esc(heading)} | MEVERDI</title><meta name="description" content="{esc(sub)}"><meta property="og:site_name" content="MEVERDI">
 <!--page-headers--><!--social-meta--><meta name="theme-color" content="#123e32">
 <link rel="icon" href="/assets/mark.svg" type="image/svg+xml"><link rel="preload" href="/assets/Headline.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/press.css?v=market-trends-v1"><script type="application/ld+json">{json.dumps(data).replace('<',chr(92)+'u003c')}</script>
-<script defer src="/assets/index.js?v=market-landing-v1"></script><script defer src="/assets/press.js?v=market-rotation-10m"></script></head><body>
+<link rel="stylesheet" href="/assets/press.css?v=market-audit-v2"><script type="application/ld+json">{json.dumps(data).replace('<',chr(92)+'u003c')}</script>
+<script defer src="/assets/index.js?v=market-landing-v1"></script><script defer src="/assets/press.js?v=market-audit-v2"></script></head><body>
 {mast(section, advertise=(url != ABOUT_PATH))}<main id="main" class="wrap{' home-edition' if url=='/' else ''}">{body}</main>{tail(url=='/')}</body></html>"""
     if url in pages: raise ValueError('Duplicate edition route '+url)
     pages[url]=template
@@ -275,7 +269,7 @@ def frontdata():
     rows=[]
     for name in import_markets:
         v,q=tr[name]
-        rows.append([regionlink(name),f'{q/1000:,.0f} t',change(q,prev.get(name,(None,None))[1]),f'${v/1000:,.1f}m'])
+        rows.append([regionlink(name),f'{q/1000:,.2f} t',change(q,prev.get(name,(None,None))[1]),f'${v/1000:,.1f}m'])
     return f"""<div class="regiongrid sectiongap"><section id="home-growing-regions">{section('Growing regions','/markets/','All regions')}
     <p class="small">{YEAR} · <span>In-shell production</span></p>
     <div class="around">{''.join(growing)}</div>
@@ -315,7 +309,7 @@ def archive(rows,kind):
         guide_attr=' data-buying-guide' if s['slug'] in BUYER_GUIDE_SOURCES else ''
         out+=f'<div data-item{guide_attr} data-key="{esc(field(s))}" data-topic-key="{esc(s["topic"])}" data-words="{esc(s["topic"])}">{card(s,"liststory",True)}</div>'
     out+='<p data-empty hidden>No results. Try a shorter search or choose another category.</p></section>'
-    make('/'+kind+'/', 'News' if isn else 'Articles & analysis','Market reporting by origin and topic.',out)
+    make('/'+kind+'/', 'News' if isn else 'Articles & analysis', 'Market news on harvests, price movements, exports and developments in the pistachio industry.' if isn else 'Practical guides and analysis on pistachio grades, quality, trade, safety and processing.',out)
 def story_page(s):
     n=s['kind']=='news'
     related=sorted([x for x in NEWS+ARTICLES if x!=s and x['slug'] not in BUYER_GUIDE_SOURCES],key=lambda x:(x['region']!=s['region'],x['photo']==s['photo'],x['kind']==s['kind']))[:3]
@@ -334,7 +328,7 @@ def story_page(s):
     block=f"""<div class="storypage"><article>
     <div class="crumb"><a href="/{s['kind']}/">{s['kind'].title()}</a> / {regionlink(s['region'])} / {esc(s['topic'])}</div>
     <h1>{esc(s['title'])}</h1><p class="deck">{esc(s['deck'])}</p>
-    <div class="byline"><span>MEVERDI &nbsp; · &nbsp; {s['date_kind']} &nbsp; {date(s['date'])}</span><button class="copy">{ic('copy')} Copy link</button></div>
+    <div class="byline"><span><a href="/about/" rel="author">MEVERDI Editorial Team</a> &nbsp; · &nbsp; {s['date_kind']} &nbsp; <time datetime="{s['date']}">{date(s['date'])}</time></span><button class="copy">{ic('copy')} Copy link</button></div>
     <figure>{pic(s['photo'],article=True)}<figcaption>{caption}</figcaption></figure>
     <div class="prose">{body}</div>
     <div class="footnotes"><h2>Sources</h2>{cited(s["refs"])}</div></article>
@@ -344,7 +338,7 @@ def story_page(s):
 mirror={'United States':'fromUSA','Spain':'fromESP','Italy':'fromITA','Greece':'fromGRC','Australia':'fromAUS','Türkiye':'fromTUR','Uzbekistan':'fromUZB','Iran':'wIran','Argentina':'aTrade','Syria':'syrtrade','Tunisia':'tuntrade','Afghanistan':'afgtrade'}
 def unit(v,q):
     return f'{v*1000/q:,.2f}' if q else '—'
-def tonnes(q):return f'{q/1000:,.3f}'.rstrip('0').rstrip('.') if q else '—'
+def tonnes(q):return f'{q/1000:,.2f}' if q is not None else '—'
 def toolsbar(items):
     return '<div class="inpage">'+''.join(f'<a href="{link}">{label}</a>' for label,link in items)+'</div>'
 def block(id,heading,intro,content,keys=''):
@@ -404,6 +398,8 @@ def routes(selected=None):
     entries.sort(key=lambda row: descending_weight(row[3], row[0], row[1]))
     rows=[[regionlink(origin),regionlink(name),tonnes(weight),f'{value:,.2f}',unit(value,weight)]
           for origin,name,value,weight in entries]
+    if selected:
+        return table(['Importer','Tonnes','USD 000','USD/kg'],[row[1:] for row in rows],'Imports by origin')
     return table(['Origin','Importer','Tonnes','USD 000','USD/kg'],rows,'Imports by origin')
 def route_finder():
     countries=[('','All origins')]+[(x,x) for x in sorted(mirror)]
@@ -551,9 +547,15 @@ def markets():
     for name,loc,area,metric,period,r,paragraph,r2,related in regions:
         key=slug(name)
         heading, summary = (MARKET_COPY['italy_title'], MARKET_COPY['italy_deck']) if key=='italy' else (name, loc)
+        if key=='iran':
+            from .iran_profile import TITLE, DESC
+            heading, summary=TITLE,DESC
         country=title(f'<a href="/markets/">Growing regions</a> &nbsp; / &nbsp; <span>{esc(area)}</span>',esc(heading),esc(summary))
         if key=='italy':
             country+=italy_bronte_panel()
+        if key=='iran':
+            from .iran_profile import markup
+            country+=markup()
         country+=f'<div class="report"><div><strong>{metric}</strong><span>{esc(period)}</span></div><p>{esc(paragraph)}</p></div>'+dataNote(' '.join(dict.fromkeys([r,r2])))
         rows=[];ks=[]
         for label,k in [('Imports','im'),('Exports','ex')]:
@@ -687,6 +689,7 @@ refs['nizlatest'] = ['Nizip Commodity Exchange','Daily bulletin; select each obs
 
 def latest_price_sections(copy=None, varieties=None, nizip_products=None, *, keys=None):
     """Render one latest rate per grade/basis using the same table in every locale."""
+    from .market_trends import price_trend_cell
     copy = EN_PRICE_COPY if copy is None else copy
     varieties = varieties or {}
     latest_date, fx_rate = max(IRAN_FX, key=lambda item: item[0])
@@ -698,16 +701,19 @@ def latest_price_sections(copy=None, varieties=None, nizip_products=None, *, key
         precision = 3 if max(bounds) < fx_rate else 2
         dollars = '–'.join(f'{value/fx_rate:.{precision}f}' for value in bounds)
         amount = highlighted_price(dollars, f'{esc(raw)} {esc(copy["toman"])}')
-        iran.append((esc(name), f'{esc(basis)} · <bdi>{esc(size)}</bdi>', amount))
+        grade=('Dried unripe pistachios' if form=='Kaldar' else variety,form,size)
+        trend=price_trend_cell('ir',('/prices/#iran','',latest_date,'Announced rate',grade,''))
+        iran.append((esc(name), f'{esc(basis)} · <bdi>{esc(size)}</bdi>', amount,trend))
     labels = nizip_products or {}
     tr = [(esc(labels.get(product,product)), f'{esc(kind)} · <time datetime="{day}"><bdi>{day}</bdi></time>'
            + (f' · ECB <time datetime="{nizip_fx_date(day)}"><bdi>{nizip_fx_date(day)}</bdi></time>'
               if nizip_fx_date(day) != day else ''),
-           price_with_usd(mean, 'TRY', nizip_fx_date(day)))
+           price_with_usd(mean, 'TRY', nizip_fx_date(day)),price_trend_cell('tr',('/prices/#nizip','',day,'Registered trade',(product,kind),'')))
           for (product,kind),(mean,day) in NIZIP_LATEST.items()]
-    es = [(esc(product), esc(market), price_with_usd(amount, 'EUR', ECB_MARKET_FIXING['spain']))
+    missing='<small class="trend-missing">No comparable previous quote</small>'
+    es = [(esc(product), esc(market), price_with_usd(amount, 'EUR', ECB_MARKET_FIXING['spain']),missing)
           for market, product, amount in SPAIN_QUOTES]
-    gr = [(esc(copy['open' if kind == 'Open shell' else 'closed']), '—', price_with_usd(amount, 'EUR', ECB_MARKET_FIXING['greece']))
+    gr = [(esc(copy['open' if kind == 'Open shell' else 'closed']), '—', price_with_usd(amount, 'EUR', ECB_MARKET_FIXING['greece']),missing)
           for kind, _, amount in GREECE_QUOTES]
     fx_url = IRAN_FX_SOURCE_URLS.get(latest_date, 'https://www.tgju.org/profile/price_dollar_rl/history')
     fx_text = f'<p class="details">{esc(copy["fx"])} <a class="textlink" href="{esc(fx_url)}">TGJU</a> · <bdi>1 USD = {fx_rate:,} {esc(copy["toman"])}</bdi></p>'
@@ -724,12 +730,12 @@ def latest_price_sections(copy=None, varieties=None, nizip_products=None, *, key
             note = f'<time datetime="{observed}"><bdi>{observed}</bdi></time> · ' + note
         local_fx = fx_text if key == 'iran' else ecb_fx_note(ECB_MARKET_FIXING[key], include_try=key == 'nizip')
         if key == 'nizip':
-            local_fx = ''.join(ecb_fx_note(day, include_try=True) for day in sorted({nizip_fx_date(day) for _,day in NIZIP_LATEST.values()}, reverse=True))
+            local_fx = '<details class="fx-details"><summary>Exchange rates by fixing date</summary>'+''.join(ecb_fx_note(day, include_try=True) for day in sorted({nizip_fx_date(day) for _,day in NIZIP_LATEST.values()}, reverse=True))+'</details>'
         details = ''
         if keys is None and key in PRICE_PATHS:
             details = f'<p class="details"><a class="textlink" href="{PRICE_PATHS[key]}">{esc(MARKET_COPY[key + "_link"])}</a></p>'
         sections.append(block(key, heading, note,
-                              table([esc(h) for h in copy['headings']], rows, copy['titles'][i]) + local_fx + details, source))
+                              table([esc(h) for h in copy['headings']]+['Price change and history'], rows, copy['titles'][i]) + local_fx + details, source))
     return ''.join(sections)
 
 # Daily published range from Shuangfu's own market bulletin (开心果, 公斤).
@@ -749,9 +755,9 @@ def china_price_section():
         f'<time datetime="{esc(fixing)}"><bdi>{esc(fixing)}</bdi></time> · '
         f'<bdi>1 EUR = {factors["USD"]:.4f} USD = {factors["CNY"]:.4f} CNY</bdi></p>')
     return block('cn','China','Local wholesale quotation, not a national average.',
-                 table(['Product','Market and date','Latest price per kg'],
+                 table(['Product','Market and date','Latest price per kg','Price change and history'],
                        [('Pistachios · grade and origin not specified', market,
-                         highlighted_price(usd, f'{cny} CNY/kg'))],'China')+fx)
+                         highlighted_price(usd, f'{cny} CNY/kg'),'<small class="trend-missing">No comparable previous quote</small>')],'China')+fx)
 
 def ecb_reference(currency):
     ccy=esc(currency)

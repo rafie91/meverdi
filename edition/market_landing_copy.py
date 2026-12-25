@@ -3,7 +3,7 @@
 PRICE_PATHS = {'iran': '/prices/iran/', 'nizip': '/prices/nizip/'}
 PRICE_KEYS_BY_PATH = {path: key for key, path in PRICE_PATHS.items()}
 ITALY_PATH = '/markets/italy/'
-MARKET_PUBLIC_PATHS = (*PRICE_PATHS.values(), ITALY_PATH)
+MARKET_PUBLIC_PATHS = (*PRICE_PATHS.values(), ITALY_PATH, '/markets/iran/')
 BRONTE_SOURCES = {
     'bronte_spec': 'https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52016XC1101(05)',
     'bronte_approval': 'https://eur-lex.europa.eu/eli/reg_impl/2017/332/oj/eng',

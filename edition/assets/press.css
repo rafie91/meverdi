@@ -624,3 +624,16 @@ figcaption a{text-underline-offset:2px}
 .feature-trend .trend-line{inline-size:100%;height:100px}
 .feature-trend .trend-dates{display:flex;justify-content:space-between;font-size:.72rem;color:var(--muted);direction:ltr}
 @media(max-width:640px){.newsletter-signup.newsletter-home-top{display:block;padding:10px}.newsletter-home-top form{max-width:100%}.market-cards>a>.market-product{font-size:.82rem;min-block-size:0}.trend-line{inline-size:48px}.market-trend .trend-change{font-size:.75rem}}
+
+@font-face{font-family:Vazirmatn;src:url(Vazirmatn.woff2) format("woff2");font-weight:100 900;font-display:swap}
+html[dir=rtl] body,html[dir=rtl] h1,html[dir=rtl] h2,html[dir=rtl] h3{font-family:Vazirmatn,system-ui,sans-serif;letter-spacing:normal}
+html[dir=rtl] button,html[dir=rtl] input,html[dir=rtl] select{font-family:inherit}
+.benchmark-note{margin:0 0 7px;font-size:.77rem;color:var(--muted)}
+.iran-stat-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-block:12px}
+.iran-stat-grid>div{background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:12px;display:grid;gap:4px}
+.iran-stat-grid b{font-size:clamp(1rem,2vw,1.4rem);color:var(--green)}
+.iran-stat-grid span{font-size:.84rem;color:var(--muted)}
+.fx-details{margin-block:10px;font-size:.84rem}
+.fx-details summary{cursor:pointer;font-weight:650;color:var(--green)}
+.price-trend-cell .market-trend{max-inline-size:220px;min-inline-size:130px}
+@media(max-width:640px){.iran-stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}

@@ -132,6 +132,8 @@ def render_shared(request, lang, page, extra_publications):
     from .harvest import HARVEST_COPY
     translations={**ed.TRADE[lang],**UI[lang],**common,'Growing regions':HARVEST_COPY[lang]['Growing regions']}
     translations.update(BUYER_GUIDE_UI.get(lang, {}))
+    from .iran_profile import translations as audit_translations
+    translations.update(audit_translations(lang))
     from .about import about_translations
     translations.update(about_translations(lang))
     from .market_landing_copy import EN, LOCALED, ITALY_LOCALED, ITALY_PATH, PRICE_KEYS_BY_PATH
@@ -148,8 +150,8 @@ def render_shared(request, lang, page, extra_publications):
         translations['MEVERDI editorial illustration'] = illustration[lang]
     if page in ('/', '/prices/'):
         translations.update(zip(MARKET_ROTATION_KEYS, MARKET_ROTATION_COPY[lang], strict=True))
-        from .market_trends import translations as trend_translations
-        translations.update(trend_translations(lang))
+    from .market_trends import translations as trend_translations
+    translations.update(trend_translations(lang))
     if page == '/prices/':
         translations.update(zip(CHINA_PRICE_KEYS, CHINA_PRICE_COPY[lang], strict=True))
         if lang == 'tr':
@@ -262,7 +264,7 @@ def render_shared(request, lang, page, extra_publications):
     else:
         head+='<meta name="robots" content="noindex,nofollow">'
     if rtl:
-        head+='<style>html[dir=rtl] body,html[dir=rtl] h1,html[dir=rtl] h2,html[dir=rtl] h3{font-family:system-ui,sans-serif}html[dir=rtl] th,html[dir=rtl] td{text-align:start}html[dir=rtl] td bdi{unicode-bidi:isolate}html[dir=rtl] .credits,html[dir=rtl] .blurb,html[dir=rtl] .details{text-align:start}</style>'
+        head+='<style>html[dir=rtl] body,html[dir=rtl] h1,html[dir=rtl] h2,html[dir=rtl] h3{font-family:Vazirmatn,system-ui,sans-serif;letter-spacing:normal}html[dir=rtl] th,html[dir=rtl] td{text-align:start}html[dir=rtl] td bdi{unicode-bidi:isolate}html[dir=rtl] .credits,html[dir=rtl] .blurb,html[dir=rtl] .details{text-align:start}</style>'
     localized_index=[]
     for title,url,kind,labels,desc in index:
         if lang not in BUYER_GUIDE_UI and url.strip('/').split('/')[-1] in BUYER_GUIDE_SOURCES:

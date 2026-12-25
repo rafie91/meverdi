@@ -26,7 +26,9 @@ class BuyerGuidesAndTradeTests(TestCase):
             with self.subTest(lang=lang):
                 page = self.client.get(localized_url(lang, '/')).content.decode()
                 market = page.split('id="market-heading"',1)[1].split('</section>',1)[0]
-                self.assertEqual(market.count('data-market-options='), 4)
+                self.assertEqual(market.count('data-market-options='), 0)
+                self.assertEqual(market.count('data-market='), 4)
+                self.assertIn('class="benchmark-note"',market)
                 self.assertNotIn('class="details"', market)
                 self.assertIn('<time datetime=', market)
 

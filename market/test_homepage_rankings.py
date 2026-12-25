@@ -17,7 +17,8 @@ class HomepageRankingsTests(TestCase):
                 imports=page.split('id="home-pistachio-imports">',1)[1].split('</section>',1)[0]
                 self.assertEqual(re.findall(r'href="/(?:[a-z]{2}/)?markets/([a-z-]+)/"', imports),
                                  ['italy','turkiye'])
-                self.assertEqual(re.findall(r'<td>([0-9,]+) t</td>', imports),
+                weights=re.findall(r'<td>([0-9,]+\.[0-9]{2}) t</td>', imports)
+                self.assertEqual([f'{float(x.replace(",","")):,.0f}' for x in weights],
                                  ['62,054','47,460','41,822','38,894','35,226'])
 
     def test_china_home_link_has_a_market_anchor(self):

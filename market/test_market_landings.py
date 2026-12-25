@@ -27,7 +27,11 @@ class MarketLandingTests(TestCase):
                     self.assertIn(f'rel="canonical" href="https://meverdi.com{url}"', head)
                     self.assertEqual(dict(re.findall(r'<link rel="alternate" hreflang="([^"]+)" href="([^"]+)">', head)), expected)
                     self.assertIn(f'{url}</loc>', sitemap)
-                    title = EN[market + '_title'] if lang == 'en' else LOCALED[lang][market + '_title']
+                    if path=='/markets/iran/':
+                        from edition.iran_profile import TITLE,translations
+                        title=TITLE if lang=='en' else translations(lang)[TITLE]
+                    else:
+                        title = EN[market + '_title'] if lang == 'en' else LOCALED[lang][market + '_title']
                     self.assertIn(title, unescape(head))
                     if lang in ('fa', 'ar'):
                         self.assertIn('dir="rtl"', head)

@@ -17,16 +17,12 @@ class MarketWatchTests(TestCase):
                 self.assertIn('ams_2293_01704.pdf',part)
                 self.assertIn('ismeamercati.it/ortofrutta/frutta-in-guscio',part)
 
-    def test_rotation_has_distinct_quotes_and_preserves_localized_links(self):
-        import re
+    def test_market_cards_are_fixed_and_preserve_localized_links(self):
         for lang in ('en', *LOCALES):
             with self.subTest(lang=lang):
                 body = self.client.get(localized_url(lang, '/')).content.decode()
-                for code in ('ir', 'tr', 'us', 'it'):
-                    deck = re.search(rf'<template data-market-options="{code}">(.*?)</template>', body).group(1)
-                    values = re.findall(r'<b><bdi>([^<]+)</bdi>', deck)
-                    self.assertGreater(len(values), 1)
-                    self.assertEqual(len(set(values)), len(values))
+                self.assertNotIn('data-market-options=',body)
+                self.assertIn('$14.46',body)
                 self.assertIn(localized_url(lang, '/prices/')+'#iran', body)
 
     def test_price_list_has_all_seven_markets(self):
@@ -136,3 +132,23 @@ class MarketWatchTests(TestCase):
                 self.assertIn('name="twitter:card" content="summary_large_image"',body)
         self.assertIn('editorial-photo-eu-imports.webp',self.client.get('/de/articles/eu-bulk-pistachio-import-requirements/').content.decode())
         self.assertIn('editorial-photo-export-grades.webp',self.client.get('/de/articles/compare-pistachio-export-grades/').content.decode())
+
+    def test_iran_profile_has_dated_province_data_and_distinct_metadata(self):
+        for lang in ('en', *LOCALES):
+            with self.subTest(lang=lang):
+                body=self.client.get(localized_url(lang,'/markets/iran/')).content.decode()
+                self.assertIn('id="iran-production"',body)
+                self.assertIn('600,000',body)
+                self.assertIn('120,000',body)
+                self.assertIn('id="iran-varieties"',body)
+                self.assertIn('Crop_Estimate.pdf',body)
+                self.assertIn('https://www.iranpistachio.org/en/pistachios/varieties',body)
+                self.assertNotIn('<title>Iran | MEVERDI</title>',body)
+                self.assertIn('property="og:image"',body)
+                prices=self.client.get(localized_url(lang,'/prices/')).content.decode()
+                self.assertIn('class="price-trend-cell"',prices)
+                self.assertIn('class="fx-details"',prices)
+        news=self.client.get('/news/').content.decode()
+        articles=self.client.get('/articles/').content.decode()
+        self.assertIn('Market news on harvests',news)
+        self.assertIn('Practical guides and analysis on pistachio grades',articles)

@@ -100,32 +100,45 @@ if(calculator){
   calculator.addEventListener('input',convert);
   convert();
 }
-const marketCards = Array.from(document.querySelectorAll('.market-cards > a[data-market]'))
-  .map(link => {
-    const template = document.querySelector('template[data-market-options="' + link.dataset.market + '"]');
-    return {link, options: template ? Array.from(template.content.children) : [], active: -1};
-  }).filter(card => card.options.length > 1);
-if (marketCards.length) {
-  const period = 10 * 60 * 1000;
-  let timer;
-  function rotateMarketCards() {
-    clearTimeout(timer);
-    const now = Date.now(), slot = Math.floor(now / period);
-    for (const card of marketCards) {
-      const i = slot % card.options.length;
-      if (card.active === i || document.activeElement === card.link) continue;
-      const next = card.options[i].cloneNode(true);
-      card.link.setAttribute('href', next.getAttribute('href'));
-      card.link.replaceChildren(...next.childNodes);
-      card.active = i;
-    }
-    timer = setTimeout(rotateMarketCards, Math.max(1, (slot + 1) * period - Date.now()));
+
+// Presentation only: keep ISO dates, numeric values and source URLs unchanged
+// in attributes, metadata and source data. Persian browsing uses the Solar Hijri calendar.
+if (document.documentElement.lang === 'fa') {
+  const faDigits='۰۱۲۳۴۵۶۷۸۹';
+  const dateFmt=new Intl.DateTimeFormat('fa-IR-u-ca-persian',{year:'numeric',month:'2-digit',day:'2-digit',timeZone:'UTC'});
+  const headerFmt=new Intl.DateTimeFormat('fa-IR-u-ca-persian',{weekday:'long',year:'numeric',month:'long',day:'numeric',timeZone:'UTC'});
+  const monthNames=['ژانویه','فوریه','مارس','آوریل','مه','ژوئن','ژوئیه','اوت','سپتامبر','اکتبر','نوامبر','دسامبر'];
+  const dateOf=(y,m,d)=>new Date(Date.UTC(+y,+m-1,+d));
+  function displayDate(y,m,d,fmt=dateFmt){
+    const value=dateOf(y,m,d);
+    return Number.isFinite(value.getTime()) ? fmt.format(value) : [y,m,d].join('-');
   }
-  for (const card of marketCards) card.link.addEventListener('blur', rotateMarketCards);
-  document.addEventListener('visibilitychange', () => {
-    if (!document.hidden) rotateMarketCards();
-  });
-  window.addEventListener('pageshow', rotateMarketCards);
-  rotateMarketCards();
+  for(const node of document.querySelectorAll('time[datetime]')){
+    const match=/^(\d{4})-(\d{2})-(\d{2})$/.exec(node.getAttribute('datetime'));
+    if(match) node.textContent=displayDate(...match.slice(1),node.classList.contains('edition-date')?headerFmt:dateFmt);
+  }
+  function persianText(value) {
+    if (/https?:\/\/|[\w.%+-]+@[\w.-]+\.[A-Za-z]+/.test(value)) return value;
+    return value.replace(/\b(20\d\d)-(\d\d)-(\d\d)\b/g,(_,y,m,d)=>displayDate(y,m,d))
+      .replace(/\b(\d{1,2})\s+(ژانویه|فوریه|مارس|آوریل|مه|ژوئن|ژوئیه|اوت|سپتامبر|اکتبر|نوامبر|دسامبر)\s+(20\d\d)\b/g,(_,d,m,y)=>displayDate(y,monthNames.indexOf(m)+1,d))
+      .replace(/(\d),(?=\d{3}(?:\D|$))/g,'$1٬')
+      .replace(/(\d)\.(?=\d)/g,'$1٫')
+      .replace(/[0-9]/g,x=>faDigits[+x]);
+  }
+  function renderPersian(root) {
+    if(root.nodeType===Node.TEXT_NODE){
+      const p=root.parentElement;
+      if(p&&!p.closest('script,style,input,textarea,select,option,pre,code,svg,template,time')) {
+        const value=persianText(root.nodeValue);
+        if(value!==root.nodeValue) root.nodeValue=value;
+      }
+    } else {
+      const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
+      let node;while(node=walker.nextNode())renderPersian(node);
+    }
+  }
+  renderPersian(document.body);
+  const localObserver=new MutationObserver(records=>{for(const r of records){if(r.type==='characterData'){renderPersian(r.target);}for(const n of r.addedNodes)renderPersian(n);}});
+  localObserver.observe(document.body,{subtree:true,childList:true,characterData:true});
 }
 })();

@@ -17,6 +17,8 @@ from .editorial_photos import EDITORIAL_PHOTOS
 # Explicit list of public assets. Never resolve a file name supplied by a visitor.
 files = {
     'DMSans_400Regular.woff2': 'font/woff2',
+    'Vazirmatn.woff2': 'font/woff2',
+    'Vazirmatn-OFL.txt': 'text/plain; charset=utf-8',
     'DMSans_700Bold.woff2': 'font/woff2',
     'Headline.woff2': 'font/woff2',
     'Lora-OFL.txt': 'text/plain; charset=utf-8',
