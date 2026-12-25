@@ -148,6 +148,8 @@ def render_shared(request, lang, page, extra_publications):
         translations['MEVERDI editorial illustration'] = illustration[lang]
     if page in ('/', '/prices/'):
         translations.update(zip(MARKET_ROTATION_KEYS, MARKET_ROTATION_COPY[lang], strict=True))
+        from .market_trends import translations as trend_translations
+        translations.update(trend_translations(lang))
     if page == '/prices/':
         translations.update(zip(CHINA_PRICE_KEYS, CHINA_PRICE_COPY[lang], strict=True))
         if lang == 'tr':
@@ -271,10 +273,16 @@ def render_shared(request, lang, page, extra_publications):
     head+='<script type="application/json" id="locale-interface">'+json.dumps(runtime,ensure_ascii=False).replace('<','\\u003c')+'</script>'
     body=body.replace('<html lang="en">',f'<html lang="{tag}" dir="{direction}">',1)
     body=body.replace('<!--page-headers-->',head).replace('<!--language-picker-->',language_picker(lang,page))
+    from .social import edition_social
+    body=body.replace('<!--social-meta-->',edition_social(page,path,translations))
     from market.newsletter import form_markup
     if page in ('/', '/prices/'):
         place = 'home' if page == '/' else 'prices'
-        body = body.replace(f'<!--newsletter-{place}-->', form_markup(request, lang, place))
+        if page == '/':
+            body = body.replace('<!--newsletter-home-top-->', form_markup(request, lang, place, top=True))
+            body = body.replace('<!--newsletter-home-->', form_markup(request, lang, place, anchor='newsletter-footer'))
+        else:
+            body = body.replace('<!--newsletter-prices-->', form_markup(request, lang, place))
     response = HttpResponse(body,headers={'Content-Language':tag})
     if page in ('/', '/prices/'):
         add_never_cache_headers(response)

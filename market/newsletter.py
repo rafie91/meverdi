@@ -40,7 +40,7 @@ def newsletter_ready():
     return bool(settings.NEWSLETTER_SMTP_READY)
 
 
-def form_markup(request, lang, location):
+def form_markup(request, lang, location, *, anchor='newsletter', top=False):
     t = COPY[lang]
     status = request.GET.get('newsletter', '')
     if status not in STATUS:
@@ -48,23 +48,25 @@ def form_markup(request, lang, location):
     ready = newsletter_ready()
     disabled = '' if ready else 'disabled'
     feedback = status or ('' if ready else 'unavailable')
-    placement = 'newsletter-home' if location == 'home' else 'newsletter-prices'
+    placement = 'newsletter-home-top' if top else ('newsletter-home' if location == 'home' else 'newsletter-prices')
+    if anchor != 'newsletter':
+        feedback = '' if ready else 'unavailable'
     note = format_html('<p class="newsletter-status" role="status">{}</p>', t[feedback]) if feedback else ''
     return format_html(
-        '<section class="newsletter-signup {}" id="newsletter" aria-labelledby="newsletter-heading">'
-        '<h2 id="newsletter-heading">{}</h2><p>{}</p>{}'
+        '<section class="newsletter-signup {}" id="{}" aria-labelledby="{}-heading">'
+        '<h2 id="{}-heading">{}</h2><p>{}</p>{}'
         '<form action="{}" method="post">'
         '<input type="hidden" name="csrfmiddlewaretoken" value="{}">'
         '<input type="hidden" name="lang" value="{}"><input type="hidden" name="location" value="{}">'
-        '<div class="newsletter-fields"><label for="newsletter-email">{}</label>'
-        '<div class="newsletter-line"><input id="newsletter-email" type="email" inputmode="email" '
+        '<div class="newsletter-fields"><label for="{}-email">{}</label>'
+        '<div class="newsletter-line"><input id="{}-email" type="email" inputmode="email" '
         'name="email" autocomplete="email" dir="ltr" required maxlength="254" {}>'
         '<button type="submit" {}>{}</button></div></div>'
         '<label class="newsletter-consent"><input type="checkbox" name="consent" value="1" required {}>{}</label>'
         '<div hidden aria-hidden="true"><input name="organization" tabindex="-1" autocomplete="off"></div>'
         '</form></section>',
-        placement, t['title'], t['intro'], note, reverse('newsletter_subscribe'), get_token(request),
-        lang, location, t['email'], disabled, disabled, t['join'], disabled, t['consent'],
+        placement, anchor, anchor, anchor, t['title'], t['intro'], note, reverse('newsletter_subscribe'), get_token(request),
+        lang, location, anchor, t['email'], anchor, disabled, disabled, t['join'], disabled, t['consent'],
     )
 
 

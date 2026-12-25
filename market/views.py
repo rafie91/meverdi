@@ -24,7 +24,11 @@ def show(request, page, title, description, **data):
              {"@type":"WebSite","@id":settings.SITE_URL+"/#website","name":"MEVERDI","url":settings.SITE_URL+"/","publisher":{"@id":settings.SITE_URL+"/#publisher"}}]
     graph.extend(data.pop("structured",[]))
     schema = json.dumps({"@context":"https://schema.org","@graph":graph},ensure_ascii=True).replace("<","\\u003c").replace(">","\\u003e").replace("&","\\u0026")
-    return render(request,"market.html",dict(page=page,title=title,description=description,canonical=canonical,
+    from edition.social import social_values
+    social=social_values(request.path,title,description)
+    if page=='article':
+        social['type']='article'
+    return render(request,"market.html",dict(page=page,title=title,description=description,canonical=canonical,social=social,
         indexable=settings.PUBLIC_INDEXING, schema=schema, **data))
 
 def home(request):

@@ -109,6 +109,8 @@ def edition_page(request):
     body = body.replace('<!--language-picker-->', language_picker('en', url))
     from .home_calendar import masthead_date_markup
     body = body.replace('<!--masthead-date-->', masthead_date_markup('en'))
+    from .social import edition_social
+    body = body.replace('<!--social-meta-->', edition_social(url,url))
     if '<!--published-updates-->' in body:
         body = body.replace('<!--published-updates-->', additional_publications(url))
     if url == '/':
@@ -117,7 +119,11 @@ def edition_page(request):
     from market.newsletter import form_markup
     if url in ('/', '/prices/'):
         place = 'home' if url == '/' else 'prices'
-        body = body.replace(f'<!--newsletter-{place}-->', form_markup(request, 'en', place))
+        if url == '/':
+            body = body.replace('<!--newsletter-home-top-->', form_markup(request, 'en', place, top=True))
+            body = body.replace('<!--newsletter-home-->', form_markup(request, 'en', place, anchor='newsletter-footer'))
+        else:
+            body = body.replace('<!--newsletter-prices-->', form_markup(request, 'en', place))
     response = HttpResponse(body)
     if url in ('/', '/prices/'):
         add_never_cache_headers(response)

@@ -116,3 +116,23 @@ class MarketWatchTests(TestCase):
                             elif lang == 'en':
                                 self.assertEqual(match.group(2), 'Friday, 1 January 2027')
                 clock.assert_any_call(timezone=SITE_TZ)
+
+    def test_comparable_trends_and_prominent_newsletter(self):
+        import re
+        for lang in ('en', *LOCALES):
+            with self.subTest(lang=lang):
+                body=self.client.get(localized_url(lang,'/')).content.decode()
+                cards=body.split('class="market-cards"',1)[1].split('</div>',1)[0]
+                self.assertEqual(cards.count('class="market-product"'),4)
+                self.assertEqual(cards.count('class="trend-line"'),4)
+                self.assertEqual(body.count('id="newsletter"'),1)
+                self.assertEqual(body.count('id="newsletter-footer"'),1)
+                self.assertIn('class="feature-trend"',body)
+                self.assertIn('746.43 TRY/kg',body)
+                self.assertIn('+14.7% TRY',body)
+                self.assertLess(body.index('id="newsletter"'),body.index('class="home-board"'))
+                self.assertIn('property="og:title"',body)
+                self.assertIn('property="og:image"',body)
+                self.assertIn('name="twitter:card" content="summary_large_image"',body)
+        self.assertIn('editorial-photo-eu-imports.webp',self.client.get('/de/articles/eu-bulk-pistachio-import-requirements/').content.decode())
+        self.assertIn('editorial-photo-export-grades.webp',self.client.get('/de/articles/compare-pistachio-export-grades/').content.decode())

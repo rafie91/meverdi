@@ -39,9 +39,12 @@ class NewsletterTests(TestCase):
                 self.assertLess(home.index('<footer>'), home.index('class="newsletter-signup newsletter-home"'))
                 self.assertLess(prices.index('id="cn"'), prices.index('class="newsletter-signup newsletter-prices"'))
                 self.assertLess(prices.index('id="newsletter"'), prices.index('<footer>'))
-                for body in (home, prices):
-                    self.assertEqual(body.count('action="/newsletter/subscribe/"'), 1)
-                    self.assertIn('name="csrfmiddlewaretoken"', body)
+                self.assertLess(home.index('class="newsletter-signup newsletter-home-top"'), home.index('class="home-board"'))
+                for body, count in ((home, 2), (prices, 1)):
+                    self.assertEqual(body.count('action="/newsletter/subscribe/"'), count)
+                    self.assertEqual(body.count('name="csrfmiddlewaretoken"'), count)
+                self.assertEqual(home.count('id="newsletter-email"'), 1)
+                self.assertEqual(home.count('id="newsletter-footer-email"'), 1)
                 self.assertNotContains(self.client.get(localized_url(lang, '/articles/'), secure=True), 'action="/newsletter/subscribe/"')
 
     def test_confirmation_then_unsubscribe_requires_explicit_post(self):

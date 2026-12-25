@@ -130,10 +130,13 @@ def western_quotes():
 
 def market_card(key, country, quote, visible=True):
     url, dollars, day, basis, grade, original = quote
+    from .market_trends import series_for, sparkline
     product=' · '.join(f'<span>{esc(part)}</span>' for part in grade)
+    currency, history = series_for(key, quote)
+    trend = sparkline(history,currency)
     market_attr=f' data-market="{key}"' if visible else ''
     return (f'<a href="{esc(url)}"{market_attr}><span>{esc(country)}</span>'
-            f'<b><bdi>{esc(dollars)}</bdi> <small>USD/kg</small></b><small>{product}</small>'
+            f'<span class="market-product">{product}</span><b><bdi>{esc(dollars)}</bdi> <small>USD/kg</small></b>{trend}'
             f'<small><time datetime="{esc(day)}"><bdi>{esc(day)}</bdi></time> · <span>{esc(basis)}</span></small>'
             + (f'<small><bdi>{esc(original)}</bdi></small>' if original else '') + '</a>')
 
@@ -154,7 +157,10 @@ def market_rotation():
 
 def tape():
     market_names=(('ir','Iran'),('tr','Türkiye'),('us','United States'),('it','Italy'))
+    from .market_trends import series_for, source_links
     pools=market_rotation()
+    # Rotate only comparable grades while retaining the complete prices table.
+    pools={key: ([q for q in quotes if len(series_for(key,q)[1])>=2] or quotes) for key,quotes in pools.items()}
     cards=''.join(market_card(key,country,pools[key][0]) for key,country in market_names)
     alternatives=[]
     for key,country in market_names:
@@ -166,7 +172,7 @@ def tape():
                             +'</template>')
     return ('<section class="watch market-overview" aria-labelledby="market-heading"><div class="market-heading"><h2 class="watchtag" id="market-heading">'
             +ic('data')+' Market watch</h2><a class="textlink" href="/prices/">All prices</a></div><div class="market-cards">'+cards+'</div>'
-            +''.join(alternatives)+'</section>')
+            +''.join(alternatives)+source_links()+'</section>')
 
 def western_price_sections():
     sections=[]
@@ -202,9 +208,9 @@ def make(url,heading,sub,body,section=None,labels='',kind='Section'):
     template=f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{esc(heading)} | MEVERDI</title><meta name="description" content="{esc(sub)}"><meta property="og:site_name" content="MEVERDI">
-<!--page-headers--><meta name="theme-color" content="#123e32">
+<!--page-headers--><!--social-meta--><meta name="theme-color" content="#123e32">
 <link rel="icon" href="/assets/mark.svg" type="image/svg+xml"><link rel="preload" href="/assets/Headline.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/press.css?v=newsletter"><script type="application/ld+json">{json.dumps(data).replace('<',chr(92)+'u003c')}</script>
+<link rel="stylesheet" href="/assets/press.css?v=market-trends-v1"><script type="application/ld+json">{json.dumps(data).replace('<',chr(92)+'u003c')}</script>
 <script defer src="/assets/index.js?v=market-landing-v1"></script><script defer src="/assets/press.js?v=market-rotation-10m"></script></head><body>
 {mast(section, advertise=(url != ABOUT_PATH))}<main id="main" class="wrap{' home-edition' if url=='/' else ''}">{body}</main>{tail(url=='/')}</body></html>"""
     if url in pages: raise ValueError('Duplicate edition route '+url)
@@ -215,14 +221,16 @@ HOME_TITLE = 'Pistachio news, prices and global trade'
 HOME_INTRO = 'International coverage of pistachio orchards, prices, exports and food ingredients.'
 
 def headline_area():
+    from .market_trends import feature_markup
     lead=stories['spain-orchards']
     return f"""<section class="home-overview" aria-labelledby="home-heading">
       <div class="home-intro"><h1 id="home-heading">{HOME_TITLE}</h1><p>{HOME_INTRO}</p></div>
       <nav class="home-quick" aria-label="Quick access">
-        <a href="/prices/">Prices</a><a href="/news/">Latest news</a><a href="/events/">Exhibition calendar</a>
+        <a href="/prices/">Prices</a><a href="/news/">Latest news</a><a href="/events/">Exhibition calendar</a><a class="newsletter-quick" href="#newsletter">Email updates</a>
       </nav>
     </section>
     {tape()}
+    <!--newsletter-home-top-->
     <div class="home-board">
       <section id="latest" aria-labelledby="latest-heading">
         {section('Latest news','/news/','All news',id='latest-heading')}
@@ -231,6 +239,7 @@ def headline_area():
       <section class="home-feature" id="top" aria-labelledby="feature-heading">
         {section('Featured story',id='feature-heading')}
         <a href="{path(lead)}" class="lead story">{pic('grove')}<div class="blurb">{meta(lead)}<h3>{esc(lead['title'])}</h3><p>{esc(lead['deck'])}</p></div></a>
+        {feature_markup()}
       </section>
       <!--home-calendar-->
     </div>
@@ -636,6 +645,7 @@ def ecb_fx_note(fixing_date, include_try=False):
 
 # Latest *distinct* grade and sale-type observations; do not relabel historic rows.
 NIZIP_LATEST = {(product,kind):(str(mean),'2026-12-18') for product,kind,_,_,mean,_,_ in session}
+NIZIP_HISTORY = {(product,kind): [('2026-12-18',str(mean))] for product,kind,_,_,mean,_,_ in session}
 for day, rows in (
     ('2026-12-21', [
         ('Boz kavlak','HMS','655.76'), ('Boz kavlak','HTS','681.50'),
@@ -661,6 +671,7 @@ for day, rows in (
 ):
     for product,kind,mean in rows:
         NIZIP_LATEST[(product,kind)] = (mean,day)
+        NIZIP_HISTORY.setdefault((product,kind), []).append((day,mean))
 
 # ECB does not publish on Christmas Day. Retain the trade date separately.
 NIZIP_FX_OVERRIDES = {'2026-12-25': '2026-12-24'}
