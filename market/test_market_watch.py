@@ -56,5 +56,15 @@ class MarketWatchTests(TestCase):
             with self.subTest(lang=lang):
                 body = self.client.get(localized_url(lang, '/prices/')).content.decode()
                 section = body.split('id="nizip">',1)[1].split('</section>',1)[0]
-                for field in ('2026-12-24','2026-12-23','2026-12-22','2026-12-21','650.50','1,836.08','2,000.00','1,800.00'):
+                for field in ('2026-12-25','2026-12-24','2026-12-23','2026-12-22','2026-12-21','746.43','650.03','650.00','630.00','1,836.08','2,000.00','1,800.00','$14.46'):
                     self.assertIn(field, section)
+
+    def test_nizip_holiday_uses_previous_fixing_without_redating_quote(self):
+        for lang in ('en', *LOCALES):
+            with self.subTest(lang=lang):
+                body = self.client.get(localized_url(lang, '/prices/')).content.decode()
+                section = body.split('id="nizip">',1)[1].split('</section>',1)[0]
+                self.assertIn('datetime="2026-12-25"><bdi>2026-12-25</bdi></time> · ECB <time datetime="2026-12-24"', section)
+                self.assertIn('55.1905 TRY', section)
+                home = self.client.get(localized_url(lang, '/')).content.decode()
+                self.assertIn('$14.46', home)

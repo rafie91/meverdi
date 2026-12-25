@@ -144,8 +144,9 @@ def market_rotation():
         dollars = '$' + '–'.join(f'{Decimal(v.replace(",",""))/fx_rate:,.2f}' for v in raw.split('–'))
         grade = ('Dried unripe pistachios' if form == 'Kaldar' else variety, form, size)
         iran.append(('/prices/#iran', dollars, latest_date, 'Announced rate', grade, ''))
-    turkey = [('/prices/#nizip', f'${market_usd(mean,"TRY",day):,.2f}',
-               day, 'Registered trade', (product, kind), '')
+    turkey = [('/prices/#nizip', f'${market_usd(mean,"TRY",nizip_fx_date(day)):,.2f}',
+               day, 'Registered trade', (product, kind),
+               f'ECB · {nizip_fx_date(day)}' if nizip_fx_date(day) != day else '')
               for (product,kind),(mean,day) in NIZIP_LATEST.items()]
     # Preserve the featured Boz HMS rate for browsers without JavaScript.
     turkey.insert(0,turkey.pop(next(i for i, row in enumerate(turkey) if row[4] == ('Boz kernel · grade 1','HMS'))))
@@ -654,14 +655,23 @@ for day, rows in (
     ('2026-12-24', [
         ('Boz kavlak','HMS','650.50'), ('Kırmızı kabuklu','HMS','690.00'),
         ('Boz kernel','HMS','1836.08'), ('Boz kernel · grade 1','HMS','2000.00')]),
+    ('2026-12-25', [
+        ('Boz kavlak','HMS','746.43'), ('Kırmızı kabuklu','HMS','650.03'),
+        ('Kırmızı kavlak','HMS','650.00'), ('Siirt kırmızı kabuklu','HMS','630.00')]),
 ):
     for product,kind,mean in rows:
         NIZIP_LATEST[(product,kind)] = (mean,day)
 
+# ECB does not publish on Christmas Day. Retain the trade date separately.
+NIZIP_FX_OVERRIDES = {'2026-12-25': '2026-12-24'}
+
+def nizip_fx_date(day):
+    return NIZIP_FX_OVERRIDES.get(day, day)
+
 def nizip_observation_date():
     return max(day for mean,day in NIZIP_LATEST.values())
 
-refs['nizlatest'] = ['Nizip Commodity Exchange','Daily bulletin; select each observation date','Through 24 Dec 2026','https://niziptb.org.tr/tr/fiyat-bulteni?tur=gunluk']
+refs['nizlatest'] = ['Nizip Commodity Exchange','Daily bulletin; select each observation date','Through 25 Dec 2026','https://niziptb.org.tr/tr/fiyat-bulteni?tur=gunluk']
 
 
 def latest_price_sections(copy=None, varieties=None, nizip_products=None, *, keys=None):
@@ -679,8 +689,10 @@ def latest_price_sections(copy=None, varieties=None, nizip_products=None, *, key
         amount = highlighted_price(dollars, f'{esc(raw)} {esc(copy["toman"])}')
         iran.append((esc(name), f'{esc(basis)} · <bdi>{esc(size)}</bdi>', amount))
     labels = nizip_products or {}
-    tr = [(esc(labels.get(product,product)), f'{esc(kind)} · <time datetime="{day}"><bdi>{day}</bdi></time>',
-           price_with_usd(mean, 'TRY', day))
+    tr = [(esc(labels.get(product,product)), f'{esc(kind)} · <time datetime="{day}"><bdi>{day}</bdi></time>'
+           + (f' · ECB <time datetime="{nizip_fx_date(day)}"><bdi>{nizip_fx_date(day)}</bdi></time>'
+              if nizip_fx_date(day) != day else ''),
+           price_with_usd(mean, 'TRY', nizip_fx_date(day)))
           for (product,kind),(mean,day) in NIZIP_LATEST.items()]
     es = [(esc(product), esc(market), price_with_usd(amount, 'EUR', ECB_MARKET_FIXING['spain']))
           for market, product, amount in SPAIN_QUOTES]
@@ -701,7 +713,7 @@ def latest_price_sections(copy=None, varieties=None, nizip_products=None, *, key
             note = f'<time datetime="{observed}"><bdi>{observed}</bdi></time> · ' + note
         local_fx = fx_text if key == 'iran' else ecb_fx_note(ECB_MARKET_FIXING[key], include_try=key == 'nizip')
         if key == 'nizip':
-            local_fx = ''.join(ecb_fx_note(day, include_try=True) for day in sorted({day for _,day in NIZIP_LATEST.values()}, reverse=True))
+            local_fx = ''.join(ecb_fx_note(day, include_try=True) for day in sorted({nizip_fx_date(day) for _,day in NIZIP_LATEST.values()}, reverse=True))
         details = ''
         if keys is None and key in PRICE_PATHS:
             details = f'<p class="details"><a class="textlink" href="{PRICE_PATHS[key]}">{esc(MARKET_COPY[key + "_link"])}</a></p>'
