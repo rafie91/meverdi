@@ -18,6 +18,8 @@ pages = {}
 generated_assets = {}
 refs=json.loads((base/'sources.json').read_text())
 refs.update(SERIES_REFS)
+from .iran_news import NEWS_REFS
+refs.update(NEWS_REFS)
 trade=json.loads((base/'trade.json').read_text())
 stories={x['slug']:x for x in NEWS+ARTICLES}
 news=sorted(NEWS,key=lambda x:x['date'],reverse=True)
@@ -29,6 +31,7 @@ def ic(name):
     paths={'search':'<circle cx="10.3" cy="10.3" r="7.4"/><path d="m16 16 5 5"/>','close':'<path d="m5 5 14 14M5 19 19 5"/>','world':'<circle cx="12" cy="12" r="9.6"/><ellipse cx="12" cy="12" rx="4.5" ry="9.6"/><path d="M2 12h20M4 6.5q8 3 16 0M4 17.5q8-3 16 0"/>','data':'<path d="M3 3v17h18M6 16l5-6 4 3 6-8"/>','menu':'<path d="M3 5h18M3 12h18M3 19h18"/>','mail':'<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m3 6 9 7 9-7"/>','copy':'<rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/>'}
     return '<svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+paths[name]+'</svg>'
 def pic(n, *, article=False):
+    if not n: return ''
     if n in EDITORIAL_PHOTOS:
         photo=EDITORIAL_PHOTOS[n]
         alt=photo['labels']['en']
@@ -325,11 +328,12 @@ def story_page(s):
     caption='MEVERDI editorial illustration' if s['slug'] in BUYER_GUIDE_SOURCES or s['slug'] in SERIES_SLUGS else 'Illustration generated for MEVERDI'
     if s['photo'] in EDITORIAL_PHOTOS:
         caption=photo_caption(s['photo'])
+    cover = f'<figure>{pic(s["photo"],article=True)}<figcaption>{caption}</figcaption></figure>' if s['photo'] else ''
     block=f"""<div class="storypage"><article>
     <div class="crumb"><a href="/{s['kind']}/">{s['kind'].title()}</a> / {regionlink(s['region'])} / {esc(s['topic'])}</div>
     <h1>{esc(s['title'])}</h1><p class="deck">{esc(s['deck'])}</p>
     <div class="byline"><span><a href="/about/" rel="author">MEVERDI Editorial Team</a> &nbsp; · &nbsp; {s['date_kind']} &nbsp; <time datetime="{s['date']}">{date(s['date'])}</time></span><button class="copy">{ic('copy')} Copy link</button></div>
-    <figure>{pic(s['photo'],article=True)}<figcaption>{caption}</figcaption></figure>
+    {cover}
     <div class="prose">{body}</div>
     <div class="footnotes"><h2>Sources</h2>{cited(s["refs"])}</div></article>
     <aside>{section("Related reading")}{briefList(related)}{market}<a class="textlink" href="/trade/">Explore trade data</a></aside></div>"""

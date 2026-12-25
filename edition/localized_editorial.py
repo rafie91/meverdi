@@ -18,6 +18,10 @@ from .editorial_series import SERIES_TEXT
 for _lang, _entries in SERIES_TEXT.items():
     if _lang != 'en':
         EDITORIAL[_lang].update(_entries)
+from .iran_news import IRAN_NEWS
+for _lang, _entries in IRAN_NEWS.items():
+    if _lang != 'en':
+        EDITORIAL[_lang].update(_entries)
 TOP = ('/news/','/articles/','/trade/')
 TRADE_TITLE='Pistachio trade and production'
 TRADE_DESC='Annual imports and exports, selected bilateral flows and monthly shipment data.'

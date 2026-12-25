@@ -137,3 +137,8 @@ for _slug, _entry in SERIES_TEXT['en'].items():
     article(_slug, 'Global', SERIES_TOPICS[_slug], SERIES_PICTURES[_slug],
             _entry['title'], _entry['deck'], _entry['copy'], ' '.join(SERIES_REF_KEYS[_slug]))
     ARTICLES[-1]['date'] = SERIES_DATES[_slug]
+
+from .iran_news import IRAN_NEWS
+for _slug, _day, _topic, _refs in [('iran-export-offers-december','2026-12-25','Market','irandecmarket iramonth2'),('mahvelat-psyllid-prototype','2026-12-20','Orchards','irandecpsyllid')]:
+    _item=IRAN_NEWS['en'][_slug]
+    brief(_slug,_day,'Iran',_topic,'',_item['title'],_item['deck'],_item['copy'],_refs)
