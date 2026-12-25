@@ -150,6 +150,11 @@ def render_shared(request, lang, page, extra_publications):
         translations.update(zip(MARKET_ROTATION_KEYS, MARKET_ROTATION_COPY[lang], strict=True))
     if page == '/prices/':
         translations.update(zip(CHINA_PRICE_KEYS, CHINA_PRICE_COPY[lang], strict=True))
+        if lang == 'tr':
+            from .localized import turkish_price_intro
+            from .build import nizip_observation_date
+            translations['Pistachio prices'] = f'Antep Fıstığı Fiyatları {nizip_observation_date()[:4]} – Güncel Kg Fiyatı'
+            translations['Latest published rates by market. Each list shows its observation date, currency and price basis.'] = turkish_price_intro()
     if page == '/':
         translations.update(VARIETIES.get(lang, {}))
         translations.update(zip((row[0] for row in session), TR_PRODUCTS[lang], strict=True))
@@ -210,7 +215,13 @@ def render_shared(request, lang, page, extra_publications):
     if article:
         row=ed.EDITORIAL[lang][parts[1]]
         translated=''.join('<h2>'+html.escape(line[2:])+'</h2>' if line.startswith('# ') else '<p>'+html.escape(line)+'</p>' for line in row['copy'].splitlines() if line.strip())
-        localized_link=f'<p class="details">{html.escape(ed.UI[lang][2])} · <a href="{page}" data-original hreflang="en">{html.escape(ed.UI[lang][3])}</a></p>'
+        localized_caption, original_caption = ed.UI[lang][2:4]
+        if parts[1] in ('eu-bulk-pistachio-import-requirements', 'compare-pistachio-export-grades', 'organic-pistachio-lot-traceability'):
+            if lang == 'it':
+                localized_caption, original_caption = 'Guida in italiano', 'Versione inglese'
+            elif lang == 'de':
+                localized_caption, original_caption = 'Deutscher Leitfaden', 'Englische Fassung'
+        localized_link=f'<p class="details">{html.escape(localized_caption)} · <a href="{page}" data-original hreflang="en">{html.escape(original_caption)}</a></p>'
         body,n=re.subn(r'<div class="prose">.*?</div>',lambda m:localized_link+'<div class="prose">'+translated+'</div>',body,count=1, flags=re.S)
         assert n==1,page
     if page == '/prices/' or page in PRICE_KEYS_BY_PATH:

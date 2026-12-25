@@ -54,11 +54,31 @@ PRICE_LABELS = {
     'de': ('Art, Markt oder Klasse', 'Letzter Preis / kg', 'Toman', 'Angegeben ist der gemeldete Durchschnitt je Kategorie.'),
 }
 
+def turkish_price_intro():
+    """Summarize only the most recent actual exchange observations."""
+    from .build import NIZIP_LATEST, nizip_observation_date, nizip_fx_date, market_usd
+    day = nizip_observation_date()
+    rows = [(p, k, v) for (p, k), (v, d) in NIZIP_LATEST.items() if d == day]
+    order = {'Boz kavlak': 0, 'Kırmızı kabuklu': 1}
+    rows.sort(key=lambda row: (order.get(row[0], 2), row[1] != 'HMS'))
+    def amount(value):
+        return f'{value:,.2f}'.translate(str.maketrans(',.', '.,'))
+    def date_tr(value):
+        return '.'.join(reversed(value.split('-')))
+    from decimal import Decimal
+    lines = [f'{TR_LABELS["tr"].get(p,p)} ({k}) {amount(Decimal(v))} TL/kg ({amount(market_usd(v,"TRY",nizip_fx_date(day)))} USD/kg)'
+             for p,k,v in rows[:2]]
+    return (f'Nizip Ticaret Borsası, {date_tr(day)}: ' + '; '.join(lines)
+            + f'. ECB kuru: {date_tr(nizip_fx_date(day))}.')
+
 def price_tables(lang, t, *, keys=None):
     basis, price, toman, _ = PRICE_LABELS[lang]
+    titles = tuple(t[k] for k in ('turkey', 'spain', 'greece', 'iran'))
+    if lang == 'tr':
+        titles = ('Nizip Ticaret Borsası Antep Fıstığı Fiyatları', *titles[1:])
     return latest_price_sections({
         'headings': (t['product'], basis, price),
-        'titles': tuple(t[k] for k in ('turkey', 'spain', 'greece', 'iran')),
+        'titles': titles,
         'notes': (LOCALED[lang]['nizip_note'], t['es_note'], t['gr_note'], t['iran_note']),
         'toman': toman, 'fx': t['fx_note'], 'dried': t['dried'], 'open': t['open'], 'closed': t['closed'],
     }, VARIETIES.get(lang), TR_LABELS[lang], keys=keys)

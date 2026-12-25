@@ -68,3 +68,24 @@ class MarketWatchTests(TestCase):
                 self.assertIn('55.1905 TRY', section)
                 home = self.client.get(localized_url(lang, '/')).content.decode()
                 self.assertIn('$14.46', home)
+
+    def test_turkish_price_search_copy_is_current_and_locale_scoped(self):
+        from edition.build import nizip_observation_date, nizip_fx_date
+        body = self.client.get('/tr/prices/').content.decode()
+        year = nizip_observation_date()[:4]
+        self.assertIn(f'<title>Antep Fıstığı Fiyatları {year} – Güncel Kg Fiyatı | MEVERDI</title>', body)
+        self.assertIn('Nizip Ticaret Borsası Antep Fıstığı Fiyatları', body)
+        self.assertIn('Nizip Ticaret Borsası, '+'.'.join(reversed(nizip_observation_date().split('-'))), body)
+        self.assertIn('TL/kg (', body)
+        self.assertIn('USD/kg)', body)
+        self.assertIn('ECB kuru: '+'.'.join(reversed(nizip_fx_date(nizip_observation_date()).split('-'))), body)
+        self.assertIn('rel="canonical"', body)
+        self.assertNotIn('Nizip Ticaret Borsası Antep Fıstığı Fiyatları', self.client.get('/prices/').content.decode())
+
+    def test_expanded_eu_buyer_guides_are_localized(self):
+        for lang, marker in (('it', 'Checklist documentale per l’importatore italiano'), ('de', 'Dokumentencheck für den deutschen Importeur')):
+            body = self.client.get(f'/{lang}/articles/eu-bulk-pistachio-import-requirements/').content.decode()
+            self.assertIn(marker, body)
+            self.assertIn('8 µg/kg', body)
+        self.assertIn('Rechenbeispiel: Kosten je nutzbarem Kilogramm', self.client.get('/de/articles/compare-pistachio-export-grades/').content.decode())
+        self.assertIn('Come qualificare un nuovo fornitore di pistacchi bio', self.client.get('/it/articles/organic-pistachio-lot-traceability/').content.decode())
