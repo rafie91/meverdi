@@ -14,13 +14,13 @@ from .editorial_photos import EDITORIAL_PHOTOS, PHOTO_CAPTIONS
 
 UI = json.loads((base/'layout_ui.json').read_text())
 DATE_TEXT = {
- 'fa':('دسامبر','نوامبر','اکتبر','سپتامبر','اوت','ژوئیه','مه','۱۹ دسامبر ۲۰۲۶'),
- 'tr':('Ara','Kas','Eki','Eyl','Ağu','Tem','May','19 Aralık 2026'),
- 'ar':('ديسمبر','نوفمبر','أكتوبر','سبتمبر','أغسطس','يوليو','مايو','19 ديسمبر 2026'),
- 'ru':('дек.','нояб.','окт.','сент.','авг.','июля','мая','19 декабря 2026'),
- 'zh':('12月','11月','10月','9月','8月','7月','5月','2026年12月19日'),
- 'it':('dic','nov','ott','set','ago','lug','mag','19 dicembre 2026'),
- 'de':('Dez.','Nov.','Okt.','Sept.','Aug.','Juli','Mai','19. Dezember 2026')}
+ 'fa':('دسامبر','نوامبر','اکتبر','سپتامبر','اوت','ژوئیه','مه'),
+ 'tr':('Ara','Kas','Eki','Eyl','Ağu','Tem','May'),
+ 'ar':('ديسمبر','نوفمبر','أكتوبر','سبتمبر','أغسطس','يوليو','مايو'),
+ 'ru':('дек.','нояб.','окт.','сент.','авг.','июля','мая'),
+ 'zh':('12月','11月','10月','9月','8月','7月','5月'),
+ 'it':('dic','nov','ott','set','ago','lug','mag'),
+ 'de':('Dez.','Nov.','Okt.','Sept.','Aug.','Juli','Mai')}
 EXTRA = {
  'fa':('آخرین نرخ‌های اعلام‌شده به تفکیک بازار','نرخ‌های اسپانیا','توافق یونان','معاملات نیزیپ','نرخ‌های ایران','نرخ اعلامی','شرایط توافق','تاریخ و مبنای نرخ روی هر جدول درج شده‌اند.','آمار تجارت','آگهی'),
  'tr':('Pazarlara göre en son yayımlanan fiyatlar','İspanya fiyatları','Yunanistan anlaşması','Nizip işlemleri','İran fiyatları','Açıklanan fiyat','Bildirilen anlaşma','Her tabloda tarih ve fiyatın dayanağı belirtilmiştir.','Ticaret verileri','Reklam'),
@@ -184,7 +184,6 @@ def render_shared(request, lang, page, extra_publications):
         for field in ('title','deck'):
             translations[original[field]]=translation[field]
     d=DATE_TEXT[lang]
-    translations['Saturday, 19 December 2026']=d[-1]
     for entry in stories.values():
         iso=entry['date']
         day,mon,year=date(iso).split(' ')
@@ -250,6 +249,8 @@ def render_shared(request, lang, page, extra_publications):
     parser=PageTranslator(translations,link)
     parser.feed(body);parser.close()
     body=''.join(parser.result)
+    from .home_calendar import masthead_date_markup
+    body=body.replace('<!--masthead-date-->',masthead_date_markup(lang))
     if page == '/':
         from .home_calendar import render_home_calendar
         body=body.replace('<!--home-calendar-->',render_home_calendar(request,lang))

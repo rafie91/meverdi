@@ -23,6 +23,30 @@ DATED = tuple((i, row, date.fromisoformat(row['start']), date.fromisoformat(row[
 FIRST = min(start for _, _, start, _ in DATED).replace(day=1)
 LAST = max(end for _, _, _, end in DATED).replace(day=1)
 
+def masthead_date_markup(lang):
+    """Render the edition date at request time, using the calendar's timezone."""
+    today = timezone.localdate(timezone=SITE_TZ)
+    months, _, weekdays = LABELS[lang][:3]
+    month = months[today.month - 1]
+    weekday = weekdays[today.weekday()]
+    digits = str.maketrans('0123456789', '۰۱۲۳۴۵۶۷۸۹' if lang == 'fa' else '٠١٢٣٤٥٦٧٨٩') if lang in ('fa', 'ar') else {}
+    day, year = str(today.day).translate(digits), str(today.year).translate(digits)
+    if lang == 'zh':
+        label = f'{year}年{today.month}月{day}日 {weekday}'
+    elif lang == 'de':
+        label = f'{weekday}, {day}. {month} {year}'
+    elif lang == 'ru':
+        month = 'января февраля марта апреля мая июня июля августа сентября октября ноября декабря'.split()[today.month - 1]
+        label = f'{weekday}, {day} {month} {year}'
+    elif lang == 'tr':
+        label = f'{day} {month} {year} {weekday}'
+    elif lang == 'fa' or lang == 'ar':
+        label = f'{weekday}، {day} {month} {year}'
+    else:
+        label = f'{weekday}, {day} {month} {year}'
+    return f'<time class="edition-date" datetime="{today.isoformat()}">{escape(label)}</time>'
+
+
 def shift(month, delta):
     year, offset = divmod(month.year*12 + month.month-1 + delta, 12)
     return date(year, offset+1, 1)

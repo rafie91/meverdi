@@ -107,6 +107,8 @@ def edition_page(request):
                                mark_safe(json.dumps(site).replace('<', r'\u003c')))
     body = pages[url].replace('<!--page-headers-->', headers)
     body = body.replace('<!--language-picker-->', language_picker('en', url))
+    from .home_calendar import masthead_date_markup
+    body = body.replace('<!--masthead-date-->', masthead_date_markup('en'))
     if '<!--published-updates-->' in body:
         body = body.replace('<!--published-updates-->', additional_publications(url))
     if url == '/':

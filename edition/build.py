@@ -94,7 +94,7 @@ ad=('<a class="ad" href="https://aranikco.com/products/" rel="sponsored" data-pr
 def mast(active, *, advertise=True):
     return f"""<a class="skip" href="#main">Skip to content</a>
     <header class="header">
-    <div class="utility wrap"><span>{ic('world')} International edition</span><time datetime="2026-12-19">Saturday, 19 December 2026</time><a href="/methodology/">Methodology</a><a href="/advertise/">Advertise</a></div>
+    <div class="utility wrap"><span>{ic('world')} International edition</span><!--masthead-date--><a href="/methodology/">Methodology</a><a href="/advertise/">Advertise</a></div>
     <div class="wrap mast">{brand}<span class="tagline">Pistachio news<br>&amp; market data</span>{ad if advertise else ''}<div class="mobiletools"><button class="openq" aria-label="Search">{ic('search')}</button><button id="toggle" aria-label="Menu" aria-expanded="false" aria-controls="nav">{ic('menu')}</button></div></div>
     <!--language-picker--><div class="navline"><div class="wrap navrow"><nav id="nav" aria-label="Sections">{navlinks(active)}</nav><button class="openq" aria-label="Search MEVERDI">{ic('search')} Search</button></div></div>
     </header>"""

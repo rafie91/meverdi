@@ -89,3 +89,30 @@ class MarketWatchTests(TestCase):
             self.assertIn('8 µg/kg', body)
         self.assertIn('Rechenbeispiel: Kosten je nutzbarem Kilogramm', self.client.get('/de/articles/compare-pistachio-export-grades/').content.decode())
         self.assertIn('Come qualificare un nuovo fornitore di pistacchi bio', self.client.get('/it/articles/organic-pistachio-lot-traceability/').content.decode())
+
+    def test_masthead_date_updates_at_request_time_in_each_locale(self):
+        from datetime import date
+        from unittest.mock import patch
+        from edition.home_calendar import SITE_TZ
+        import re
+        expected = {
+            'en': 'Friday, 25 December 2026', 'fa': 'جمعه، ۲۵ دسامبر ۲۰۲۶',
+            'tr': '25 Aralık 2026 Cuma', 'ar': 'الجمعة، ٢٥ ديسمبر ٢٠٢٦',
+            'ru': 'Пятница, 25 декабря 2026', 'zh': '2026年12月25日 星期五',
+            'it': 'Venerdì, 25 dicembre 2026', 'de': 'Freitag, 25. Dezember 2026',
+        }
+        for day in (date(2026, 12, 25), date(2027, 1, 1)):
+            with patch('edition.home_calendar.timezone.localdate', return_value=day) as clock:
+                for lang in ('en', *LOCALES):
+                    for page in ('/', '/prices/'):
+                        with self.subTest(day=day, lang=lang, page=page):
+                            body = self.client.get(localized_url(lang, page)).content.decode()
+                            match = re.search(r'<time class="edition-date" datetime="([^"]+)">([^<]+)</time>', body)
+                            self.assertIsNotNone(match)
+                            self.assertEqual(match.group(1), day.isoformat())
+                            self.assertNotIn('<!--masthead-date-->', body)
+                            if day.month == 12:
+                                self.assertEqual(match.group(2), expected[lang])
+                            elif lang == 'en':
+                                self.assertEqual(match.group(2), 'Friday, 1 January 2027')
+                clock.assert_any_call(timezone=SITE_TZ)
