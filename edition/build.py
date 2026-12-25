@@ -106,15 +106,15 @@ IT_FX_REPORT = 'https://www.ecb.europa.eu/stats/exchange/eurofxref/shared/pdf/20
 
 def western_quotes():
     # Tuple: source, USD/kg, observation date, market/basis, grade, original unit/price.
-    date_us, date_it = '2026-12-18', '2026-12-17'
+    date_us, date_it = '2026-12-23', '2026-12-17'
     lb = Decimal('0.45359237')
     eur = Decimal('1.0711')
     return {
         'us': [
-            (_USDA + '2293/2026-12-18/1373045/ams_2293_01701.pdf',
+            (_USDA + '2293/2026-12-23/1373882/ams_2293_01704.pdf',
              f'${Decimal("143.75")/(25*lb):.2f}', date_us, 'Chicago wholesale · USDA',
              ('Roasted & salted · California',), '$143.75 / 25 lb'),
-            (_USDA + '2288/2026-12-18/1373031/ams_2288_01705.pdf',
+            (_USDA + '2288/2026-12-23/1373887/ams_2288_01708.pdf',
              f'${Decimal("225.00")/(24*lb):.2f}', date_us, 'Boston wholesale · USDA',
              ('California · 1-lb packs',), '$225.00 / 24 lb'),
         ],
@@ -144,9 +144,9 @@ def market_rotation():
         dollars = '$' + '–'.join(f'{Decimal(v.replace(",",""))/fx_rate:,.2f}' for v in raw.split('–'))
         grade = ('Dried unripe pistachios' if form == 'Kaldar' else variety, form, size)
         iran.append(('/prices/#iran', dollars, latest_date, 'Announced rate', grade, ''))
-    turkey = [('/prices/#nizip', f'${market_usd(mean,"TRY",ECB_MARKET_FIXING["nizip"]):,.2f}',
-               nizip_observation_date(), 'Registered trade', (product, kind), '')
-              for product,kind,_,_,mean,_,_ in session]
+    turkey = [('/prices/#nizip', f'${market_usd(mean,"TRY",day):,.2f}',
+               day, 'Registered trade', (product, kind), '')
+              for (product,kind),(mean,day) in NIZIP_LATEST.items()]
     # Preserve the featured Boz HMS rate for browsers without JavaScript.
     turkey.insert(0,turkey.pop(next(i for i, row in enumerate(turkey) if row[4] == ('Boz kernel · grade 1','HMS'))))
     return {'ir':iran,'tr':turkey,**western_quotes()}
@@ -597,10 +597,15 @@ EN_PRICE_COPY = {
 ECB_EURO_RATES = {
     '2026-12-04': {'USD': Decimal('1.0801')},
     '2026-12-18': {'USD': Decimal('1.0704'), 'TRY': Decimal('55.0372'), 'CNY': Decimal('7.1757')},
+    '2026-12-21': {'USD': Decimal('1.0707'), 'TRY': Decimal('55.0748'), 'CNY': Decimal('7.1782')},
+    '2026-12-22': {'USD': Decimal('1.0690'), 'TRY': Decimal('55.0132'), 'CNY': Decimal('7.1692')},
+    '2026-12-23': {'USD': Decimal('1.0678'), 'TRY': Decimal('54.9524'), 'CNY': Decimal('7.1575')},
+    '2026-12-24': {'USD': Decimal('1.0695'), 'TRY': Decimal('55.1905'), 'CNY': Decimal('7.1433')},
+
 }
 ECB_USD_SERIES = 'https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/eurofxref-graph-usd.en.html'
 ECB_TRY_SERIES = 'https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/eurofxref-graph-try.en.html'
-ECB_MARKET_FIXING = {'nizip': '2026-12-18', 'spain': '2026-12-04', 'greece': '2026-12-04'}
+ECB_MARKET_FIXING = {'nizip': '2026-12-24', 'spain': '2026-12-04', 'greece': '2026-12-04'}
 
 def market_usd(amount, currency, fixing_date):
     rates = ECB_EURO_RATES[fixing_date]
@@ -628,13 +633,35 @@ def ecb_fx_note(fixing_date, include_try=False):
     return (f'<p class="details">{usd_link} · '
             f'<time datetime="{fixing_date}"><bdi>{fixing_date}</bdi></time> · <bdi>{fx}</bdi></p>')
 
+# Latest *distinct* grade and sale-type observations; do not relabel historic rows.
+NIZIP_LATEST = {(product,kind):(str(mean),'2026-12-18') for product,kind,_,_,mean,_,_ in session}
+for day, rows in (
+    ('2026-12-21', [
+        ('Boz kavlak','HMS','655.76'), ('Boz kavlak','HTS','681.50'),
+        ('Boz kavlak · grade 2','HMS','605.28'), ('Kırmızı kabuklu','HMS','579.14'),
+        ('Kırmızı kabuklu','HTS','578.49'), ('Meverdi kavlak','HMS','603.00'),
+        ('Siirt kırmızı kabuklu','HMS','680.00')]),
+    ('2026-12-22', [
+        ('Boz kavlak','HMS','676.55'), ('Roasted in-shell','HTS','1100.00'),
+        ('Boz kernel','HMS','1703.98'), ('Boz kernel','HTS','1900.00'),
+        ('Boz kernel · grade 1','HMS','1900.00'), ('Boz kernel · grade 1','HTS','2108.93'),
+        ('Kırmızı kernel · grade 2','HMS','1490.00'), ('Meverdi kernel','HTS','1688.46')]),
+    ('2026-12-23', [
+        ('Boz kavlak','HMS','666.85'), ('Roasted in-shell','HTS','870.00'),
+        ('Kırmızı kavlak','HMS','754.82'), ('Boz kernel','HTS','1800.00'),
+        ('Boz kernel · grade 1','HMS','2000.01'), ('Kırmızı kernel','HMS','1557.00'),
+        ('Siirt roasted in-shell','HTS','975.00')]),
+    ('2026-12-24', [
+        ('Boz kavlak','HMS','650.50'), ('Kırmızı kabuklu','HMS','690.00'),
+        ('Boz kernel','HMS','1836.08'), ('Boz kernel · grade 1','HMS','2000.00')]),
+):
+    for product,kind,mean in rows:
+        NIZIP_LATEST[(product,kind)] = (mean,day)
+
 def nizip_observation_date():
-    """Use the dated bulletin's period, not the date of the FX rate."""
-    label = refs['niz'][2]
-    try:
-        return datetime.date.fromisoformat(label).isoformat()
-    except ValueError:
-        return datetime.datetime.strptime(label, '%d %b %Y').date().isoformat()
+    return max(day for mean,day in NIZIP_LATEST.values())
+
+refs['nizlatest'] = ['Nizip Commodity Exchange','Daily bulletin; select each observation date','Through 24 Dec 2026','https://niziptb.org.tr/tr/fiyat-bulteni?tur=gunluk']
 
 
 def latest_price_sections(copy=None, varieties=None, nizip_products=None, *, keys=None):
@@ -651,9 +678,10 @@ def latest_price_sections(copy=None, varieties=None, nizip_products=None, *, key
         dollars = '–'.join(f'{value/fx_rate:.{precision}f}' for value in bounds)
         amount = highlighted_price(dollars, f'{esc(raw)} {esc(copy["toman"])}')
         iran.append((esc(name), f'{esc(basis)} · <bdi>{esc(size)}</bdi>', amount))
-    nizip_products = nizip_products or [row[0] for row in session]
-    tr = [(esc(name), esc(kind), price_with_usd(mean, 'TRY', ECB_MARKET_FIXING['nizip']))
-          for name, (_, kind, _, _, mean, _, _) in zip(nizip_products, session, strict=True)]
+    labels = nizip_products or {}
+    tr = [(esc(labels.get(product,product)), f'{esc(kind)} · <time datetime="{day}"><bdi>{day}</bdi></time>',
+           price_with_usd(mean, 'TRY', day))
+          for (product,kind),(mean,day) in NIZIP_LATEST.items()]
     es = [(esc(product), esc(market), price_with_usd(amount, 'EUR', ECB_MARKET_FIXING['spain']))
           for market, product, amount in SPAIN_QUOTES]
     gr = [(esc(copy['open' if kind == 'Open shell' else 'closed']), '—', price_with_usd(amount, 'EUR', ECB_MARKET_FIXING['greece']))
@@ -662,7 +690,7 @@ def latest_price_sections(copy=None, varieties=None, nizip_products=None, *, key
     fx_text = f'<p class="details">{esc(copy["fx"])} <a class="textlink" href="{esc(fx_url)}">TGJU</a> · <bdi>1 USD = {fx_rate:,} {esc(copy["toman"])}</bdi></p>'
     sections = []
     for i, (key, rows, source) in enumerate((
-        ('nizip', tr, 'niz'), ('spain', es, 'weekly'), ('greece', gr, 'greeceDec'), ('iran', iran, ''),
+        ('nizip', tr, 'nizlatest'), ('spain', es, 'weekly'), ('greece', gr, 'greeceDec'), ('iran', iran, ''),
     )):
         heading = esc(copy['titles'][i])
         note = esc(copy['notes'][i])
@@ -672,6 +700,8 @@ def latest_price_sections(copy=None, varieties=None, nizip_products=None, *, key
             observed = latest_date if key == 'iran' else nizip_observation_date()
             note = f'<time datetime="{observed}"><bdi>{observed}</bdi></time> · ' + note
         local_fx = fx_text if key == 'iran' else ecb_fx_note(ECB_MARKET_FIXING[key], include_try=key == 'nizip')
+        if key == 'nizip':
+            local_fx = ''.join(ecb_fx_note(day, include_try=True) for day in sorted({day for _,day in NIZIP_LATEST.values()}, reverse=True))
         details = ''
         if keys is None and key in PRICE_PATHS:
             details = f'<p class="details"><a class="textlink" href="{PRICE_PATHS[key]}">{esc(MARKET_COPY[key + "_link"])}</a></p>'
@@ -680,8 +710,8 @@ def latest_price_sections(copy=None, varieties=None, nizip_products=None, *, key
     return ''.join(sections)
 
 # Daily published range from Shuangfu's own market bulletin (开心果, 公斤).
-CHINA_QUOTE = ('2026-12-18', '82', '84', 'https://www.sfgjnm.com/')
-CHINA_FIXING = '2026-12-18'
+CHINA_QUOTE = ('2026-12-25', '81', '83', 'https://www.sfgjnm.com/')
+CHINA_FIXING = '2026-12-24'
 
 def china_price_section():
     day, low, high, url = CHINA_QUOTE

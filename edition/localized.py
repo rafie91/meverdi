@@ -4,7 +4,7 @@ from django.conf import settings
 from django.http import Http404, HttpResponse
 from django.utils.html import escape
 from django.views.decorators.http import require_safe
-from .build import base, latest_price_sections
+from .build import base, latest_price_sections, session
 from . import localized_editorial as editorial
 from .market_landing_copy import LOCALED
 
@@ -25,6 +25,10 @@ TR_PRODUCTS = {
  'zh':['Boz Kavlak','Boz Kavlak','烘烤带壳','Kırmızı Kavlak','Kırmızı Kavlak','Boz 果仁，一级','Boz 果仁，一级','Kırmızı 果仁','Kırmızı 果仁，一级','Meverdi 果仁','Meverdi 果仁'],
  'it':['Boz kavlak','Boz kavlak','Tostati in guscio','Kırmızı kavlak','Kırmızı kavlak','Sgusciati Boz, 1ª scelta','Sgusciati Boz, 1ª scelta','Sgusciati Kırmızı','Sgusciati Kırmızı, 1ª scelta','Sgusciati Meverdi','Sgusciati Meverdi'],
  'de':['Boz kavlak','Boz kavlak','Geröstet, in Schale','Kırmızı kavlak','Kırmızı kavlak','Boz-Kerne, Güteklasse 1','Boz-Kerne, Güteklasse 1','Kırmızı-Kerne','Kırmızı-Kerne, Güteklasse 1','Meverdi-Kerne','Meverdi-Kerne']}
+
+TR_EXTRA_NAMES = ('Boz kavlak · grade 2', 'Kırmızı kabuklu', 'Meverdi kavlak', 'Siirt kırmızı kabuklu', 'Boz kernel', 'Kırmızı kernel · grade 2', 'Siirt roasted in-shell')
+TR_EXTRA = {'fa': ('بوز کاولاک درجه ۲', 'قرمزی پوست\u200cدار', 'مِوِردی کاولاک', 'قرمزی پوست\u200cدار سیرت', 'مغز بوز', 'مغز قرمزی درجه ۲', 'پسته پوست\u200cدار برشته سیرت'), 'tr': ('Boz kavlak, 2. kalite', 'Kırmızı kabuklu', 'Meverdi kavlak', 'Siirt kırmızı kabuklu', 'Boz iç', 'Kırmızı iç, 2. kalite', 'Siirt kavrulmuş kabuklu'), 'ar': ('بوز كافلاك، درجة 2', 'كيرمزي بقشره', 'ميفردي كافلاك', 'سيرت كيرمزي بقشره', 'لب بوز', 'لب كيرمزي، درجة 2', 'فستق سيرت محمص بقشره'), 'ru': ('Боз кавлак, класс 2', 'Кырмызы в скорлупе', 'Меверди кавлак', 'Сиирт Кырмызы в скорлупе', 'Ядра Боз', 'Ядра Кырмызы, класс 2', 'Жареные Сиирт в скорлупе'), 'zh': ('Boz Kavlak，二级', 'Kırmızı 带壳', 'Meverdi Kavlak', 'Siirt Kırmızı 带壳', 'Boz 果仁', 'Kırmızı 果仁，二级', 'Siirt 烘烤带壳'), 'it': ('Boz kavlak, 2ª scelta', 'Kırmızı in guscio', 'Meverdi kavlak', 'Siirt Kırmızı in guscio', 'Sgusciati Boz', 'Sgusciati Kırmızı, 2ª scelta', 'Siirt tostati in guscio'), 'de': ('Boz kavlak, Güteklasse 2', 'Kırmızı in Schale', 'Meverdi kavlak', 'Siirt Kırmızı in Schale', 'Boz-Kerne', 'Kırmızı-Kerne, Güteklasse 2', 'Geröstete Siirt in Schale')}
+TR_LABELS = {lang: {**dict(zip((row[0] for row in session), names, strict=True)), **dict(zip(TR_EXTRA_NAMES, TR_EXTRA[lang], strict=True))} for lang,names in TR_PRODUCTS.items()}
 
 def localized_url(lang, page):
     return page if lang == 'en' else '/' + lang + page
@@ -57,7 +61,7 @@ def price_tables(lang, t, *, keys=None):
         'titles': tuple(t[k] for k in ('turkey', 'spain', 'greece', 'iran')),
         'notes': (LOCALED[lang]['nizip_note'], t['es_note'], t['gr_note'], t['iran_note']),
         'toman': toman, 'fx': t['fx_note'], 'dried': t['dried'], 'open': t['open'], 'closed': t['closed'],
-    }, VARIETIES.get(lang), TR_PRODUCTS[lang], keys=keys)
+    }, VARIETIES.get(lang), TR_LABELS[lang], keys=keys)
 
 @require_safe
 def localized_page(request, lang, page):

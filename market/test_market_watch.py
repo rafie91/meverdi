@@ -12,9 +12,9 @@ class MarketWatchTests(TestCase):
                     self.assertEqual(part.count(f'data-market="{code}"'), 1)
                 for code in ('es','gr'):
                     self.assertNotIn(f'data-market="{code}"',part)
-                for datum in ('$12.68','$15.00','$143.75 / 25 lb','€14.00/kg','2026-12-18','2026-12-17'):
+                for datum in ('$12.68','$15.00','$143.75 / 25 lb','€14.00/kg','2026-12-23','2026-12-17'):
                     self.assertIn(datum, part)
-                self.assertIn('ams_2293_01701.pdf',part)
+                self.assertIn('ams_2293_01704.pdf',part)
                 self.assertIn('ismeamercati.it/ortofrutta/frutta-in-guscio',part)
 
     def test_rotation_has_distinct_quotes_and_preserves_localized_links(self):
@@ -38,7 +38,7 @@ class MarketWatchTests(TestCase):
                     self.assertIn(f'href="#{key}"', body)
                 for rate in ('$20.67', '$17.14', '$32.13'):
                     self.assertIn(rate, body)
-                for ref in ('ams_2288_01705.pdf', 'O.17.12.2026.pdf'):
+                for ref in ('ams_2288_01708.pdf', 'O.17.12.2026.pdf'):
                     self.assertIn(ref, body)
 
     def test_china_shows_original_range_and_dated_conversion_only_on_prices_page(self):
@@ -48,5 +48,13 @@ class MarketWatchTests(TestCase):
                 self.assertNotIn('data-market="cn"', home)
                 body = self.client.get(localized_url(lang, '/prices/')).content.decode()
                 china = body.split('id="cn">', 1)[1].split('</section>', 1)[0]
-                for field in ('2026-12-18', '82–84 CNY/kg', '$12.23–12.53', 'sfgjnm.com', '7.1757 CNY'):
+                for field in ('2026-12-25', '81–83 CNY/kg', '$12.13–12.43', 'sfgjnm.com', '7.1433 CNY'):
                     self.assertIn(field, china)
+
+    def test_nizip_latest_preserves_distinct_grade_dates(self):
+        for lang in ('en', *LOCALES):
+            with self.subTest(lang=lang):
+                body = self.client.get(localized_url(lang, '/prices/')).content.decode()
+                section = body.split('id="nizip">',1)[1].split('</section>',1)[0]
+                for field in ('2026-12-24','2026-12-23','2026-12-22','2026-12-21','650.50','1,836.08','2,000.00','1,800.00'):
+                    self.assertIn(field, section)
