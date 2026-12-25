@@ -20,6 +20,8 @@ refs=json.loads((base/'sources.json').read_text())
 refs.update(SERIES_REFS)
 from .iran_news import NEWS_REFS
 refs.update(NEWS_REFS)
+from .daily_news_20261225 import DAILY_REFS
+refs.update(DAILY_REFS)
 trade=json.loads((base/'trade.json').read_text())
 stories={x['slug']:x for x in NEWS+ARTICLES}
 news=sorted(NEWS,key=lambda x:x['date'],reverse=True)

@@ -142,3 +142,8 @@ from .iran_news import IRAN_NEWS
 for _slug, _day, _topic, _refs in [('iran-export-offers-december','2026-12-25','Market','irandecmarket iramonth2'),('mahvelat-psyllid-prototype','2026-12-20','Orchards','irandecpsyllid')]:
     _item=IRAN_NEWS['en'][_slug]
     brief(_slug,_day,'Iran',_topic,'',_item['title'],_item['deck'],_item['copy'],_refs)
+
+from .daily_news_20261225 import DAILY_META, DAILY_TEXT
+for _slug, _day, _market, _topic, _refs in DAILY_META:
+    _item=DAILY_TEXT['en'][_slug]
+    brief(_slug,_day,_market,_topic,'',_item['title'],_item['deck'],_item['copy'],_refs)
