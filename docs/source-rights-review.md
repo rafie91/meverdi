@@ -19,3 +19,7 @@ The Gaziantep archive indexes annual reports for 2013–2025 and pistachio volum
 
 ## Publication gates
 Record publisher approval (date, scope, URL or permission correspondence) in the source rights note. Do not expose drafts or unreviewed headline queues. Confirm trademark, publisher/contact disclosures and correction mechanism, then launch with reviewed content; only then enable indexing and submit the real sitemap.
+
+
+## 26 December 2026: Turkish exchange comparison
+TOBB's public price tables explicitly allow use with attribution (https://borsa.tobb.org.tr/). The selected Gaziantep two-series observations are attributed to TOBB and retain the original product names and unreported sale method. Nizip chart history and Şanlıurfa bulletins have no bulk redistribution permission on file: use selected factual observations and original calculated period summaries, not a full database mirror. Display source links and original method/grade labels; the Nizip chart quantities are rounded to whole kg and marked approximate where relevant. Source archive dates and observed trading days are explicit. Siirt-origin Nizip transactions are not local Siirt exchange prices; separate Siirt is marked unavailable. Nizip daily 23–25 December data were checked 26 December and relevant source revisions corrected in current price series, not retroactively in dated news articles.

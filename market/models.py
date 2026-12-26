@@ -110,3 +110,34 @@ class NewsletterDispatchWindow(models.Model):
     """A singleton shared by all web workers; does not store visitor identifiers."""
     started_at = models.DateTimeField(default=timezone.now)
     sent = models.PositiveIntegerField(default=0)
+
+
+class PriceAlertSubscription(models.Model):
+    """One explicit, confirmed opt-in to a single comparable price series."""
+    email = models.EmailField()
+    series_key = models.CharField(max_length=64)
+    language = models.CharField(max_length=2)
+    requested_at = models.DateTimeField(default=timezone.now)
+    confirmation_sent_at = models.DateTimeField(null=True, blank=True)
+    confirmed_at = models.DateTimeField(null=True, blank=True)
+    reference = models.UUIDField(default=uuid.uuid4, editable=False)
+    last_observed_on = models.DateField(null=True, blank=True)
+    last_value = models.DecimalField(max_digits=18, decimal_places=4, null=True, blank=True)
+    last_currency = models.CharField(max_length=3, blank=True)
+    class Meta:
+        constraints = [models.UniqueConstraint(fields=["email", "series_key"], name="price_alert_email_series_unique")]
+
+
+class PriceAlertDispatch(models.Model):
+    """A durable once-only claim per newly observed day and subscription."""
+    subscription = models.ForeignKey(PriceAlertSubscription, on_delete=models.CASCADE)
+    previous_on = models.DateField()
+    previous_value = models.DecimalField(max_digits=18, decimal_places=4)
+    observed_on = models.DateField()
+    new_value = models.DecimalField(max_digits=18, decimal_places=4)
+    currency = models.CharField(max_length=3)
+    status = models.CharField(max_length=12, choices=[("claimed","Claimed"),("sent","Sent"),("uncertain","Uncertain")], default="claimed")
+    started_at = models.DateTimeField(auto_now_add=True)
+    finished_at = models.DateTimeField(null=True, blank=True)
+    class Meta:
+        constraints = [models.UniqueConstraint(fields=["subscription", "observed_on"], name="price_alert_once_per_day")]

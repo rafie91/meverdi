@@ -22,6 +22,9 @@ from .iran_news import NEWS_REFS
 refs.update(NEWS_REFS)
 from .daily_news_20261225 import DAILY_REFS
 refs.update(DAILY_REFS)
+from .turkey_weekly import WEEKLY_REFS, WEEKLY_CHART, WEEKLY_SLUG
+refs.update(WEEKLY_REFS)
+BUYER_GUIDE_ART={**BUYER_GUIDE_ART,"weekly-nizip-w52":WEEKLY_CHART}
 trade=json.loads((base/'trade.json').read_text())
 stories={x['slug']:x for x in NEWS+ARTICLES}
 news=sorted(NEWS,key=lambda x:x['date'],reverse=True)
@@ -204,6 +207,8 @@ def make(url,heading,sub,body,section=None,labels='',kind='Section'):
     if section is None:section=url.strip('/').split('/')[0]
     data={'@context':'https://schema.org','@type':'NewsArticle' if kind=='News' else ('Article' if kind=='Article' else ('AboutPage' if url==ABOUT_PATH else 'WebPage')),'name':heading,'description':sub,'inLanguage':'en'}
     if kind in ['News','Article']:data.update(headline=heading,publisher={'@type':'Organization','name':'MEVERDI'},author={'@type':'Organization','name':'MEVERDI Editorial Team','url':'https://meverdi.com/about/'})
+    if kind == 'News' and url.strip('/').split('/')[-1] == WEEKLY_SLUG:
+        data['datePublished']='2026-12-26'
     if kind == 'Article' and url.strip('/').split('/')[-1] in SERIES_SLUGS:
         data['datePublished'] = stories[url.strip('/').split('/')[-1]]['date']
     template=f"""<!doctype html>
@@ -211,7 +216,7 @@ def make(url,heading,sub,body,section=None,labels='',kind='Section'):
 <title>{esc(heading)} | MEVERDI</title><meta name="description" content="{esc(sub)}"><meta property="og:site_name" content="MEVERDI">
 <!--page-headers--><!--social-meta--><meta name="theme-color" content="#123e32">
 <link rel="icon" href="/assets/mark.svg" type="image/svg+xml"><link rel="preload" href="/assets/Headline.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/press.css?v=market-audit-v2"><script type="application/ld+json">{json.dumps(data).replace('<',chr(92)+'u003c')}</script>
+<link rel="stylesheet" href="/assets/press.css?v=turkey-compare-v1"><script type="application/ld+json">{json.dumps(data).replace('<',chr(92)+'u003c')}</script>
 <script defer src="/assets/index.js?v=market-landing-v1"></script><script defer src="/assets/press.js?v=market-audit-v2"></script></head><body>
 {mast(section, advertise=(url != ABOUT_PATH))}<main id="main" class="wrap{' home-edition' if url=='/' else ''}">{body}</main>{tail(url=='/')}</body></html>"""
     if url in pages: raise ValueError('Duplicate edition route '+url)
@@ -330,6 +335,8 @@ def story_page(s):
         name,loc,_,metric,period,*_=area
         market=f'<a class="marketfact" href="/markets/{slug(name)}/"><span class="kicker">{name}</span><strong>{metric}</strong><span>{esc(period)}</span><span class="textlink">View {name} market data</span></a>'
     caption='MEVERDI editorial illustration' if s['slug'] in BUYER_GUIDE_SOURCES or s['slug'] in SERIES_SLUGS else 'Illustration generated for MEVERDI'
+    if s['photo'] == 'weekly-nizip-w52':
+        caption='MEVERDI editorial chart'
     if s['photo'] in EDITORIAL_PHOTOS:
         caption=photo_caption(s['photo'])
     cover = f'<figure>{pic(s["photo"],article=True)}<figcaption>{caption}</figcaption></figure>' if s['photo'] else ''
@@ -596,6 +603,8 @@ IRAN_PRICE_BASIS = "Indicative selling rate"
 IRAN_FX = [('2026-12-13', 288500), ('2026-12-14', 285200), ('2026-12-15', 285500), ('2026-12-16', 287500), ('2026-12-20', 289710), ('2026-12-26', 287900)]
 IRAN_FX_SOURCE_URLS = {'2026-12-20': 'https://www.tgju.org/news/4046778', '2026-12-26': 'https://www.tgju.org/profile/price_dollar_rl'}  # Same-day bulletin, not a close.
 
+SPAIN_OBSERVATION_DATE = '2026-12-06'
+GREECE_OBSERVATION_DATE = '2026-12-04'
 SPAIN_QUOTES = [['Reus','Kerman grano 20/22','5.60'],['Albacete','Kerman grano 20/22','9.50']]
 
 GREECE_QUOTES = [['Open shell','Reported agreement','11.30'],['Closed shell','Reported agreement','10.60']]
@@ -669,15 +678,18 @@ for day, rows in (
         ('Boz kernel · grade 1','HMS','1900.00'), ('Boz kernel · grade 1','HTS','2108.93'),
         ('Kırmızı kernel · grade 2','HMS','1490.00'), ('Meverdi kernel','HTS','1688.46')]),
     ('2026-12-23', [
-        ('Boz kavlak','HMS','666.85'), ('Roasted in-shell','HTS','870.00'),
+        ('Boz kavlak','HMS','681.26'), ('Roasted in-shell','HTS','870.00'),
         ('Kırmızı kavlak','HMS','754.82'), ('Boz kernel','HTS','1800.00'),
         ('Boz kernel · grade 1','HMS','2000.01'), ('Kırmızı kernel','HMS','1557.00'),
         ('Siirt roasted in-shell','HTS','975.00')]),
     ('2026-12-24', [
         ('Boz kavlak','HMS','650.50'), ('Kırmızı kabuklu','HMS','690.00'),
-        ('Boz kernel','HMS','1836.08'), ('Boz kernel · grade 1','HMS','2000.00')]),
+        ('Boz kernel','HMS','1836.08'), ('Boz kernel · grade 1','HMS','1976.99'),
+        ('Kırmızı kernel','HMS','1535.82')]),
     ('2026-12-25', [
-        ('Boz kavlak','HMS','746.43'), ('Kırmızı kabuklu','HMS','650.03'),
+        ('Boz kavlak','HMS','674.15'), ('Kırmızı kabuklu','HMS','621.37'),
+        ('Kırmızı kabuklu · grade 2','HMS','495.00'), ('Boz kernel','HMS','1885.86'),
+        ('Boz kernel · grade 2','HMS','1642.00'),
         ('Kırmızı kavlak','HMS','650.00'), ('Siirt kırmızı kabuklu','HMS','630.00')]),
 ):
     for product,kind,mean in rows:
@@ -693,7 +705,7 @@ def nizip_fx_date(day):
 def nizip_observation_date():
     return max(day for mean,day in NIZIP_LATEST.values())
 
-refs['nizlatest'] = ['Nizip Commodity Exchange','Daily bulletin; select each observation date','Through 25 Dec 2026','https://niziptb.org.tr/tr/fiyat-bulteni?tur=gunluk']
+refs['nizlatest'] = ['Nizip Commodity Exchange','Daily bulletin; exact-date revision checked 26 December','Through 25 Dec 2026','https://niziptb.org.tr/tr/fiyat-bulteni?tur=gunluk']
 
 
 def latest_price_sections(copy=None, varieties=None, nizip_products=None, *, keys=None):
@@ -782,6 +794,7 @@ def price_landing_pages():
             c['nizip_report'], '/news/nizip-kernels/')
         out += toolsbar([(esc(c['all_prices']), '/prices/'), (esc(guide[0]), guide[1])])
         out += latest_price_sections(keys=(key,))
+        if key == 'nizip': out += '<!--turkey-compare-full--><!--price-alert-nizip-->'
         out += f'<p class="details">{esc(c[key+"_guide"])}</p>'
         labels = 'Iran Iranian pistachio domestic toman kilo Fandoghi Akbari Ahmad Aghaei' if key == 'iran' else 'Türkiye Turkey Nizip Antep fıstığı TRY kg Boz kavlak HMS HTS'
         make(url, heading, desc, out, section='prices', labels=labels)
@@ -792,7 +805,7 @@ def prices_page():
     out+='<nav class="trade-shortcuts price-shortcuts" aria-label="Choose a market"><a href="#iran">Iran</a><a href="#nizip">Türkiye</a><a href="#spain">Spain</a><a href="#greece">Greece</a><a href="#us">United States</a><a href="#it">Italy</a><a href="#cn">China</a><a href="#units">Unit converter</a></nav>'
     links=''.join(f'<li><a class="textlink" href="/articles/{slug}/">{esc(stories[slug]["title"])}</a></li>' for slug in BUYER_GUIDE_SOURCES)
     out+='<!--buyer-links-start--><section class="price-buyer-guides" aria-labelledby="price-buyer-title"><h2 id="price-buyer-title">Wholesale buying guides</h2><ul>'+links+'</ul></section><!--buyer-links-end-->'
-    out+=latest_price_sections()+western_price_sections()+china_price_section()+'<!--newsletter-prices-->'
+    out+=latest_price_sections()+'<!--turkey-compare-summary-->'+western_price_sections()+china_price_section()+'<!--newsletter-prices--><!--price-alert-prices-->'
     out+=inline_ad('prices')
     out+=block('units','Compare price units','This calculator changes weight units while keeping the currency and product unchanged.',"""<div class="convert"><label>Quoted price<input id="amount" type="number" min="0" step="any" value="11.30" inputmode="decimal"></label>
     <label>Currency<select id="currency"><option>EUR</option><option>USD</option><option>TRY</option><option>IRR</option><option>AUD</option><option>GBP</option><option>CNY</option></select></label>

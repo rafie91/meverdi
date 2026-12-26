@@ -126,7 +126,17 @@ def edition_page(request):
             body = body.replace('<!--newsletter-home-->', form_markup(request, 'en', place, anchor='newsletter-footer'))
         else:
             body = body.replace('<!--newsletter-prices-->', form_markup(request, 'en', place))
+
+    if url in ('/prices/', '/prices/nizip/'):
+        from .turkey_dashboard import panel, latest_weekly_url
+        from market.price_alerts import form_markup as alert_form
+        if url == '/prices/':
+            body=body.replace('<!--turkey-compare-summary-->',panel('en',summary=True,weekly_url=latest_weekly_url()))
+            body=body.replace('<!--price-alert-prices-->',alert_form(request,'en'))
+        else:
+            body=body.replace('<!--turkey-compare-full-->',panel('en',weekly_url=latest_weekly_url()))
+            body=body.replace('<!--price-alert-nizip-->',alert_form(request,'en','nizip'))
     response = HttpResponse(body)
-    if url in ('/', '/prices/'):
+    if url in ('/', '/prices/', '/prices/nizip/'):
         add_never_cache_headers(response)
     return response

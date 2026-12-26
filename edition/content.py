@@ -161,3 +161,8 @@ _NEWS_PHOTO_MAP = {
 for _story in NEWS:
     if _story['slug'] in _NEWS_PHOTO_MAP:
         _story['photo'] = _NEWS_PHOTO_MAP[_story['slug']]
+
+from .turkey_weekly import WEEKLY_TEXT, WEEKLY_REFS, WEEKLY_SLUG
+_w=WEEKLY_TEXT["en"][WEEKLY_SLUG]
+brief(WEEKLY_SLUG,"2026-12-25","Türkiye","Exchange","weekly-nizip-w52",
+      _w["title"],_w["deck"],_w["copy"]," ".join(WEEKLY_REFS),"Period end")

@@ -42,7 +42,7 @@ class NewsletterTests(TestCase):
                 self.assertLess(home.index('class="newsletter-signup newsletter-home-top"'), home.index('class="home-board"'))
                 for body, count in ((home, 2), (prices, 1)):
                     self.assertEqual(body.count('action="/newsletter/subscribe/"'), count)
-                    self.assertEqual(body.count('name="csrfmiddlewaretoken"'), count)
+                    self.assertEqual(body.count('name="csrfmiddlewaretoken"'), 2)
                 self.assertEqual(home.count('id="newsletter-email"'), 1)
                 self.assertEqual(home.count('id="newsletter-footer-email"'), 1)
                 self.assertNotContains(self.client.get(localized_url(lang, '/articles/'), secure=True), 'action="/newsletter/subscribe/"')

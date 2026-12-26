@@ -138,6 +138,10 @@ def render_shared(request, lang, page, extra_publications):
     translations.update(about_translations(lang))
     from .market_landing_copy import EN, LOCALED, ITALY_LOCALED, ITALY_PATH, PRICE_KEYS_BY_PATH
     translations.update({EN[key]: value for key, value in LOCALED[lang].items()})
+    if page == '/prices/nizip/' and lang == 'tr':
+        from .localized import turkish_price_intro
+        translations[EN['nizip_deck']] = turkish_price_intro() + ' Borsa karşılaştırması ve 30/90 günlük fiyat geçmişi.'
+    translations['MEVERDI editorial chart'] = {'fa':'نمودار تحریریه MEVERDI','tr':'MEVERDI yayın ekibi grafiği','ar':'رسم بياني من MEVERDI','ru':'График редакции MEVERDI','zh':'MEVERDI 编辑部图表','it':'Grafico della redazione MEVERDI','de':'Diagramm der MEVERDI-Redaktion'}[lang]
     if page == ITALY_PATH:
         translations.update(ITALY_LOCALED[lang])
     translations.update({photo['labels']['en']: photo['labels'][lang] for photo in EDITORIAL_PHOTOS.values()})
@@ -287,8 +291,18 @@ def render_shared(request, lang, page, extra_publications):
             body = body.replace('<!--newsletter-home-->', form_markup(request, lang, place, anchor='newsletter-footer'))
         else:
             body = body.replace('<!--newsletter-prices-->', form_markup(request, lang, place))
+
+    if page in ('/prices/', '/prices/nizip/'):
+        from .turkey_dashboard import panel, latest_weekly_url
+        from market.price_alerts import form_markup as alert_form
+        if page == '/prices/':
+            body=body.replace('<!--turkey-compare-summary-->',panel(lang,summary=True,weekly_url=latest_weekly_url()))
+            body=body.replace('<!--price-alert-prices-->',alert_form(request,lang))
+        else:
+            body=body.replace('<!--turkey-compare-full-->',panel(lang,weekly_url=latest_weekly_url()))
+            body=body.replace('<!--price-alert-nizip-->',alert_form(request,lang,'nizip'))
     response = HttpResponse(body,headers={'Content-Language':tag})
-    if page in ('/', '/prices/'):
+    if page in ('/', '/prices/', '/prices/nizip/'):
         add_never_cache_headers(response)
     return response
 

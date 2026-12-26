@@ -44,6 +44,16 @@ def language_picker(lang, page):
     route=lambda code: localized_url(code,page) if editorial.available(code,page) else localized_url(code,'/')
     return f'<nav aria-label="{escape(caption)}" class="wrap" style="display:flex;flex-wrap:wrap;gap:6px 15px;padding-block:7px;font-size:.88rem"><b>{escape(caption)}</b>' + ''.join(f'<a href="{route(code)}" lang="{LANG_TAG.get(code,code)}" hreflang="{LANG_TAG.get(code,code)}"' + (' aria-current="true"' if code == lang else '') + f'>{escape(label)}</a>' for code,label in LABELS.items()) + '</nav>'
 
+for _lang, _grades in {
+ 'fa': ('قرمزی پوست‌دار درجه ۲','مغز بوز درجه ۲'),
+ 'tr': ('Kırmızı kabuklu, 2. kalite','Boz iç, 2. kalite'),
+ 'ar': ('كيرمزي بقشره، درجة 2','لب بوز، درجة 2'),
+ 'ru': ('Кырмызы в скорлупе, класс 2','Ядра Боз, класс 2'),
+ 'zh': ('Kırmızı 带壳，二级','Boz 果仁，二级'),
+ 'it': ('Kırmızı in guscio, 2ª scelta','Sgusciati Boz, 2ª scelta'),
+ 'de': ('Kırmızı in Schale, Güteklasse 2','Boz-Kerne, Güteklasse 2'),
+}.items():
+    TR_LABELS[_lang].update(dict(zip(('Kırmızı kabuklu · grade 2','Boz kernel · grade 2'),_grades)))
 PRICE_LABELS = {
     'fa': ('نوع، بازار یا گرید', 'آخرین نرخ / کیلوگرم', 'تومان', 'میانگین اعلام‌شده برای هر دسته نمایش داده می‌شود.'),
     'tr': ('Tür, pazar veya sınıf', 'Son fiyat / kg', 'tümen', 'Her kategori için bildirilen ortalama gösterilir.'),

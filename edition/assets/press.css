@@ -637,3 +637,5 @@ html[dir=rtl] button,html[dir=rtl] input,html[dir=rtl] select{font-family:inheri
 .fx-details summary{cursor:pointer;font-weight:650;color:var(--green)}
 .price-trend-cell .market-trend{max-inline-size:220px;min-inline-size:130px}
 @media(max-width:640px){.iran-stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+#price-alerts select{display:block;width:100%;max-width:100%;padding:.7rem;margin:.35rem 0 1rem;border:1px solid #9aaca7;background:white;color:#16382d;border-radius:4px} #price-alerts .newsletter-fields label{display:block} .turkey-exchange details{margin-block:1rem;border-bottom:1px solid #dfe7df;padding-block:.4rem} .turkey-exchange details summary{cursor:pointer;line-height:1.6} .turkey-exchange .scroll table{min-width:650px} .turkey-exchange svg{max-width:100%;height:auto}

@@ -1,0 +1,38 @@
+{
+  "nizw52": [
+    "Nizip Commodity Exchange",
+    "Official weekly bulletin, ISO week 52; rechecked 26 Dec 2026",
+    "21–25 Dec 2026",
+    "https://niziptb.org.tr/tr/fiyat-bulteni?tur=haftalik&h=2026.52"
+  ],
+  "nizdec24final": [
+    "Nizip Commodity Exchange",
+    "Official daily bulletin",
+    "24 Dec 2026",
+    "https://niziptb.org.tr/tr/fiyat-bulteni?tur=gunluk&g=2026-12-24"
+  ],
+  "nizdec25revised": [
+    "Nizip Commodity Exchange",
+    "Official daily bulletin; revised observations as rechecked 26 Dec 2026, 14:24 local",
+    "25 Dec 2026",
+    "https://niziptb.org.tr/tr/fiyat-bulteni?tur=gunluk&g=2026-12-25"
+  ],
+  "nizdec25intraday": [
+    "Nizip Commodity Exchange",
+    "Earlier intraday snapshot (25 Dec 14:59 local, as preserved in sourced report); current page may have changed",
+    "25 Dec 2026",
+    "https://niziptb.org.tr/tr/?NID=2397&PID=duyururead"
+  ],
+  "tobbgazi24": [
+    "TOBB / Gaziantep Ticaret Borsası",
+    "Latest price records as checked 26 Dec 2026; trade entries dated 24 Dec 2026",
+    "24 Dec 2026",
+    "https://borsa.tobb.org.tr/fiyat_borsa.php?borsakod=5GA10"
+  ],
+  "sutb25": [
+    "Şanlıurfa Ticaret Borsası",
+    "Official daily bulletin, cash HMS transactions",
+    "25 Dec 2026",
+    "https://uye.sutb.org.tr:3333/bultenweb?bultenturu=1&BASLAMATARIHI=25.12.2026&BITISTARIHI=25.12.2026"
+  ]
+}

@@ -126,7 +126,7 @@ def feature_markup():
             '<p class="feature-trend-product"><b>Boz kavlak · HMS</b> <span>Local price per kg</span></p>'
             f'<p class="feature-trend-value"><bdi>{rows[-1][1]:,.2f} TRY/kg</bdi> <small>{rows[-1][0]}</small></p>'
             +sparkline(rows,currency,featured=True)+f'<p class="trend-dates"><bdi>{rows[0][0]}</bdi><bdi>{rows[-1][0]}</bdi></p>'
-            '<p class="small"><a href="https://niziptb.org.tr/tr/fiyat-bulteni?tur=gunluk">Nizip Commodity Exchange</a></p></section>')
+            '<p class="small"><a href="https://niziptb.org.tr/tr/fiyat-bulteni?tur=gunluk">Nizip Commodity Exchange</a> · <a href="/news/nizip-boz-prices-24-december-2026/">Read the Nizip session report</a></p></section>')
 
 def price_trend_cell(key, quote):
     currency,rows=series_for(key,quote)

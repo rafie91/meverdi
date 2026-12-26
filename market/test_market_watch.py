@@ -22,7 +22,7 @@ class MarketWatchTests(TestCase):
             with self.subTest(lang=lang):
                 body = self.client.get(localized_url(lang, '/')).content.decode()
                 self.assertNotIn('data-market-options=',body)
-                self.assertIn('$14.46',body)
+                self.assertIn('$13.06',body)
                 self.assertIn(localized_url(lang, '/prices/')+'#iran', body)
 
     def test_price_list_has_all_seven_markets(self):
@@ -52,7 +52,7 @@ class MarketWatchTests(TestCase):
             with self.subTest(lang=lang):
                 body = self.client.get(localized_url(lang, '/prices/')).content.decode()
                 section = body.split('id="nizip">',1)[1].split('</section>',1)[0]
-                for field in ('2026-12-25','2026-12-24','2026-12-23','2026-12-22','2026-12-21','746.43','650.03','650.00','630.00','1,836.08','2,000.00','1,800.00','$14.46'):
+                for field in ('2026-12-25','2026-12-24','2026-12-23','2026-12-22','2026-12-21','674.15','621.37','650.00','630.00','1,836.08','1,976.99','1,800.00','$13.06'):
                     self.assertIn(field, section)
 
     def test_nizip_holiday_uses_previous_fixing_without_redating_quote(self):
@@ -63,7 +63,7 @@ class MarketWatchTests(TestCase):
                 self.assertIn('datetime="2026-12-25"><bdi>2026-12-25</bdi></time> · ECB <time datetime="2026-12-24"', section)
                 self.assertIn('55.1905 TRY', section)
                 home = self.client.get(localized_url(lang, '/')).content.decode()
-                self.assertIn('$14.46', home)
+                self.assertIn('$13.06', home)
 
     def test_turkish_price_search_copy_is_current_and_locale_scoped(self):
         from edition.build import nizip_observation_date, nizip_fx_date
@@ -128,8 +128,8 @@ class MarketWatchTests(TestCase):
                 self.assertEqual(body.count('id="newsletter"'),1)
                 self.assertEqual(body.count('id="newsletter-footer"'),1)
                 self.assertIn('class="feature-trend"',body)
-                self.assertIn('746.43 TRY/kg',body)
-                self.assertIn('+14.7% TRY',body)
+                self.assertIn('674.15 TRY/kg',body)
+                self.assertIn('+3.6% TRY',body)
                 self.assertLess(body.index('id="newsletter"'),body.index('class="home-board"'))
                 self.assertIn('property="og:title"',body)
                 self.assertIn('property="og:image"',body)

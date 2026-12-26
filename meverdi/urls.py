@@ -3,7 +3,7 @@ from django.contrib import admin
 from django.contrib.sitemaps import Sitemap
 from django.contrib.sitemaps.views import sitemap
 from django.urls import path
-from market import newsletter, views
+from market import newsletter, views, price_alerts
 from edition import views as edition
 from edition.localized import LOCALES, localized_url
 from edition.localized_editorial import public_paths
@@ -42,6 +42,9 @@ urlpatterns = [
     path("newsletter/subscribe/", newsletter.subscribe, name="newsletter_subscribe"),
     path("newsletter/confirm/", newsletter.confirm, name="newsletter_confirm"),
     path("newsletter/unsubscribe/", newsletter.unsubscribe, name="newsletter_unsubscribe"),
+    path("price-alert/subscribe/", price_alerts.subscribe, name="price_alert_subscribe"),
+    path("price-alert/confirm/", price_alerts.confirm, name="price_alert_confirm"),
+    path("price-alert/unsubscribe/", price_alerts.unsubscribe, name="price_alert_unsubscribe"),
     path("prices/<slug:slug>/",views.series,name="series"),
     path("prices/<slug:slug>/data.csv",views.series_csv,name="series_csv"),
     path("news/<slug:slug>/",views.article,name="article"),
