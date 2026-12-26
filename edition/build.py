@@ -603,7 +603,7 @@ IRAN_PRICE_BASIS = "Indicative selling rate"
 IRAN_FX = [('2026-12-13', 288500), ('2026-12-14', 285200), ('2026-12-15', 285500), ('2026-12-16', 287500), ('2026-12-20', 289710), ('2026-12-26', 287900)]
 IRAN_FX_SOURCE_URLS = {'2026-12-20': 'https://www.tgju.org/news/4046778', '2026-12-26': 'https://www.tgju.org/profile/price_dollar_rl'}  # Same-day bulletin, not a close.
 
-SPAIN_OBSERVATION_DATE = '2026-12-06'
+SPAIN_OBSERVATION_DATE = '2026-12-13'
 GREECE_OBSERVATION_DATE = '2026-12-04'
 SPAIN_QUOTES = [['Reus','Kerman grano 20/22','5.60'],['Albacete','Kerman grano 20/22','9.50']]
 
@@ -614,7 +614,7 @@ EN_PRICE_COPY = {
     'titles': ('Türkiye · Nizip', 'Spain · Reus and Albacete', 'Greece · Thessaly', 'Iran · Domestic selling rates'),
     'notes': (
         MARKET_COPY['nizip_note'],
-        'Week ending 6 December 2026 · Spanish agriculture ministry quotations. No traded volume was reported.',
+        'Week ending 13 December 2026 · Spanish agriculture ministry quotations. No traded volume was reported.',
         '4 December 2026 · Reported agreement of a growers’ cooperative, not a Greek market average.',
         'Indicative selling rate: mean of two announced purchase lists plus 10%; Fandoghi 32–34 uses one list plus 10%.',
     ),
@@ -626,6 +626,7 @@ EN_PRICE_COPY = {
 # weekly quote ends on a Sunday, so use the last preceding ECB fixing.
 ECB_EURO_RATES = {
     '2026-12-04': {'USD': Decimal('1.0801')},
+    '2026-12-11': {'USD': Decimal('1.0820'), 'TRY': Decimal('55.4064'), 'CNY': Decimal('7.2284')},
     '2026-12-18': {'USD': Decimal('1.0704'), 'TRY': Decimal('55.0372'), 'CNY': Decimal('7.1757')},
     '2026-12-21': {'USD': Decimal('1.0707'), 'TRY': Decimal('55.0748'), 'CNY': Decimal('7.1782')},
     '2026-12-22': {'USD': Decimal('1.0690'), 'TRY': Decimal('55.0132'), 'CNY': Decimal('7.1692')},
@@ -635,7 +636,7 @@ ECB_EURO_RATES = {
 }
 ECB_USD_SERIES = 'https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/eurofxref-graph-usd.en.html'
 ECB_TRY_SERIES = 'https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/eurofxref-graph-try.en.html'
-ECB_MARKET_FIXING = {'nizip': '2026-12-24', 'spain': '2026-12-04', 'greece': '2026-12-04'}
+ECB_MARKET_FIXING = {'nizip': '2026-12-24', 'spain': '2026-12-11', 'greece': '2026-12-04'}
 
 def market_usd(amount, currency, fixing_date):
     rates = ECB_EURO_RATES[fixing_date]
@@ -653,8 +654,8 @@ def price_with_usd(amount, currency, fixing_date):
 
 def ecb_fx_note(fixing_date, include_try=False):
     rates = ECB_EURO_RATES[fixing_date]
-    usd_source = ('https://www.ecb.europa.eu/stats/exchange/eurofxref/shared/pdf/2026/12/20261204.pdf'
-                  if fixing_date == '2026-12-04' else ECB_USD_SERIES)
+    usd_source = (f"https://www.ecb.europa.eu/stats/exchange/eurofxref/shared/pdf/2026/12/{fixing_date.replace('-', '')}.pdf"
+                  if fixing_date in ('2026-12-04', '2026-12-11') else ECB_USD_SERIES)
     usd_link = f'<a class="textlink" href="{usd_source}">ECB · EUR/USD</a>'
     fx = f'1 EUR = {rates["USD"]:.4f} USD'
     if include_try:
@@ -740,7 +741,7 @@ def latest_price_sections(copy=None, varieties=None, nizip_products=None, *, key
     fx_text = f'<p class="details">{esc(copy["fx"])} <a class="textlink" href="{esc(fx_url)}">TGJU</a> · <bdi>1 USD = {fx_rate:,} {esc(copy["toman"])}</bdi></p>'
     sections = []
     for i, (key, rows, source) in enumerate((
-        ('nizip', tr, 'nizlatest'), ('spain', es, 'weekly'), ('greece', gr, 'greeceDec'), ('iran', iran, ''),
+        ('nizip', tr, 'nizlatest'), ('spain', es, 'weekly50'), ('greece', gr, 'greeceDec'), ('iran', iran, ''),
     )):
         heading = esc(copy['titles'][i])
         note = esc(copy['notes'][i])

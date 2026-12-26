@@ -156,3 +156,15 @@ class MarketWatchTests(TestCase):
         articles=self.client.get('/articles/').content.decode()
         self.assertIn('Market news on harvests',news)
         self.assertIn('Practical guides and analysis on pistachio grades',articles)
+
+    def test_spain_week50_with_unchanged_eur_quotes_and_dated_fx(self):
+        from edition import build
+        self.assertEqual(build.SPAIN_OBSERVATION_DATE, '2026-12-13')
+        self.assertEqual(build.ECB_MARKET_FIXING['spain'], '2026-12-11')
+        self.assertEqual(build.ECB_MARKET_FIXING['greece'], '2026-12-04')
+        for lang in ('en', *LOCALES):
+            with self.subTest(lang=lang):
+                body = self.client.get(localized_url(lang, '/prices/')).content.decode()
+                spain = body.split('id="spain">',1)[1].split('</section>',1)[0]
+                for field in ('50-2026-bolet', '2026-12-11', '1.0820 USD', '$6.06', '$10.28', '5.60', '9.50'):
+                    self.assertIn(field, spain)
