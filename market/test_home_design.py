@@ -33,3 +33,24 @@ class HomeDesignTests(TestCase):
         first_news=document.split('id="latest"',1)[1].split('</section>',1)[0]
         self.assertIn('New test report',first_news)
         self.assertNotIn('Hidden draft report',document)
+
+    def test_world_news_dynamically_selects_recent_distinct_countries(self):
+        from edition.build import world_news
+        rows = [
+            {'slug': 'old', 'date': '2026-07-01', 'region': 'Spain'},
+            {'slug': 'latest', 'date': '2026-12-20', 'publication_date': '2026-12-26', 'region': 'Iran'},
+            {'slug': 'duplicate', 'date': '2026-12-24', 'region': 'Iran'},
+            {'slug': 'turkey', 'date': '2026-12-25', 'region': 'Türkiye'},
+            {'slug': 'italy', 'date': '2026-12-23', 'region': 'Italy'},
+            {'slug': 'global', 'date': '2026-12-27', 'region': 'Global'},
+        ]
+        self.assertEqual([x['slug'] for x in world_news(rows)], ['latest', 'turkey', 'italy'])
+        expected = world_news()
+        self.assertEqual(len(expected), 3)
+        self.assertEqual(len({x['region'] for x in expected}), 3)
+        for lang in ('en', *LOCALES):
+            document = self.client.get(localized_url(lang, '/')).content.decode()
+            section = document.split('id="world-news"', 1)[1].split('</section>', 1)[0]
+            for row in expected:
+                self.assertIn(localized_url(lang, '/news/' + row['slug'] + '/'), section)
+            self.assertNotIn('/news/gafsa-outlook/', section)

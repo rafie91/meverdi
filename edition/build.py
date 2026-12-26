@@ -293,12 +293,28 @@ def frontdata():
     <p class="small">2025 · Fresh or dried · Volume change from 2024</p>
     {table(['Reporter','Weight','YoY','USD'],rows,'Top reported imports by weight')}
     <p class="small"><a href="{esc(refs['imfull'][-1])}">World Bank WITS</a> · UN Comtrade · HS 080250 · <span>Reporting countries only</span></p></section></div>"""
+def world_news(rows=None, limit=3):
+    """Select the most recently published brief from each distinct country."""
+    ranked = sorted(news if rows is None else rows,
+                    key=lambda row: (row.get('publication_date', row['date']), row['date']),
+                    reverse=True)
+    selected, seen = [], set()
+    for row in ranked:
+        country = row['region']
+        if country in seen or country in ('Global', 'World', 'European Union'):
+            continue
+        selected.append(row)
+        seen.add(country)
+        if len(selected) == limit:
+            break
+    return selected
+
 def home():
     out=headline_area()+inline_ad('home')
     out+='<section class="sectiongap" id="features">'+section('Articles & analysis','/articles/','All articles')+'<div class="trio">'+''.join(card(a,'feature') for a in [stories[key] for key in SERIES_SLUGS[:3]])+'</div></section>'
     out+='<div class="directory"><a href="/products/">Pistachios &amp; derivatives</a>'+toolsbar([(esc(n),'/products/#'+slug(n)) for n,*_ in products])+'</div>'
     out+=frontdata()
-    out+='<section class="sectiongap">'+section('Around the world','/news/','All news')+'<div class="trio">'+''.join(card(s,'feature') for s in ['andalusia-jaen','gafsa-outlook','san-juan-orchards'])+'</div></section>'
+    out+='<section class="sectiongap" id="world-news">'+section('Around the world','/news/','All news')+'<div class="trio">'+''.join(card(s,'feature') for s in world_news())+'</div></section>'
     make('/',HOME_TITLE,HOME_INTRO,out)
 def line_filter(placeholder,options=None,secondary=None):
     return '<div class="filters"><label>'+ic('search')+f'<input type="search" data-query placeholder="{esc(placeholder)}" aria-label="{esc(placeholder)}"></label>'+('<select data-group aria-label="Filter by category">' + ''.join(f'<option value="{esc(v)}">{esc(t)}</option>' for v,t in options)+'</select>' if options else '')+('<select data-topic aria-label="Filter by topic">'+''.join(f'<option value="{esc(v)}">{esc(t)}</option>' for v,t in secondary)+'</select>' if secondary else '')+'<span role="status" data-count></span></div>'
