@@ -120,7 +120,11 @@ class MarketWatchTests(TestCase):
                 body=self.client.get(localized_url(lang,'/')).content.decode()
                 cards=body.split('class="market-cards"',1)[1].split('</div>',1)[0]
                 self.assertEqual(cards.count('class="market-product"'),4)
-                self.assertEqual(cards.count('class="trend-line"'),4)
+                self.assertEqual(cards.count('class="trend-line"'),3)
+                ir=cards.split('data-market="ir"',1)[1].split('</a>',1)[0]
+                self.assertIn('$12.99',ir)
+                self.assertIn('2026-12-26',ir)
+                self.assertNotIn('class="trend-line"',ir)
                 self.assertEqual(body.count('id="newsletter"'),1)
                 self.assertEqual(body.count('id="newsletter-footer"'),1)
                 self.assertIn('class="feature-trend"',body)

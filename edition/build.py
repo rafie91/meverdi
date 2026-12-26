@@ -153,7 +153,7 @@ def market_rotation():
     for variety, form, size, raw in IRAN_ROWS:
         dollars = '$' + '–'.join(f'{Decimal(v.replace(",",""))/fx_rate:,.2f}' for v in raw.split('–'))
         grade = ('Dried unripe pistachios' if form == 'Kaldar' else variety, form, size)
-        iran.append(('/prices/#iran', dollars, latest_date, 'Announced rate', grade, ''))
+        iran.append(('/prices/#iran', dollars, latest_date, IRAN_PRICE_BASIS, grade, ''))
     turkey = [('/prices/#nizip', f'${market_usd(mean,"TRY",nizip_fx_date(day)):,.2f}',
                day, 'Registered trade', (product, kind),
                f'ECB · {nizip_fx_date(day)}' if nizip_fx_date(day) != day else '')
@@ -590,10 +590,11 @@ def markets():
     make('/markets/','Growing regions',HARVEST_INTRO,out,labels='FAOSTAT harvested area hectares production tonnes orchards pistachio')
 
 
-IRAN_ROWS = [["Fandoghi","Open shell","28–30","3,450,000"],["Fandoghi","Open shell","30–32","3,400,000"],["Fandoghi","Open shell","32–34","3,350,000"],["Fandoghi","Closed shell","30–32","3,150,000"],["Akbari","Open shell","20–22","3,700,000"],["Akbari","Open shell","22–24","3,600,000"],["Akbari","Closed shell","20–22","3,250,000"],["Akbari","Closed shell","22–24","3,200,000"],["Ahmad Aghaei","Open shell","24–26","3,500,000"],["Ahmad Aghaei","Open shell","26–28","3,450,000"],["Ahmad Aghaei","Closed shell","24–26","3,250,000"],["Ahmad Aghaei","Closed shell","26–28","3,200,000"],["Kaleh Ghouchi","Open shell","22–24","3,500,000"],["Kaleh Ghouchi","Open shell","24–26","3,450,000"],["Kaleh Ghouchi","Closed shell","22–24","3,200,000"],["Dried unripe pistachios","Kaldar","10–20%","6,700,000"],["Dried unripe pistachios","Kaldar","20–30%","6,600,000"],["Dried unripe pistachios","Kaldar","30–40%","6,500,000"]]
+IRAN_ROWS = [['Fandoghi', 'Open shell', '28–30', '3,740,000'], ['Fandoghi', 'Open shell', '30–32', '3,696,000'], ['Fandoghi', 'Open shell', '32–34', '3,685,000'], ['Fandoghi', 'Closed shell', '30–32', '3,382,500'], ['Akbari', 'Open shell', '20–22', '4,070,000'], ['Akbari', 'Open shell', '22–24', '3,932,500'], ['Akbari', 'Closed shell', '20–22', '3,547,500'], ['Akbari', 'Closed shell', '22–24', '3,492,500'], ['Ahmad Aghaei', 'Open shell', '24–26', '3,822,500'], ['Ahmad Aghaei', 'Open shell', '26–28', '3,753,750'], ['Ahmad Aghaei', 'Closed shell', '24–26', '3,492,500'], ['Ahmad Aghaei', 'Closed shell', '26–28', '3,437,500'], ['Kaleh Ghouchi', 'Open shell', '22–24', '3,808,750'], ['Kaleh Ghouchi', 'Open shell', '24–26', '3,740,000'], ['Kaleh Ghouchi', 'Closed shell', '22–24', '3,437,500'], ['Dried unripe pistachios', 'Kaldar', '10–20%', '7,590,000'], ['Dried unripe pistachios', 'Kaldar', '20–30%', '7,260,000'], ['Dried unripe pistachios', 'Kaldar', '30–40%', '6,985,000']]
+IRAN_PRICE_BASIS = "Indicative selling rate"
 
-IRAN_FX = [('2026-12-13', 288500), ('2026-12-14', 285200), ('2026-12-15', 285500), ('2026-12-16', 287500), ('2026-12-20', 289710)]
-IRAN_FX_SOURCE_URLS = {'2026-12-20': 'https://www.tgju.org/news/4046778'}  # Same-day bulletin, not a close.
+IRAN_FX = [('2026-12-13', 288500), ('2026-12-14', 285200), ('2026-12-15', 285500), ('2026-12-16', 287500), ('2026-12-20', 289710), ('2026-12-26', 287900)]
+IRAN_FX_SOURCE_URLS = {'2026-12-20': 'https://www.tgju.org/news/4046778', '2026-12-26': 'https://www.tgju.org/profile/price_dollar_rl'}  # Same-day bulletin, not a close.
 
 SPAIN_QUOTES = [['Reus','Kerman grano 20/22','5.60'],['Albacete','Kerman grano 20/22','9.50']]
 
@@ -601,14 +602,14 @@ GREECE_QUOTES = [['Open shell','Reported agreement','11.30'],['Closed shell','Re
 
 EN_PRICE_COPY = {
     'headings': ('Product', 'Type, market or grade', 'Latest price per kg'),
-    'titles': ('Türkiye · Nizip', 'Spain · Reus and Albacete', 'Greece · Thessaly', 'Iran · Announced purchase rates'),
+    'titles': ('Türkiye · Nizip', 'Spain · Reus and Albacete', 'Greece · Thessaly', 'Iran · Domestic selling rates'),
     'notes': (
         MARKET_COPY['nizip_note'],
         'Week ending 6 December 2026 · Spanish agriculture ministry quotations. No traded volume was reported.',
         '4 December 2026 · Reported agreement of a growers’ cooperative, not a Greek market average.',
-        '30-day payment terms. The final purchase price may vary by up to 5% in either direction with lot quality.',
+        'Indicative selling rate: mean of two announced purchase lists plus 10%; Fandoghi 32–34 uses one list plus 10%.',
     ),
-    'toman': 'toman', 'fx': 'Domestic rates, not export prices. USD equivalents use the TGJU free-market closing rate for the date shown, converted from rials to toman; no quality adjustment is included.',
+    'toman': 'toman', 'fx': 'Domestic rates, not export prices. USD equivalents use the TGJU free-market quote on 26 December at 13:25 Tehran time (intraday, not closing), converted from rials to toman.',
     'dried': 'Dried unripe pistachios', 'open': 'Open shell', 'closed': 'Closed shell',
 }
 
@@ -710,7 +711,7 @@ def latest_price_sections(copy=None, varieties=None, nizip_products=None, *, key
         dollars = '–'.join(f'{value/fx_rate:.{precision}f}' for value in bounds)
         amount = highlighted_price(dollars, f'{esc(raw)} {esc(copy["toman"])}')
         grade=('Dried unripe pistachios' if form=='Kaldar' else variety,form,size)
-        trend=price_trend_cell('ir',('/prices/#iran','',latest_date,'Announced rate',grade,''))
+        trend=price_trend_cell('ir',('/prices/#iran','',latest_date,IRAN_PRICE_BASIS,grade,''))
         iran.append((esc(name), f'{esc(basis)} · <bdi>{esc(size)}</bdi>', amount,trend))
     labels = nizip_products or {}
     tr = [(esc(labels.get(product,product)), f'{esc(kind)} · <time datetime="{day}"><bdi>{day}</bdi></time>'

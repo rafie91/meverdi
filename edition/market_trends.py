@@ -15,6 +15,9 @@ IRAN_ARCHIVE = {
     ('Ahmad Aghaei','Closed shell','26–28'): (3150000,3200000),
     ('Kaleh Ghouchi','Closed shell','22–24'): (3150000,3200000),
 }
+# Prior purchase rates remain archived separately from indicative sales.
+IRAN_PURCHASE_DEC20 = {('Fandoghi', 'Open shell', '28–30'): 3450000, ('Fandoghi', 'Open shell', '30–32'): 3400000, ('Fandoghi', 'Open shell', '32–34'): 3350000, ('Fandoghi', 'Closed shell', '30–32'): 3150000, ('Akbari', 'Open shell', '20–22'): 3700000, ('Akbari', 'Open shell', '22–24'): 3600000, ('Akbari', 'Closed shell', '20–22'): 3250000, ('Akbari', 'Closed shell', '22–24'): 3200000, ('Ahmad Aghaei', 'Open shell', '24–26'): 3500000, ('Ahmad Aghaei', 'Open shell', '26–28'): 3450000, ('Ahmad Aghaei', 'Closed shell', '24–26'): 3250000, ('Ahmad Aghaei', 'Closed shell', '26–28'): 3200000, ('Kaleh Ghouchi', 'Open shell', '22–24'): 3500000, ('Kaleh Ghouchi', 'Open shell', '24–26'): 3450000, ('Kaleh Ghouchi', 'Closed shell', '22–24'): 3200000, ('Dried unripe pistachios', 'Kaldar', '10–20%'): 6700000, ('Dried unripe pistachios', 'Kaldar', '20–30%'): 6600000, ('Dried unripe pistachios', 'Kaldar', '30–40%'): 6500000}
+IRAN_SELL_ARCHIVE = {('Fandoghi', 'Open shell', '28–30'): (('2026-12-26', 3740000),), ('Fandoghi', 'Open shell', '30–32'): (('2026-12-26', 3696000),), ('Fandoghi', 'Open shell', '32–34'): (('2026-12-26', 3685000),), ('Fandoghi', 'Closed shell', '30–32'): (('2026-12-26', 3382500),), ('Akbari', 'Open shell', '20–22'): (('2026-12-26', 4070000),), ('Akbari', 'Open shell', '22–24'): (('2026-12-26', 3932500),), ('Akbari', 'Closed shell', '20–22'): (('2026-12-26', 3547500),), ('Akbari', 'Closed shell', '22–24'): (('2026-12-26', 3492500),), ('Ahmad Aghaei', 'Open shell', '24–26'): (('2026-12-26', 3822500),), ('Ahmad Aghaei', 'Open shell', '26–28'): (('2026-12-26', 3753750),), ('Ahmad Aghaei', 'Closed shell', '24–26'): (('2026-12-26', 3492500),), ('Ahmad Aghaei', 'Closed shell', '26–28'): (('2026-12-26', 3437500),), ('Kaleh Ghouchi', 'Open shell', '22–24'): (('2026-12-26', 3808750),), ('Kaleh Ghouchi', 'Open shell', '24–26'): (('2026-12-26', 3740000),), ('Kaleh Ghouchi', 'Closed shell', '22–24'): (('2026-12-26', 3437500),), ('Dried unripe pistachios', 'Kaldar', '10–20%'): (('2026-12-26', 7590000),), ('Dried unripe pistachios', 'Kaldar', '20–30%'): (('2026-12-26', 7260000),), ('Dried unripe pistachios', 'Kaldar', '30–40%'): (('2026-12-26', 6985000),)}
 US_ARCHIVE = {
     ('Chicago wholesale · USDA',('Roasted & salted · California',)): ('143.75',25),
     ('Boston wholesale · USDA',('California · 1-lb packs',)): ('225.00',24),
@@ -48,8 +51,14 @@ def series_for(key, quote):
         points.update(build.NIZIP_HISTORY.get(tuple(grade), ()))
     elif key == 'ir':
         old = IRAN_ARCHIVE.get(tuple(grade))
-        if old:
+        if old and basis == 'Announced rate':
             points.update(zip(('2026-12-16','2026-12-20'), old))
+        if basis == 'Announced rate':
+            prior = IRAN_PURCHASE_DEC20.get(tuple(grade))
+            if prior is not None:
+                points['2026-12-20'] = prior
+        if basis == 'Indicative selling rate':
+            points.update(IRAN_SELL_ARCHIVE.get(tuple(grade), ()))
         for variety, form, size, raw in build.IRAN_ROWS:
             k = ('Dried unripe pistachios' if form == 'Kaldar' else variety, form, size)
             if k == tuple(grade) and '–' not in raw:

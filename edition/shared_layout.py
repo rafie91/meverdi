@@ -151,6 +151,7 @@ def render_shared(request, lang, page, extra_publications):
         translations['MEVERDI editorial illustration'] = illustration[lang]
     if page in ('/', '/prices/'):
         translations.update(zip(MARKET_ROTATION_KEYS, MARKET_ROTATION_COPY[lang], strict=True))
+    translations['Indicative selling rate'] = {'fa': 'نرخ فروش پیشنهادی', 'tr': 'Gösterge satış fiyatı', 'ar': 'سعر البيع الاسترشادي', 'ru': 'Ориентировочная цена продажи', 'zh': '参考销售价', 'it': 'Prezzo indicativo di vendita', 'de': 'Indikativer Verkaufspreis'}[lang]
     from .market_trends import translations as trend_translations
     translations.update(trend_translations(lang))
     if page == '/prices/':
