@@ -66,7 +66,7 @@ def additional_publications(url):
                     'date': entry.published_at.date().isoformat(),
                     'title': entry.title, 'region': 'News', 'published': True,
                 }
-        return briefList(sorted(curated.values(), key=lambda row: (row['date'], row.get('published', False)), reverse=True)[:3])
+        return briefList(sorted(curated.values(), key=lambda row: (row.get('publication_date', row['date']), row.get('published', False)), reverse=True)[:3])
     if url in ('/news/', '/articles/'):
         entries = market.visible_articles().order_by('-published_at')
         if url == '/articles/':

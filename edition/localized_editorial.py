@@ -26,6 +26,10 @@ from .daily_news_20261225 import DAILY_TEXT
 for _lang, _entries in DAILY_TEXT.items():
     if _lang != 'en':
         EDITORIAL[_lang].update(_entries)
+from .daily_news_20261226 import DAILY_TEXT as DAY26_TEXT
+for _lang, _entries in DAY26_TEXT.items():
+    if _lang != 'en':
+        EDITORIAL[_lang].update(_entries)
 from .turkey_weekly import WEEKLY_TEXT
 for _lang, _entries in WEEKLY_TEXT.items():
     if _lang != 'en':

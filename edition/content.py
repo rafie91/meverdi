@@ -162,6 +162,12 @@ for _story in NEWS:
     if _story['slug'] in _NEWS_PHOTO_MAP:
         _story['photo'] = _NEWS_PHOTO_MAP[_story['slug']]
 
+from .daily_news_20261226 import DAILY_META as DAY26_META, DAILY_TEXT as DAY26_TEXT
+for _slug, _day, _market, _topic, _refs in DAY26_META:
+    _item=DAY26_TEXT['en'][_slug]
+    brief(_slug,_day,_market,_topic,'news-iran-kerman-leaching',_item['title'],_item['deck'],_item['copy'],_refs)
+    NEWS[-1]['publication_date'] = '2026-12-26'
+
 from .turkey_weekly import WEEKLY_TEXT, WEEKLY_REFS, WEEKLY_SLUG
 _w=WEEKLY_TEXT["en"][WEEKLY_SLUG]
 brief(WEEKLY_SLUG,"2026-12-25","Türkiye","Exchange","weekly-nizip-w52",

@@ -385,6 +385,26 @@
     "file": "news-italy-bronte.webp",
     "resized": true
   },
+  "news-iran-kerman-leaching": {
+    "page": "https://commons.wikimedia.org/wiki/File:Kerm%C3%A1n,_provincia_(2000)_04.jpg",
+    "artist": "LBM1948",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "labels": {
+      "en": "Archival reference photo: pistachio orchard and farmhouse in Kerman, April 2000; not the case-study site",
+      "fa": "عکس آرشیوی: باغ پسته و خانه روستایی در کرمان، آوریل ۲۰۰۰؛ نه محل مطالعه موردی",
+      "tr": "Arşiv referans fotoğrafı: Kerman’da fıstık bahçesi ve kırsal ev, Nisan 2000; örnek çalışma alanı değil",
+      "ar": "صورة أرشيفية توضيحية: بستان فستق ومنزل ريفي في كرمان، أبريل 2000؛ ليست موقع الدراسة",
+      "ru": "Архивное фото: фисташковый сад и сельский дом в Кермане, апрель 2000 года; не место исследования",
+      "zh": "档案参考照片：伊朗克尔曼开心果园与农舍，2000年4月；并非案例研究地点",
+      "it": "Foto d’archivio: pistacchieto e casa rurale a Kerman, aprile 2000; non il sito dello studio",
+      "de": "Archivisches Referenzfoto: Pistazienplantage und Bauernhaus in Kerman, April 2000; nicht der Untersuchungsort"
+    },
+    "width": 960,
+    "height": 617,
+    "file": "news-iran-kerman-leaching.webp",
+    "resized": true
+  },
   "news-italy-imports": {
     "page": "https://commons.wikimedia.org/wiki/File:Pistacchi.jpg",
     "artist": "Assianir",

@@ -22,6 +22,8 @@ from .iran_news import NEWS_REFS
 refs.update(NEWS_REFS)
 from .daily_news_20261225 import DAILY_REFS
 refs.update(DAILY_REFS)
+from .daily_news_20261226 import DAILY_REFS as DAY26_REFS
+refs.update(DAY26_REFS)
 from .turkey_weekly import WEEKLY_REFS, WEEKLY_CHART, WEEKLY_SLUG
 refs.update(WEEKLY_REFS)
 BUYER_GUIDE_ART={**BUYER_GUIDE_ART,"weekly-nizip-w52":WEEKLY_CHART}
@@ -209,6 +211,8 @@ def make(url,heading,sub,body,section=None,labels='',kind='Section'):
     if kind in ['News','Article']:data.update(headline=heading,publisher={'@type':'Organization','name':'MEVERDI'},author={'@type':'Organization','name':'MEVERDI Editorial Team','url':'https://meverdi.com/about/'})
     if kind == 'News' and url.strip('/').split('/')[-1] == WEEKLY_SLUG:
         data['datePublished']='2026-12-26'
+    if kind == 'News' and stories[url.strip('/').split('/')[-1]].get('publication_date'):
+        data['datePublished']=stories[url.strip('/').split('/')[-1]]['publication_date']
     if kind == 'Article' and url.strip('/').split('/')[-1] in SERIES_SLUGS:
         data['datePublished'] = stories[url.strip('/').split('/')[-1]]['date']
     template=f"""<!doctype html>
