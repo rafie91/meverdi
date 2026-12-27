@@ -172,3 +172,9 @@ from .turkey_weekly import WEEKLY_TEXT, WEEKLY_REFS, WEEKLY_SLUG
 _w=WEEKLY_TEXT["en"][WEEKLY_SLUG]
 brief(WEEKLY_SLUG,"2026-12-25","Türkiye","Exchange","weekly-nizip-w52",
       _w["title"],_w["deck"],_w["copy"]," ".join(WEEKLY_REFS),"Period end")
+
+from .daily_news_20261227 import DAILY_META as DAY27_META, DAILY_TEXT as DAY27_TEXT
+for _slug, _day, _market, _topic, _photo, _refs in DAY27_META:
+    _item=DAY27_TEXT['en'][_slug]
+    brief(_slug,_day,_market,_topic,_photo,_item['title'],_item['deck'],_item['copy'],_refs)
+    NEWS[-1]['publication_date'] = '2026-12-27'

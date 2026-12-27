@@ -34,6 +34,10 @@ from .turkey_weekly import WEEKLY_TEXT
 for _lang, _entries in WEEKLY_TEXT.items():
     if _lang != 'en':
         EDITORIAL[_lang].update(_entries)
+from .daily_news_20261227 import DAILY_TEXT as DAY27_TEXT
+for _lang, _entries in DAY27_TEXT.items():
+    if _lang != 'en':
+        EDITORIAL[_lang].update(_entries)
 TOP = ('/news/','/articles/','/trade/')
 TRADE_TITLE='Pistachio trade and production'
 TRADE_DESC='Annual imports and exports, selected bilateral flows and monthly shipment data.'

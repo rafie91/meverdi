@@ -1,0 +1,27 @@
+from django.test import TestCase
+from edition.localized import localized_url, LOCALES
+from edition.editorial_photos import EDITORIAL_PHOTOS
+from edition.build import stories, world_news
+from edition.daily_news_20261227 import DAILY_META, DAILY_TEXT, DAILY_REFS
+
+class Day27NewsTests(TestCase):
+    def test_localized_source_date_archive_and_cover(self):
+        for slug, day, country, topic, photo_key, refs in DAILY_META:
+            story = stories[slug]
+            photo = EDITORIAL_PHOTOS[photo_key]
+            self.assertEqual(story['publication_date'], '2026-12-27')
+            self.assertEqual(story['date'], day)
+            self.assertEqual(story['region'], country)
+            self.assertEqual(len([s for s in stories.values() if s['photo'] == photo_key]), 1)
+            for lang in ('en', *LOCALES):
+                with self.subTest(slug=slug, lang=lang):
+                    route = localized_url(lang, '/news/' + slug + '/')
+                    body = self.client.get(route)
+                    self.assertContains(body, photo['file'])
+                    self.assertContains(body, photo['labels'][lang])
+                    self.assertContains(body, photo['artist'])
+                    self.assertContains(body, day)
+                    self.assertContains(body, 'property="og:image"')
+                    for ref in refs.split():
+                        self.assertContains(body, DAILY_REFS[ref][3])
+                    self.assertContains(self.client.get(localized_url(lang, '/news/')), route)

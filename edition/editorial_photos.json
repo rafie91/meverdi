@@ -424,5 +424,65 @@
     "height": 800,
     "file": "news-italy-imports.webp",
     "resized": true
+  },
+  "news-china-retail-20261227": {
+    "page": "https://commons.wikimedia.org/wiki/File:Fried_pistachio_nuts.jpg",
+    "artist": "Fumikas Sagisavas",
+    "license": "CC0 1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "labels": {
+      "en": "Reference photo: fried in-shell pistachios",
+      "fa": "عکس مرجع: پسته با پوست بوداده",
+      "tr": "Referans fotoğraf: kavrulmuş kabuklu fıstık",
+      "ar": "صورة توضيحية: فستق محمص بقشره",
+      "ru": "Иллюстративное фото: жареные фисташки в скорлупе",
+      "zh": "参考照片：炒带壳开心果",
+      "it": "Foto illustrativa: pistacchi tostati in guscio",
+      "de": "Referenzfoto: geröstete Pistazien in der Schale"
+    },
+    "width": 800,
+    "height": 800,
+    "file": "news-china-retail-20261227.webp",
+    "resized": true
+  },
+  "news-turkiye-retail-20261227": {
+    "page": "https://commons.wikimedia.org/wiki/File:Baklava_and_Pistachios_for_Sale_-_Gaziantep.jpg",
+    "artist": "Adam Jones",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "labels": {
+      "en": "Archival photo: baklava and pistachios for sale in Gaziantep",
+      "fa": "عکس آرشیوی: فروش باقلوا و پسته در غازی‌عینتاب",
+      "tr": "Arşiv fotoğrafı: Gaziantep’te baklava ve fıstık satışı",
+      "ar": "صورة أرشيفية: بقلاوة وفستق للبيع في غازي عنتاب",
+      "ru": "Архивное фото: пахлава и фисташки в продаже в Газиантепе",
+      "zh": "档案照片：加济安泰普出售的开心果和果仁蜜饼",
+      "it": "Foto d’archivio: baklava e pistacchi in vendita a Gaziantep",
+      "de": "Archivfoto: Baklava und Pistazien im Verkauf in Gaziantep"
+    },
+    "width": 568,
+    "height": 800,
+    "file": "news-turkiye-retail-20261227.webp",
+    "resized": true
+  },
+  "news-milan-kernels-20261227": {
+    "page": "https://commons.wikimedia.org/wiki/File:2020-06-12_19_15_02_A_sample_of_Gold_Emblem_Roasted_Shelled_Pistachios_with_sea_salt_in_the_Franklin_Farm_section_of_Oak_Hill,_Fairfax_County,_Virginia.jpg",
+    "artist": "Famartin",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "labels": {
+      "en": "Reference photo: roasted shelled pistachios with sea salt, not the Milan lot",
+      "fa": "عکس مرجع: مغز پسته بوداده با نمک دریایی؛ نه محموله میلان",
+      "tr": "Referans fotoğraf: deniz tuzuyla kavrulmuş iç fıstık, Milano partisi değil",
+      "ar": "صورة توضيحية: فستق مقشر محمص بملح البحر، وليس دفعة ميلانو",
+      "ru": "Иллюстративное фото: жареные ядра с морской солью, не миланская партия",
+      "zh": "参考照片：海盐烤开心果仁，并非米兰报价批次",
+      "it": "Foto illustrativa: pistacchi sgusciati tostati con sale marino, non il lotto di Milano",
+      "de": "Referenzfoto: geröstete Pistazienkerne mit Meersalz, nicht die Mailänder Charge"
+    },
+    "width": 960,
+    "height": 720,
+    "file": "news-milan-kernels-20261227.webp",
+    "resized": true
   }
 }
