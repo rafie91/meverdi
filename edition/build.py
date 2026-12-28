@@ -714,13 +714,14 @@ for day, rows in (
         ('Kırmızı kabuklu · grade 2','HMS','495.00'), ('Boz kernel','HMS','1885.86'),
         ('Boz kernel · grade 2','HMS','1642.00'),
         ('Kırmızı kavlak','HMS','650.00'), ('Siirt kırmızı kabuklu','HMS','630.00')]),
+    ('2026-12-28', [('Boz kavlak', 'HMS', '637.51'), ('Boz kavlak · grade 2', 'HMS', '580.00'), ('Roasted in-shell', 'HMS', '926.97'), ('Kırmızı kabuklu', 'HMS', '636.25'), ('Kırmızı kavlak', 'HMS', '620.18'), ('Boz kernel', 'HMS', '1768.36'), ('Boz kernel · grade 1', 'HMS', '1948.73'), ('Boz kernel · grade 2', 'HMS', '1450.00'), ('Kırmızı kernel', 'HMS', '1342.71'), ('Meverdi kernel', 'HMS', '1470.00'), ('Siirt Boz kavlak', 'HMS', '740.84'), ('Siirt kavlak', 'HMS', '733.00')]),
 ):
     for product,kind,mean in rows:
         NIZIP_LATEST[(product,kind)] = (mean,day)
         NIZIP_HISTORY.setdefault((product,kind), []).append((day,mean))
 
 # ECB does not publish on Christmas Day. Retain the trade date separately.
-NIZIP_FX_OVERRIDES = {'2026-12-25': '2026-12-24'}
+NIZIP_FX_OVERRIDES = {'2026-12-25': '2026-12-24', '2026-12-28': '2026-12-24'}
 
 def nizip_fx_date(day):
     return NIZIP_FX_OVERRIDES.get(day, day)
@@ -728,7 +729,7 @@ def nizip_fx_date(day):
 def nizip_observation_date():
     return max(day for mean,day in NIZIP_LATEST.values())
 
-refs['nizlatest'] = ['Nizip Commodity Exchange','Daily bulletin; exact-date revision checked 26 December','Through 25 Dec 2026','https://niziptb.org.tr/tr/fiyat-bulteni?tur=gunluk']
+refs['nizlatest'] = ['Nizip Commodity Exchange','Daily bulletin; 28 Dec update 14:49 Türkiye time; 24–25 Dec rechecked','Through 28 Dec 2026','https://niziptb.org.tr/tr/fiyat-bulteni?tur=gunluk']
 
 
 def latest_price_sections(copy=None, varieties=None, nizip_products=None, *, keys=None):
@@ -783,7 +784,8 @@ def latest_price_sections(copy=None, varieties=None, nizip_products=None, *, key
     return ''.join(sections)
 
 # Daily published range from Shuangfu's own market bulletin (开心果, 公斤).
-CHINA_QUOTE = ('2026-12-25', '81', '83', 'https://www.sfgjnm.com/')
+CHINA_HISTORY = [('2026-12-25', '81', '83', 'https://www.sfgjnm.com/')]
+CHINA_QUOTE = ('2026-12-28', '82', '83', 'https://www.sfgjnm.com/')
 CHINA_FIXING = '2026-12-24'
 
 def china_price_section():

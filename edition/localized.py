@@ -30,6 +30,9 @@ TR_EXTRA_NAMES = ('Boz kavlak · grade 2', 'Kırmızı kabuklu', 'Meverdi kavlak
 TR_EXTRA = {'fa': ('بوز کاولاک درجه ۲', 'قرمزی پوست\u200cدار', 'مِوِردی کاولاک', 'قرمزی پوست\u200cدار سیرت', 'مغز بوز', 'مغز قرمزی درجه ۲', 'پسته پوست\u200cدار برشته سیرت'), 'tr': ('Boz kavlak, 2. kalite', 'Kırmızı kabuklu', 'Meverdi kavlak', 'Siirt kırmızı kabuklu', 'Boz iç', 'Kırmızı iç, 2. kalite', 'Siirt kavrulmuş kabuklu'), 'ar': ('بوز كافلاك، درجة 2', 'كيرمزي بقشره', 'ميفردي كافلاك', 'سيرت كيرمزي بقشره', 'لب بوز', 'لب كيرمزي، درجة 2', 'فستق سيرت محمص بقشره'), 'ru': ('Боз кавлак, класс 2', 'Кырмызы в скорлупе', 'Меверди кавлак', 'Сиирт Кырмызы в скорлупе', 'Ядра Боз', 'Ядра Кырмызы, класс 2', 'Жареные Сиирт в скорлупе'), 'zh': ('Boz Kavlak，二级', 'Kırmızı 带壳', 'Meverdi Kavlak', 'Siirt Kırmızı 带壳', 'Boz 果仁', 'Kırmızı 果仁，二级', 'Siirt 烘烤带壳'), 'it': ('Boz kavlak, 2ª scelta', 'Kırmızı in guscio', 'Meverdi kavlak', 'Siirt Kırmızı in guscio', 'Sgusciati Boz', 'Sgusciati Kırmızı, 2ª scelta', 'Siirt tostati in guscio'), 'de': ('Boz kavlak, Güteklasse 2', 'Kırmızı in Schale', 'Meverdi kavlak', 'Siirt Kırmızı in Schale', 'Boz-Kerne', 'Kırmızı-Kerne, Güteklasse 2', 'Geröstete Siirt in Schale')}
 TR_LABELS = {lang: {**dict(zip((row[0] for row in session), names, strict=True)), **dict(zip(TR_EXTRA_NAMES, TR_EXTRA[lang], strict=True))} for lang,names in TR_PRODUCTS.items()}
 
+for lang, names in {'fa': ('بوز کاولاک سیرت', 'کاولاک سیرت'), 'tr': ('Siirt Boz kavlak', 'Siirt kavlak'), 'ar': ('سيرت بوز كافلاك', 'سيرت كافلاك'), 'ru': ('Сиирт Боз кавлак', 'Сиирт кавлак'), 'zh': ('Siirt Boz Kavlak', 'Siirt Kavlak'), 'it': ('Siirt Boz kavlak', 'Siirt kavlak'), 'de': ('Siirt Boz kavlak', 'Siirt kavlak')}.items():
+    TR_LABELS[lang].update(zip(("Siirt Boz kavlak", "Siirt kavlak"), names, strict=True))
+
 def localized_url(lang, page):
     return page if lang == 'en' else '/' + lang + page
 

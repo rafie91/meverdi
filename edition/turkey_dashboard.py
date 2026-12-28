@@ -41,6 +41,8 @@ NIZIP_SOURCE_LABELS = {
     "Meverdi kernel":"ANTEP MEVERDİ İÇ FISTIK",
     "Siirt kırmızı kabuklu":"SİİRT KIRMIZI KABUKLU FISTIK",
     "Siirt roasted in-shell":"SİİRT KAVRULMUŞ FISTIK",
+    "Siirt Boz kavlak":"SİİRT BOZ KAVLAK FISTIK",
+    "Siirt kavlak":"SİİRT KAVLAK FISTIK",
 }
 def normalized(s):
     s = str(s).replace("ı","i").replace("İ","I")
