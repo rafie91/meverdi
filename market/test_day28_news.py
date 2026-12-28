@@ -1,0 +1,38 @@
+from django.test import TestCase
+from edition.localized import localized_url, LOCALES
+from edition.editorial_photos import EDITORIAL_PHOTOS
+from edition.build import stories, world_news
+from edition.daily_news_20261228 import DAILY_META, DAILY_TEXT, DAILY_REFS
+
+class Day28NewsTests(TestCase):
+    def test_localized_source_date_archive_and_cover(self):
+        for slug, day, country, topic, photo_key, refs, date_kind in DAILY_META:
+            story = stories[slug]
+            photo = EDITORIAL_PHOTOS[photo_key]
+            self.assertEqual(story['publication_date'], '2026-12-28')
+            self.assertEqual(story['date'], day)
+            self.assertEqual(story['region'], country)
+            self.assertEqual(story['date_kind'], date_kind)
+            self.assertEqual(len([s for s in stories.values() if s['photo'] == photo_key]), 1)
+            for lang in ('en', *LOCALES):
+                with self.subTest(slug=slug, lang=lang):
+                    route = localized_url(lang, '/news/' + slug + '/')
+                    body = self.client.get(route)
+                    self.assertContains(body, photo['file'])
+                    self.assertContains(body, photo['labels'][lang])
+                    self.assertContains(body, photo['artist'])
+                    self.assertContains(body, day)
+                    self.assertContains(body, 'property="og:image"')
+                    for ref in refs.split():
+                        self.assertContains(body, DAILY_REFS[ref][3])
+                    self.assertContains(self.client.get(localized_url(lang, '/news/')), route)
+
+    def test_world_news_has_three_today(self):
+        rows = world_news()
+        self.assertEqual(len(rows), 3)
+        self.assertEqual(len({r['region'] for r in rows}), 3)
+        self.assertTrue(all(r.get('publication_date')=='2026-12-28' for r in rows))
+        for lang in ('en', *LOCALES):
+            home = self.client.get(localized_url(lang,'/'))
+            for row in rows:
+                self.assertContains(home,localized_url(lang,'/news/'+row['slug']+'/'))

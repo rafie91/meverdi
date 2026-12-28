@@ -484,5 +484,105 @@
     "height": 720,
     "file": "news-milan-kernels-20261227.webp",
     "resized": true
+  },
+  "news-usa-coalinga-20261228": {
+    "page": "https://commons.wikimedia.org/wiki/File:Pistachios_in_Coalinga_-_September_2023_-_Sarah_Stierch_01.jpg",
+    "artist": "Sarah Stierch",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0",
+    "labels": {
+      "en": "Pistachio orchard in Coalinga, California, September 2023 (archive photo)",
+      "fa": "باغ پسته در کولینگا، کالیفرنیا، سپتامبر ۲۰۲۳ (عکس آرشیوی)",
+      "tr": "Coalinga, Kaliforniya’da fıstık bahçesi, Eylül 2023 (arşiv fotoğrafı)",
+      "ar": "بستان فستق في كوالينغا، كاليفورنيا، سبتمبر 2023 (صورة أرشيفية)",
+      "ru": "Фисташковый сад в Коалинге, Калифорния, сентябрь 2023 г. (архивное фото)",
+      "zh": "2023年9月加利福尼亚州科灵加开心果园（资料照片）",
+      "it": "Pistacchieto a Coalinga, California, settembre 2023 (foto d’archivio)",
+      "de": "Pistazienhain in Coalinga, Kalifornien, September 2023 (Archivfoto)"
+    },
+    "width": 960,
+    "height": 720,
+    "file": "news-usa-coalinga-20261228.webp",
+    "resized": true
+  },
+  "news-china-sams-ningbo-20261228": {
+    "page": "https://commons.wikimedia.org/wiki/File:Sam%27s_Club_Ningbo_North_Store_at_Jiangbei_District_in_Zhejiang,_China_20251220.jpg",
+    "artist": "4084470 0.smil",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0",
+    "labels": {
+      "en": "Sam’s Club Ningbo North store, Zhejiang, China, December 2025 (archive photo)",
+      "fa": "فروشگاه سمز کلاب شمال نینگبو، استان ژجیانگ چین، دسامبر ۲۰۲۵ (عکس آرشیوی)",
+      "tr": "Sam’s Club Ningbo Kuzey mağazası, Zhejiang, Çin, Aralık 2025 (arşiv fotoğrafı)",
+      "ar": "متجر سامز كلوب شمال نينغبو، تشجيانغ، الصين، ديسمبر 2025 (صورة أرشيفية)",
+      "ru": "Магазин Sam’s Club в северной части Нинбо, Чжэцзян, Китай, декабрь 2025 г. (архивное фото)",
+      "zh": "2025年12月浙江宁波山姆会员商店北店（资料照片）",
+      "it": "Punto vendita Sam’s Club Ningbo North, Zhejiang, Cina, dicembre 2025 (foto d’archivio)",
+      "de": "Sam’s Club Ningbo Nord, Zhejiang, China, Dezember 2025 (Archivfoto)"
+    },
+    "width": 1067,
+    "height": 800,
+    "file": "news-china-sams-ningbo-20261228.webp",
+    "resized": true
+  },
+  "news-iran-standards-20261228": {
+    "page": "https://commons.wikimedia.org/wiki/File:860603-Pistachio-IMG_6632-2.jpg",
+    "artist": "Safa Daneshvar",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "labels": {
+      "en": "Archival reference photo: dried pistachios produced in Razavi Khorasan, Iran, 2007; not the Kerman meeting or a reported lot",
+      "fa": "عکس آرشیوی مرجع: پسته خشک تولید خراسان رضوی، ایران، ۲۰۰۷؛ نه نشست کرمان یا محموله‌ای مرتبط با خبر",
+      "tr": "Arşiv referans fotoğrafı: İran Razavi Horasan’da üretilen kuru fıstıklar, 2007; Kerman toplantısı veya haberdeki bir parti değil",
+      "ar": "صورة أرشيفية توضيحية: فستق مجفف من خراسان رضوي، إيران، 2007؛ ليست من اجتماع كرمان أو شحنة مرتبطة بالخبر",
+      "ru": "Архивное фото: сушёные фисташки из провинции Хорасан-Резави, Иран, 2007 год; не заседание в Кермане и не партия из новости",
+      "zh": "档案参考照片：2007年伊朗礼萨呼罗珊省出产的干开心果，并非克尔曼会议或报道所涉货批",
+      "it": "Foto d’archivio: pistacchi essiccati prodotti nel Khorasan Razavi, Iran, 2007; non la riunione di Kerman o un lotto della notizia",
+      "de": "Archivisches Referenzfoto: getrocknete Pistazien aus Razavi-Chorasan, Iran, 2007; weder die Sitzung in Kerman noch eine gemeldete Charge"
+    },
+    "width": 1100,
+    "height": 733,
+    "file": "news-iran-standards-20261228.webp",
+    "resized": true
+  },
+  "news-iran-razavi-exports-20261228": {
+    "page": "https://commons.wikimedia.org/wiki/File:860631-Pistachio-IMG_6869-2.jpg",
+    "artist": "Safa Daneshvar",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "labels": {
+      "en": "Archival photo: ripening pistachio clusters on a tree near Torbat-e-Heydariyeh, Razavi Khorasan, Iran, 2007; not the reported export lots",
+      "fa": "عکس آرشیوی: خوشه‌های پسته روی درخت در تربت حیدریه، خراسان رضوی، ایران، ۲۰۰۷؛ نه محموله‌های صادراتی گزارش‌شده",
+      "tr": "Arşiv fotoğrafı: İran Razavi Horasan, Torbat-e Heydariye yakınında dalında olgunlaşan fıstık salkımları, 2007; bildirilen ihracat partileri değil",
+      "ar": "صورة أرشيفية: عناقيد فستق تنضج على شجرة قرب تربت حيدرية، خراسان رضوي، إيران، 2007؛ ليست الشحنات المذكورة في التقرير",
+      "ru": "Архивное фото: созревающие грозди фисташек на дереве возле Торбете-Хейдерие, Хорасан-Резави, Иран, 2007 год; не экспортные партии из отчёта",
+      "zh": "档案照片：2007年伊朗礼萨呼罗珊省托尔巴特海达里耶附近树上成熟的开心果果簇，并非报道所述出口货批",
+      "it": "Foto d’archivio: grappoli di pistacchi in maturazione su un albero presso Torbat-e Heydariyeh, Khorasan Razavi, Iran, 2007; non i lotti esportati citati",
+      "de": "Archivfoto: reifende Pistazienbüschel an einem Baum bei Torbat-e Heydariyeh, Razavi-Chorasan, Iran, 2007; nicht die gemeldeten Exportchargen"
+    },
+    "width": 1100,
+    "height": 733,
+    "file": "news-iran-razavi-exports-20261228.webp",
+    "resized": true
+  },
+  "news-italy-pistachio-recall-20261228": {
+    "page": "https://commons.wikimedia.org/wiki/File:Roasted_pistachio.jpg",
+    "artist": "毒島みるく",
+    "license": "CC0 1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "labels": {
+      "en": "Reference photo: roasted pistachios, not the recalled product",
+      "fa": "عکس مرجع: پسته بوداده، نه محصول فراخوان‌شده",
+      "tr": "Referans fotoğraf: kavrulmuş fıstık, geri çağrılan ürün değil",
+      "ar": "صورة توضيحية: فستق محمص، وليست المنتج المستدعى",
+      "ru": "Иллюстративное фото: жареные фисташки, не отозванный продукт",
+      "zh": "参考照片：烤制开心果，并非召回产品",
+      "it": "Foto illustrativa: pistacchi tostati, non il prodotto richiamato",
+      "de": "Referenzfoto: geröstete Pistazien, nicht das zurückgerufene Produkt"
+    },
+    "width": 1100,
+    "height": 568,
+    "file": "news-italy-pistachio-recall-20261228.webp",
+    "resized": true
   }
 }
