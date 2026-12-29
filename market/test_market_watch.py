@@ -22,7 +22,7 @@ class MarketWatchTests(TestCase):
             with self.subTest(lang=lang):
                 body = self.client.get(localized_url(lang, '/')).content.decode()
                 self.assertNotIn('data-market-options=',body)
-                self.assertIn('$12.35',body)
+                self.assertIn('$12.66',body)
                 self.assertIn(localized_url(lang, '/prices/')+'#iran', body)
 
     def test_price_list_has_all_seven_markets(self):
@@ -44,7 +44,7 @@ class MarketWatchTests(TestCase):
                 self.assertNotIn('data-market="cn"', home)
                 body = self.client.get(localized_url(lang, '/prices/')).content.decode()
                 china = body.split('id="cn">', 1)[1].split('</section>', 1)[0]
-                for field in ('2026-12-28', '82–83 CNY/kg', '$12.28–12.43', 'sfgjnm.com', '7.1433 CNY'):
+                for field in ('2026-12-29', '81–83 CNY/kg', '$12.14–12.44', 'sfgjnm.com', '7.1143 CNY'):
                     self.assertIn(field, china)
 
     def test_nizip_latest_preserves_distinct_grade_dates(self):
@@ -52,7 +52,7 @@ class MarketWatchTests(TestCase):
             with self.subTest(lang=lang):
                 body = self.client.get(localized_url(lang, '/prices/')).content.decode()
                 section = body.split('id="nizip">',1)[1].split('</section>',1)[0]
-                for field in ('2026-12-28','2026-12-25','2026-12-23','2026-12-22','2026-12-21','637.51','636.25','620.18','630.00','1,768.36','1,948.73','1,800.00','$12.35'):
+                for field in ('2026-12-29','2026-12-28','2026-12-25','2026-12-23','2026-12-22','2026-12-21','654.46','514.97','620.18','630.00','1,768.36','1,948.73','1,750.00','1,989.51','$12.66'):
                     self.assertIn(field, section)
 
     def test_nizip_holiday_uses_previous_fixing_without_redating_quote(self):
@@ -63,7 +63,7 @@ class MarketWatchTests(TestCase):
                 self.assertIn('datetime="2026-12-25"><bdi>2026-12-25</bdi></time> · ECB <time datetime="2026-12-24"', section)
                 self.assertIn('55.1905 TRY', section)
                 home = self.client.get(localized_url(lang, '/')).content.decode()
-                self.assertIn('$12.35', home)
+                self.assertIn('$12.66', home)
 
     def test_turkish_price_search_copy_is_current_and_locale_scoped(self):
         from edition.build import nizip_observation_date, nizip_fx_date
@@ -128,8 +128,8 @@ class MarketWatchTests(TestCase):
                 self.assertEqual(body.count('id="newsletter"'),1)
                 self.assertEqual(body.count('id="newsletter-footer"'),1)
                 self.assertIn('class="feature-trend"',body)
-                self.assertIn('637.51 TRY/kg',body)
-                self.assertIn('-5.4% TRY',body)
+                self.assertIn('654.46 TRY/kg',body)
+                self.assertIn('+1.5% TRY',body)
                 self.assertLess(body.index('id="newsletter"'),body.index('class="home-board"'))
                 self.assertIn('property="og:title"',body)
                 self.assertIn('property="og:image"',body)
@@ -168,3 +168,21 @@ class MarketWatchTests(TestCase):
                 spain = body.split('id="spain">',1)[1].split('</section>',1)[0]
                 for field in ('50-2026-bolet', '2026-12-11', '1.0820 USD', '$6.06', '$10.28', '5.60', '9.50'):
                     self.assertIn(field, spain)
+
+    def test_dec29_source_revisions_and_currency_fixing(self):
+        from edition import build
+        from edition.turkey_dashboard import observations
+        series = build.NIZIP_HISTORY[('Boz kavlak','HMS')]
+        self.assertEqual([v for d,v in series if d=='2026-12-28'], ['644.87'])
+        self.assertEqual(series[-1],('2026-12-29','654.46'))
+        self.assertEqual(build.NIZIP_LATEST[('Boz kavlak','HTS')],('575.00','2026-12-29'))
+        self.assertEqual(build.nizip_fx_date('2026-12-29'),'2026-12-29')
+        self.assertEqual(build.nizip_fx_date('2026-12-28'),'2026-12-24')
+        self.assertEqual(build.CHINA_HISTORY[-1],('2026-12-28','82','83','https://www.sfgjnm.com/'))
+        rows = observations()
+        def matches(market,product,method,day):
+            return [r for r in rows if (r['market'],r['product'],r.get('method'),r['day']) == (market,product,method,day)]
+        self.assertEqual([r['mean'] for r in matches('nizip','ANTEP BOZ KAVLAK FISTIK','HMS','2026-12-28')],['644.87'])
+        self.assertEqual([r['trades'] for r in matches('nizip','ANTEP BOZ KAVLAK FISTIK','HMS','2026-12-29')],[12])
+        self.assertEqual([r['mean'] for r in matches('gaziantep','ANTEP FISTIĞI KABUKLU',None,'2026-12-29')],['588.460'])
+        self.assertEqual([r['mean'] for r in matches('sanliurfa','ANTEP FISTIGI 1.KAL','HMS','2026-12-29')],['850.00'])

@@ -658,6 +658,8 @@ ECB_EURO_RATES = {
     '2026-12-22': {'USD': Decimal('1.0690'), 'TRY': Decimal('55.0132'), 'CNY': Decimal('7.1692')},
     '2026-12-23': {'USD': Decimal('1.0678'), 'TRY': Decimal('54.9524'), 'CNY': Decimal('7.1575')},
     '2026-12-24': {'USD': Decimal('1.0695'), 'TRY': Decimal('55.1905'), 'CNY': Decimal('7.1433')},
+    '2026-12-28': {'USD': Decimal('1.0677'), 'TRY': Decimal('55.1446'), 'CNY': Decimal('7.1355')},
+    '2026-12-29': {'USD': Decimal('1.0662'), 'TRY': Decimal('55.0983'), 'CNY': Decimal('7.1143')},
 
 }
 ECB_USD_SERIES = 'https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/eurofxref-graph-usd.en.html'
@@ -718,7 +720,8 @@ for day, rows in (
         ('Kırmızı kabuklu · grade 2','HMS','495.00'), ('Boz kernel','HMS','1885.86'),
         ('Boz kernel · grade 2','HMS','1642.00'),
         ('Kırmızı kavlak','HMS','650.00'), ('Siirt kırmızı kabuklu','HMS','630.00')]),
-    ('2026-12-28', [('Boz kavlak', 'HMS', '637.51'), ('Boz kavlak · grade 2', 'HMS', '580.00'), ('Roasted in-shell', 'HMS', '926.97'), ('Kırmızı kabuklu', 'HMS', '636.25'), ('Kırmızı kavlak', 'HMS', '620.18'), ('Boz kernel', 'HMS', '1768.36'), ('Boz kernel · grade 1', 'HMS', '1948.73'), ('Boz kernel · grade 2', 'HMS', '1450.00'), ('Kırmızı kernel', 'HMS', '1342.71'), ('Meverdi kernel', 'HMS', '1470.00'), ('Siirt Boz kavlak', 'HMS', '740.84'), ('Siirt kavlak', 'HMS', '733.00')]),
+    ('2026-12-28', [('Boz kavlak', 'HMS', '644.87'), ('Boz kavlak · grade 2', 'HMS', '580.00'), ('Roasted in-shell', 'HMS', '926.97'), ('Kırmızı kabuklu', 'HMS', '636.25'), ('Kırmızı kavlak', 'HMS', '620.18'), ('Boz kernel', 'HMS', '1768.36'), ('Boz kernel · grade 1', 'HMS', '1948.73'), ('Boz kernel · grade 2', 'HMS', '1450.00'), ('Kırmızı kernel', 'HMS', '1342.71'), ('Meverdi kernel', 'HMS', '1470.00'), ('Siirt Boz kavlak', 'HMS', '740.84'), ('Siirt kavlak', 'HMS', '733.00')]),
+    ('2026-12-29', [('Boz kavlak', 'HMS', '654.46'), ('Boz kavlak', 'HTS', '575.00'), ('Roasted in-shell', 'HTS', '920.07'), ('Kırmızı kabuklu', 'HMS', '514.97'), ('Boz kernel', 'HTS', '1750.00'), ('Boz kernel · grade 1', 'HTS', '1989.51'), ('Roasted red kernel', 'HTS', '1589.18'), ('Kırmızı kernel', 'HTS', '1455.44'), ('Meverdi kernel', 'HTS', '1665.00')]),
 ):
     for product,kind,mean in rows:
         NIZIP_LATEST[(product,kind)] = (mean,day)
@@ -733,7 +736,7 @@ def nizip_fx_date(day):
 def nizip_observation_date():
     return max(day for mean,day in NIZIP_LATEST.values())
 
-refs['nizlatest'] = ['Nizip Commodity Exchange','Daily bulletin; 28 Dec update 14:49 Türkiye time; 24–25 Dec rechecked','Through 28 Dec 2026','https://niziptb.org.tr/tr/fiyat-bulteni?tur=gunluk']
+refs['nizlatest'] = ['Nizip Commodity Exchange','Daily bulletin; 29 Dec update 18:45 Türkiye time; 28 Dec revision and 25 Dec rechecked','Through 29 Dec 2026','https://niziptb.org.tr/tr/fiyat-bulteni?tur=gunluk']
 
 
 def latest_price_sections(copy=None, varieties=None, nizip_products=None, *, keys=None):
@@ -788,9 +791,9 @@ def latest_price_sections(copy=None, varieties=None, nizip_products=None, *, key
     return ''.join(sections)
 
 # Daily published range from Shuangfu's own market bulletin (开心果, 公斤).
-CHINA_HISTORY = [('2026-12-25', '81', '83', 'https://www.sfgjnm.com/')]
-CHINA_QUOTE = ('2026-12-28', '82', '83', 'https://www.sfgjnm.com/')
-CHINA_FIXING = '2026-12-24'
+CHINA_HISTORY = [('2026-12-25', '81', '83', 'https://www.sfgjnm.com/'), ('2026-12-28', '82', '83', 'https://www.sfgjnm.com/')]
+CHINA_QUOTE = ('2026-12-29', '81', '83', 'https://www.sfgjnm.com/')
+CHINA_FIXING = '2026-12-29'
 
 def china_price_section():
     day, low, high, url = CHINA_QUOTE

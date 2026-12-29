@@ -57,6 +57,8 @@ for _lang, _grades in {
  'de': ('Kırmızı in Schale, Güteklasse 2','Boz-Kerne, Güteklasse 2'),
 }.items():
     TR_LABELS[_lang].update(dict(zip(('Kırmızı kabuklu · grade 2','Boz kernel · grade 2'),_grades)))
+for _lang, _label in {'fa': 'مغز قرمزی برشته', 'tr': 'Kavrulmuş kırmızı iç', 'ar': 'لب كيرمزي محمص', 'ru': 'Жареные ядра Кырмызы', 'zh': '烘烤红皮果仁', 'it': 'Sgusciati rossi tostati', 'de': 'Geröstete rote Kerne'}.items():
+    TR_LABELS[_lang]['Roasted red kernel'] = _label
 PRICE_LABELS = {
     'fa': ('نوع، بازار یا گرید', 'آخرین نرخ / کیلوگرم', 'تومان', 'میانگین اعلام‌شده برای هر دسته نمایش داده می‌شود.'),
     'tr': ('Tür, pazar veya sınıf', 'Son fiyat / kg', 'tümen', 'Her kategori için bildirilen ortalama gösterilir.'),

@@ -28,6 +28,7 @@ NIZIP_SOURCE_LABELS = {
     "Boz kavlak":"ANTEP BOZ KAVLAK FISTIK",
     "Boz kavlak · grade 2":"ANTEP BOZ KAVLAK FISTIK 2.KALİTE",
     "Roasted in-shell":"ANTEP KAVRULMUŞ FISTIK",
+    "Roasted red kernel":"ANTEP KAVRULMUŞ İÇ FISTIK KIRMIZI",
     "Kırmızı kavlak":"ANTEP KIRMIZI KAVLAK FISTIK",
     "Kırmızı kabuklu":"ANTEP KIRMIZI KABUKLU FISTIK",
     "Kırmızı kabuklu · grade 2":"ANTEP KIRMIZI KABUKLU FISTIK 2.KALİTE",
@@ -138,7 +139,7 @@ def _price(row,lang):
     mean=decimal(row["mean"]); day=row["day"]
     local=f'{number(mean,lang)} TRY/kg'
     # Only use a dated fixing already available for this transaction date.
-    fixing=nizip_fx_date(day)
+    fixing=day if row["market"]!="nizip" and day in ECB_EURO_RATES else nizip_fx_date(day)
     if fixing not in ECB_EURO_RATES or "TRY" not in ECB_EURO_RATES[fixing]:
         return f'<strong><bdi>{_safe(local)}</bdi></strong>'
     usd=number(market_usd(mean,"TRY",fixing),lang)
