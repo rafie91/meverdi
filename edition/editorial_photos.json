@@ -584,5 +584,81 @@
     "height": 568,
     "file": "news-italy-pistachio-recall-20261228.webp",
     "resized": true
+  },
+  "news-turkiye-orchard-20261229": {
+    "page": "https://commons.wikimedia.org/wiki/File:Antepf%C4%B1st%C4%B1%C4%9F%C4%B1_-_Pistacia_vera_01.jpg",
+    "artist": "Zeynel Cebeci",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "file": "news-turkiye-orchard-20261229.webp",
+    "labels": {
+      "en": "Reference photo: pistachio orchard in Gaziantep, March 2020",
+      "fa": "عکس آرشیوی: باغ پسته غازی‌عینتاب، مارس ۲۰۲۰",
+      "de": "Archivfoto: Pistazienplantage in Gaziantep, März 2020",
+      "tr": "Arşiv fotoğrafı: Gaziantep'te fıstık bahçesi, Mart 2020",
+      "ar": "صورة أرشيفية: بستان فستق في غازي عنتاب، مارس 2020",
+      "ru": "Архивное фото: фисташковый сад в Газиантепе, март 2020 г.",
+      "zh": "资料照片：2020年3月加济安泰普开心果园",
+      "it": "Foto d'archivio: pistacchieto a Gaziantep, marzo 2020"
+    },
+    "width": 1200,
+    "height": 800
+  },
+  "news-china-snack-shop-20261229": {
+    "page": "https://commons.wikimedia.org/wiki/File:Three_Squirrels_store_at_AEON_Suzhou_Yuanqu_Hudong_L1.jpg",
+    "artist": "Shwangtianyuan",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "file": "news-china-snack-shop-20261229.webp",
+    "labels": {
+      "en": "Reference photo: Three Squirrels store in Suzhou, September 2021",
+      "fa": "عکس آرشیوی: فروشگاه Three Squirrels در سوژو، سپتامبر ۲۰۲۱",
+      "de": "Archivfoto: Three-Squirrels-Geschäft in Suzhou, September 2021",
+      "tr": "Arşiv fotoğrafı: Suzhou'da Three Squirrels mağazası, Eylül 2021",
+      "ar": "صورة أرشيفية: متجر Three Squirrels في سوتشو، سبتمبر 2021",
+      "ru": "Архивное фото: магазин Three Squirrels в Сучжоу, сентябрь 2021 г.",
+      "zh": "资料照片：2021年9月苏州三只松鼠门店",
+      "it": "Foto d'archivio: negozio Three Squirrels a Suzhou, settembre 2021"
+    },
+    "width": 1200,
+    "height": 900
+  },
+  "news-usa-orchard-pests-20261229": {
+    "page": "https://commons.wikimedia.org/wiki/File:Pistachio_mummies_at_Roney_Farms_(2024)-104A6826.jpg",
+    "artist": "Frank Schulenburg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "file": "news-usa-orchard-pests-20261229.webp",
+    "labels": {
+      "en": "Reference photo: pistachios remaining after harvest in Butte County, November 2024",
+      "fa": "عکس آرشیوی: پسته‌های باقی‌مانده پس از برداشت در شهرستان بیوت، نوامبر ۲۰۲۴",
+      "de": "Archivfoto: nach der Ernte verbliebene Pistazien in Butte County, November 2024",
+      "tr": "Arşiv fotoğrafı: Butte County'de hasattan kalan fıstıklar, Kasım 2024",
+      "ar": "صورة أرشيفية: فستق متبقٍ بعد الحصاد في مقاطعة بيوت، نوفمبر 2024",
+      "ru": "Архивное фото: оставшиеся после уборки фисташки в округе Бьютт, ноябрь 2024 г.",
+      "zh": "资料照片：2024年11月比尤特县采收后留在树上的开心果",
+      "it": "Foto d'archivio: pistacchi rimasti dopo la raccolta nella contea di Butte, novembre 2024"
+    },
+    "width": 1125,
+    "height": 900
+  },
+  "news-italy-panettone-20261229": {
+    "page": "https://commons.wikimedia.org/wiki/File:Panettone_italiano._Pan_dulce_de_Navidad.jpg",
+    "artist": "Juan Emilio Prades Bel",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0",
+    "file": "news-italy-panettone-20261229.webp",
+    "labels": {
+      "en": "Reference photo: traditional panettone, not the recalled product",
+      "fa": "عکس مرجع: پانِتونه سنتی، نه محصول فراخوان‌شده",
+      "de": "Symbolfoto: traditioneller Panettone, nicht das zurückgerufene Produkt",
+      "tr": "Temsili fotoğraf: geleneksel panettone, geri çağrılan ürün değil",
+      "ar": "صورة توضيحية: بانيتوني تقليدي، لا يمثل المنتج المستدعى",
+      "ru": "Иллюстрация: традиционный панеттоне, не отозванный товар",
+      "zh": "参考照片：传统潘妮托尼，并非召回产品",
+      "it": "Foto illustrativa: panettone tradizionale, non il prodotto richiamato"
+    },
+    "width": 1200,
+    "height": 900
   }
 }

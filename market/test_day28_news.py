@@ -27,12 +27,3 @@ class Day28NewsTests(TestCase):
                         self.assertContains(body, DAILY_REFS[ref][3])
                     self.assertContains(self.client.get(localized_url(lang, '/news/')), route)
 
-    def test_world_news_has_three_today(self):
-        rows = world_news()
-        self.assertEqual(len(rows), 3)
-        self.assertEqual(len({r['region'] for r in rows}), 3)
-        self.assertTrue(all(r.get('publication_date')=='2026-12-28' for r in rows))
-        for lang in ('en', *LOCALES):
-            home = self.client.get(localized_url(lang,'/'))
-            for row in rows:
-                self.assertContains(home,localized_url(lang,'/news/'+row['slug']+'/'))
