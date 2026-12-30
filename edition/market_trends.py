@@ -66,8 +66,8 @@ def series_for(key, quote):
     elif key == 'us' and (basis,tuple(grade)) in US_ARCHIVE:
         amount, pounds = US_ARCHIVE[(basis,tuple(grade))]
         divisor = Decimal(pounds)*Decimal('0.45359237')
-        # 18, 22 and 23 Dec USDA reports for the same pack and description.
-        points.update((d, Decimal(amount)/divisor) for d in ('2026-12-18','2026-12-22','2026-12-23'))
+        # 18, 22, 23 and 29 Dec USDA reports for the same pack and description.
+        points.update((d, Decimal(amount)/divisor) for d in ('2026-12-18','2026-12-22','2026-12-23','2026-12-29'))
         import re
         m=re.fullmatch(r'\$([0-9.]+) / (25|24) lb',original)
         if m and int(m.group(2))==pounds:
@@ -112,6 +112,10 @@ def source_links():
         ('Iran announced rates','/prices/iran/'),
         ('USDA · Chicago · 22 Dec','https://mymarketnews.ams.usda.gov/filerepo/sites/default/files/2293/2026-12-22/1373642/ams_2293_01703.pdf'),
         ('USDA · Boston · 22 Dec','https://mymarketnews.ams.usda.gov/filerepo/sites/default/files/2288/2026-12-22/1373629/ams_2288_01707.pdf'),
+        ('USDA · Chicago · 23 Dec','https://mymarketnews.ams.usda.gov/filerepo/sites/default/files/2293/2026-12-23/1373882/ams_2293_01704.pdf'),
+        ('USDA · Boston · 23 Dec','https://mymarketnews.ams.usda.gov/filerepo/sites/default/files/2288/2026-12-23/1373887/ams_2288_01708.pdf'),
+        ('USDA · Chicago · 29 Dec','https://mymarketnews.ams.usda.gov/filerepo/sites/default/files/2293/2026-12-29/1374495/ams_2293_01706.pdf'),
+        ('USDA · Boston · 29 Dec','https://mymarketnews.ams.usda.gov/filerepo/sites/default/files/2288/2026-12-29/1374506/ams_2288_01710.pdf'),
         ('ISMEA · Catania · 10 Dec','https://www.ismeamercati.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/439/ISUQC7/11/DT7/1793574000/ISUQC8/185/DT8/1796857200'),
         ('CAR · Rome · 10 Dec','https://agroalimroma.it/wp-content/uploads/2026/12/O.10.12.2026.pdf#page=5'),
     ]

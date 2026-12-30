@@ -25,6 +25,8 @@ SOURCE_LINKS = {
 # These are explicit mappings from the existing normalized Nizip series names
 # to the bulletin categories; they are not mappings across exchanges.
 NIZIP_SOURCE_LABELS = {
+    "Ana Çıtlak roasted in-shell":"ANTEP ANA ÇITLAK KAVRULMUŞ FISTIK",
+    "Çıtlak kavlak":"ANTEP ÇITLAK KAVLAK FISTIK",
     "Boz kavlak":"ANTEP BOZ KAVLAK FISTIK",
     "Boz kavlak · grade 2":"ANTEP BOZ KAVLAK FISTIK 2.KALİTE",
     "Roasted in-shell":"ANTEP KAVRULMUŞ FISTIK",

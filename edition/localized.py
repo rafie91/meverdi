@@ -59,6 +59,8 @@ for _lang, _grades in {
     TR_LABELS[_lang].update(dict(zip(('Kırmızı kabuklu · grade 2','Boz kernel · grade 2'),_grades)))
 for _lang, _label in {'fa': 'مغز قرمزی برشته', 'tr': 'Kavrulmuş kırmızı iç', 'ar': 'لب كيرمزي محمص', 'ru': 'Жареные ядра Кырмызы', 'zh': '烘烤红皮果仁', 'it': 'Sgusciati rossi tostati', 'de': 'Geröstete rote Kerne'}.items():
     TR_LABELS[_lang]['Roasted red kernel'] = _label
+for _lang, _names in {'fa': ('آنا چیتلاک برشته با پوست', 'چیتلاک کاولاک'), 'tr': ('Ana çıtlak kavrulmuş', 'Çıtlak kavlak'), 'ar': ('آنا تشيتلاك محمص بقشره', 'تشيتلاك كافلاك'), 'ru': ('Жареные Ana Çıtlak в скорлупе', 'Çıtlak кавлак'), 'zh': ('Ana Çıtlak 烘烤带壳', 'Çıtlak Kavlak'), 'it': ('Ana Çıtlak tostati in guscio', 'Çıtlak kavlak'), 'de': ('Ana Çıtlak geröstet in Schale', 'Çıtlak kavlak')}.items():
+    TR_LABELS[_lang].update(zip(("Ana Çıtlak roasted in-shell", "Çıtlak kavlak"), _names, strict=True))
 PRICE_LABELS = {
     'fa': ('نوع، بازار یا گرید', 'آخرین نرخ / کیلوگرم', 'تومان', 'میانگین اعلام‌شده برای هر دسته نمایش داده می‌شود.'),
     'tr': ('Tür, pazar veya sınıf', 'Son fiyat / kg', 'tümen', 'Her kategori için bildirilen ortalama gösterilir.'),

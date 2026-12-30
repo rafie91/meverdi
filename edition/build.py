@@ -124,15 +124,15 @@ IT_FX_REPORT = 'https://www.ecb.europa.eu/stats/exchange/eurofxref/shared/pdf/20
 
 def western_quotes():
     # Tuple: source, USD/kg, observation date, market/basis, grade, original unit/price.
-    date_us, date_it = '2026-12-23', '2026-12-17'
+    date_us, date_it = '2026-12-29', '2026-12-17'
     lb = Decimal('0.45359237')
     eur = Decimal('1.0711')
     return {
         'us': [
-            (_USDA + '2293/2026-12-23/1373882/ams_2293_01704.pdf',
+            (_USDA + '2293/2026-12-29/1374495/ams_2293_01706.pdf',
              f'${Decimal("143.75")/(25*lb):.2f}', date_us, 'Chicago wholesale · USDA',
              ('Roasted & salted · California',), '$143.75 / 25 lb'),
-            (_USDA + '2288/2026-12-23/1373887/ams_2288_01708.pdf',
+            (_USDA + '2288/2026-12-29/1374506/ams_2288_01710.pdf',
              f'${Decimal("225.00")/(24*lb):.2f}', date_us, 'Boston wholesale · USDA',
              ('California · 1-lb packs',), '$225.00 / 24 lb'),
         ],
@@ -722,13 +722,14 @@ for day, rows in (
         ('Kırmızı kavlak','HMS','650.00'), ('Siirt kırmızı kabuklu','HMS','630.00')]),
     ('2026-12-28', [('Boz kavlak', 'HMS', '644.87'), ('Boz kavlak · grade 2', 'HMS', '580.00'), ('Roasted in-shell', 'HMS', '926.97'), ('Kırmızı kabuklu', 'HMS', '636.25'), ('Kırmızı kavlak', 'HMS', '620.18'), ('Boz kernel', 'HMS', '1768.36'), ('Boz kernel · grade 1', 'HMS', '1948.73'), ('Boz kernel · grade 2', 'HMS', '1450.00'), ('Kırmızı kernel', 'HMS', '1342.71'), ('Meverdi kernel', 'HMS', '1470.00'), ('Siirt Boz kavlak', 'HMS', '740.84'), ('Siirt kavlak', 'HMS', '733.00')]),
     ('2026-12-29', [('Boz kavlak', 'HMS', '654.46'), ('Boz kavlak', 'HTS', '575.00'), ('Roasted in-shell', 'HTS', '920.07'), ('Kırmızı kabuklu', 'HMS', '514.97'), ('Boz kernel', 'HTS', '1750.00'), ('Boz kernel · grade 1', 'HTS', '1989.51'), ('Roasted red kernel', 'HTS', '1589.18'), ('Kırmızı kernel', 'HTS', '1455.44'), ('Meverdi kernel', 'HTS', '1665.00')]),
+    ('2026-12-30', [('Ana Çıtlak roasted in-shell', 'HTS', '1100.00'), ('Boz kavlak', 'HMS', '636.41'), ('Boz kavlak · grade 2', 'HMS', '551.85'), ('Boz kavlak · grade 2', 'HTS', '550.00'), ('Çıtlak kavlak', 'HMS', '900.00'), ('Kırmızı kavlak', 'HMS', '775.00'), ('Boz kernel', 'HMS', '1670.10'), ('Roasted red kernel', 'HTS', '1800.00')]),
 ):
     for product,kind,mean in rows:
         NIZIP_LATEST[(product,kind)] = (mean,day)
         NIZIP_HISTORY.setdefault((product,kind), []).append((day,mean))
 
 # ECB does not publish on Christmas Day. Retain the trade date separately.
-NIZIP_FX_OVERRIDES = {'2026-12-25': '2026-12-24', '2026-12-28': '2026-12-24'}
+NIZIP_FX_OVERRIDES = {'2026-12-25': '2026-12-24', '2026-12-28': '2026-12-24', '2026-12-30': '2026-12-29'}
 
 def nizip_fx_date(day):
     return NIZIP_FX_OVERRIDES.get(day, day)
@@ -736,7 +737,7 @@ def nizip_fx_date(day):
 def nizip_observation_date():
     return max(day for mean,day in NIZIP_LATEST.values())
 
-refs['nizlatest'] = ['Nizip Commodity Exchange','Daily bulletin; 29 Dec update 18:45 Türkiye time; 28 Dec revision and 25 Dec rechecked','Through 29 Dec 2026','https://niziptb.org.tr/tr/fiyat-bulteni?tur=gunluk']
+refs['nizlatest'] = ['Nizip Commodity Exchange','Daily bulletin; 30 Dec update 14:05 Türkiye time; 28 and 29 Dec rechecked','Through 30 Dec 2026','https://niziptb.org.tr/tr/fiyat-bulteni?tur=gunluk']
 
 
 def latest_price_sections(copy=None, varieties=None, nizip_products=None, *, keys=None):
@@ -791,8 +792,8 @@ def latest_price_sections(copy=None, varieties=None, nizip_products=None, *, key
     return ''.join(sections)
 
 # Daily published range from Shuangfu's own market bulletin (开心果, 公斤).
-CHINA_HISTORY = [('2026-12-25', '81', '83', 'https://www.sfgjnm.com/'), ('2026-12-28', '82', '83', 'https://www.sfgjnm.com/')]
-CHINA_QUOTE = ('2026-12-29', '81', '83', 'https://www.sfgjnm.com/')
+CHINA_HISTORY = [('2026-12-25', '81', '83', 'https://www.sfgjnm.com/'), ('2026-12-28', '82', '83', 'https://www.sfgjnm.com/'), ('2026-12-29', '81', '83', 'https://www.sfgjnm.com/')]
+CHINA_QUOTE = ('2026-12-30', '80', '82', 'https://www.sfgjnm.com/')
 CHINA_FIXING = '2026-12-29'
 
 def china_price_section():
