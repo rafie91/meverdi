@@ -30,6 +30,8 @@ from .daily_news_20261228 import DAILY_REFS as DAY28_REFS
 refs.update(DAY28_REFS)
 from .daily_news_20261229 import DAILY_REFS as DAY29_REFS
 refs.update(DAY29_REFS)
+from .daily_news_20261230 import DAILY_REFS as DAY30_REFS
+refs.update(DAY30_REFS)
 from .turkey_weekly import WEEKLY_REFS, WEEKLY_CHART, WEEKLY_SLUG
 refs.update(WEEKLY_REFS)
 BUYER_GUIDE_ART={**BUYER_GUIDE_ART,"weekly-nizip-w52":WEEKLY_CHART}

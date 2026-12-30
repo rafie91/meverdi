@@ -190,3 +190,9 @@ for _slug, _day, _market, _topic, _photo, _refs, _date_kind in DAY29_META:
     _item=DAY29_TEXT['en'][_slug]
     brief(_slug,_day,_market,_topic,_photo,_item['title'],_item['deck'],_item['copy'],_refs,_date_kind)
     NEWS[-1]['publication_date'] = '2026-12-29'
+
+from .daily_news_20261230 import DAILY_META as DAY30_META, DAILY_TEXT as DAY30_TEXT
+for _slug, _day, _market, _topic, _photo, _refs, _date_kind in DAY30_META:
+    _item=DAY30_TEXT['en'][_slug]
+    brief(_slug,_day,_market,_topic,_photo,_item['title'],_item['deck'],_item['copy'],_refs,_date_kind)
+    NEWS[-1]['publication_date'] = '2026-12-30'
