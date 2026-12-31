@@ -51,6 +51,10 @@ from .daily_news_20261230 import DAILY_TEXT as DAY30_TEXT
 for _lang, _entries in DAY30_TEXT.items():
     if _lang != 'en':
         EDITORIAL[_lang].update(_entries)
+from .daily_news_20261231 import DAILY_TEXT as DAY31_TEXT
+for _lang, _entries in DAY31_TEXT.items():
+    if _lang != 'en':
+        EDITORIAL[_lang].update(_entries)
 TOP = ('/news/','/articles/','/trade/')
 TRADE_TITLE='Pistachio trade and production'
 TRADE_DESC='Annual imports and exports, selected bilateral flows and monthly shipment data.'

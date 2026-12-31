@@ -740,5 +740,65 @@
     "width": 1200,
     "height": 900,
     "resized": true
+  },
+  "news-china-cake-costs-20261231": {
+    "page": "https://commons.wikimedia.org/wiki/File:Double_crumble_pistachio_cake_(close-up).jpg",
+    "artist": "Fumikas Sagisavas",
+    "license": "CC0 1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "file": "news-china-cake-costs-20261231.webp",
+    "labels": {
+      "en": "Reference photo: pistachio cake in China, 2024, not the reported shop",
+      "fa": "عکس مرجع: کیک پسته در چین، ۲۰۲۴؛ نه فروشگاه گزارش‌شده",
+      "tr": "Temsili fotoğraf: Çin'de fıstıklı pasta, 2024; haberdeki işletme değil",
+      "ar": "صورة مرجعية: كعكة فستق في الصين، 2024؛ ليست من المتجر المذكور",
+      "ru": "Фото для иллюстрации: фисташковый торт в Китае, 2024; не упомянутый магазин",
+      "zh": "参考照片：中国开心果蛋糕，2024年，并非报道中的门店",
+      "it": "Foto illustrativa: torta al pistacchio in Cina, 2024; non il negozio citato",
+      "de": "Referenzfoto: Pistazienkuchen in China, 2024; nicht das erwähnte Geschäft"
+    },
+    "width": 1200,
+    "height": 900,
+    "resized": true
+  },
+  "news-gaziantep-nut-demand-20261231": {
+    "page": "https://commons.wikimedia.org/wiki/File:Display_of_Nuts_for_Sale_on_Street_-_Gaziantep_(Antep)_-_Turkey_(5768993642)_(2).jpg",
+    "artist": "Adam Jones",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "file": "news-gaziantep-nut-demand-20261231.webp",
+    "labels": {
+      "en": "Archive photo: nuts on sale in Gaziantep, 2011, not the interviewed business",
+      "fa": "عکس آرشیوی: فروش خشکبار در غازی‌عینتاب، ۲۰۱۱؛ نه فروشگاه مصاحبه‌شده",
+      "tr": "Arşiv fotoğrafı: Gaziantep'te kuruyemiş satışı, 2011; görüşülen işletme değil",
+      "ar": "صورة أرشيفية: بيع المكسرات في غازي عنتاب، 2011؛ ليست المتجر المذكور",
+      "ru": "Архивное фото: продажа орехов в Газиантепе, 2011; не упомянутая компания",
+      "zh": "资料照片：2011年加济安泰普坚果销售，并非受访商家",
+      "it": "Foto d'archivio: frutta secca in vendita a Gaziantep, 2011; non l'azienda intervistata",
+      "de": "Archivfoto: Nussverkauf in Gaziantep, 2011; nicht der interviewte Betrieb"
+    },
+    "width": 600,
+    "height": 900,
+    "resized": true
+  },
+  "news-argentina-sarmiento-20261231": {
+    "page": "https://commons.wikimedia.org/wiki/File:Provincia_de_San_Juan,_paisaje_agr%C3%ADcola.jpg",
+    "artist": "EagLau",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "file": "news-argentina-sarmiento-20261231.webp",
+    "labels": {
+      "en": "Archive photo: agricultural landscape in Sarmiento, San Juan, Argentina; not the La Memita orchard",
+      "fa": "عکس آرشیوی: چشم‌انداز کشاورزی سارمینتو، سن‌خوان آرژانتین؛ نه باغ لا ممیتا",
+      "tr": "Arşiv fotoğrafı: Sarmiento, San Juan, Arjantin'de tarım manzarası; La Memita bahçesi değil",
+      "ar": "صورة أرشيفية: مشهد زراعي في سارمينتو، سان خوان، الأرجنتين؛ ليس بستان لا ميميتا",
+      "ru": "Архивное фото: сельскохозяйственный ландшафт Сармьенто, Сан-Хуан, Аргентина; не сад La Memita",
+      "zh": "资料照片：阿根廷圣胡安省萨米恩托农业景观，并非La Memita果园",
+      "it": "Foto d'archivio: paesaggio agricolo a Sarmiento, San Juan, Argentina; non il frutteto La Memita",
+      "de": "Archivfoto: Agrarlandschaft in Sarmiento, San Juan, Argentinien; nicht die Plantage La Memita"
+    },
+    "width": 1200,
+    "height": 891,
+    "resized": true
   }
 }
