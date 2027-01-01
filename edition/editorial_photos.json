@@ -800,5 +800,65 @@
     "width": 1200,
     "height": 891,
     "resized": true
+  },
+  "news-iran-eu-trade-20270101": {
+    "page": "https://commons.wikimedia.org/wiki/File:2025_Harvesting_pistachios_from_the_orchards_of_North_Khorasan_16_Mehr.jpg",
+    "artist": "Maryam Davarnia / Mehr News Agency",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "width": 1200,
+    "height": 800,
+    "labels": {
+      "en": "Archive photo: pistachio harvest in North Khorasan, Iran, 2025; not the reported shipments",
+      "fa": "عکس آرشیوی: برداشت پسته در خراسان شمالی، ایران، ۲۰۲۵؛ نه محموله‌های گزارش‌شده",
+      "tr": "Arşiv fotoğrafı: Kuzey Horasan, İran'da fıstık hasadı, 2025; bildirilen sevkiyatlar değil",
+      "ar": "صورة أرشيفية: حصاد الفستق في خراسان الشمالية بإيران عام 2025؛ ليست الشحنات المذكورة",
+      "ru": "Архивное фото: сбор фисташек в Северном Хорасане, Иран, 2025 г.; не упомянутые партии",
+      "zh": "资料照片：2025年伊朗北呼罗珊开心果采收，并非报道中的货物",
+      "it": "Foto d'archivio: raccolta di pistacchi nel Khorasan settentrionale, Iran, 2025; non le spedizioni citate",
+      "de": "Archivfoto: Pistazienernte in Nord-Chorasan, Iran, 2025; nicht die gemeldeten Lieferungen"
+    },
+    "file": "news-iran-eu-trade-20270101.webp",
+    "resized": true
+  },
+  "news-china-imports-20270101": {
+    "page": "https://commons.wikimedia.org/wiki/File:Yangshan_Intermodal_Container_Port.JPG",
+    "artist": "Acstar",
+    "license": "CC0 1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "width": 1200,
+    "height": 800,
+    "labels": {
+      "en": "Archive photo: Yangshan container port, China, 2013; not pistachio-specific cargo",
+      "fa": "عکس آرشیوی: بندر کانتینری یانگ‌شان، چین، ۲۰۱۳؛ نه بار مشخص پسته",
+      "tr": "Arşiv fotoğrafı: Yangshan konteyner limanı, Çin, 2013; belirli bir fıstık yükü değil",
+      "ar": "صورة أرشيفية: ميناء يانغشان للحاويات في الصين عام 2013؛ لا تُظهر شحنة فستق محددة",
+      "ru": "Архивное фото: контейнерный порт Яншань, Китай, 2013 г.; без привязки к грузам фисташек",
+      "zh": "资料照片：2013年中国洋山集装箱港，并非特定开心果货物",
+      "it": "Foto d'archivio: porto container di Yangshan, Cina, 2013; non un carico specifico di pistacchi",
+      "de": "Archivfoto: Containerhafen Yangshan, China, 2013; keine konkrete Pistazienladung"
+    },
+    "file": "news-china-imports-20270101.webp",
+    "resized": true
+  },
+  "news-spain-calatrava-20270101": {
+    "page": "https://commons.wikimedia.org/wiki/File:Pistacia_vera_Fruto_2010-8-20_CampodeCalatrava.jpg",
+    "artist": "Javier martin",
+    "license": "Public domain",
+    "license_url": "https://commons.wikimedia.org/wiki/File:Pistacia_vera_Fruto_2010-8-20_CampodeCalatrava.jpg#Licensing",
+    "width": 1200,
+    "height": 900,
+    "labels": {
+      "en": "Archive photo: pistachios growing in Campo de Calatrava, Spain, 2010; not the Ausejo orchard",
+      "fa": "عکس آرشیوی: پسته روی درخت در کامپو د کالاتراوا، اسپانیا، ۲۰۱۰؛ نه باغ آئوسخو",
+      "tr": "Arşiv fotoğrafı: Campo de Calatrava, İspanya'da dalında fıstık, 2010; Ausejo bahçesi değil",
+      "ar": "صورة أرشيفية: فستق على الأشجار في كامبو دي كالاترافا بإسبانيا عام 2010؛ ليس بستان أوسخو",
+      "ru": "Архивное фото: фисташки на дереве в Кампо-де-Калатрава, Испания, 2010 г.; не сад в Аусехо",
+      "zh": "资料照片：2010年西班牙卡拉特拉瓦地区生长中的开心果，并非阿乌塞霍果园",
+      "it": "Foto d'archivio: pistacchi sull'albero a Campo de Calatrava, Spagna, 2010; non il frutteto di Ausejo",
+      "de": "Archivfoto: Pistazien am Baum in Campo de Calatrava, Spanien, 2010; nicht die Anlage in Ausejo"
+    },
+    "file": "news-spain-calatrava-20270101.webp",
+    "resized": true
   }
 }
