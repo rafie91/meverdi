@@ -66,8 +66,8 @@ def series_for(key, quote):
     elif key == 'us' and (basis,tuple(grade)) in US_ARCHIVE:
         amount, pounds = US_ARCHIVE[(basis,tuple(grade))]
         divisor = Decimal(pounds)*Decimal('0.45359237')
-        # 18, 22, 23 and 29 Dec USDA reports for the same pack and description.
-        points.update((d, Decimal(amount)/divisor) for d in ('2026-12-18','2026-12-22','2026-12-23','2026-12-29'))
+        # 18, 22, 23, 29, 30 and 31 Dec USDA reports for the same pack and description.
+        points.update((d, Decimal(amount)/divisor) for d in ('2026-12-18','2026-12-22','2026-12-23','2026-12-29','2026-12-30','2026-12-31'))
         import re
         m=re.fullmatch(r'\$([0-9.]+) / (25|24) lb',original)
         if m and int(m.group(2))==pounds:
@@ -116,6 +116,10 @@ def source_links():
         ('USDA · Boston · 23 Dec','https://mymarketnews.ams.usda.gov/filerepo/sites/default/files/2288/2026-12-23/1373887/ams_2288_01708.pdf'),
         ('USDA · Chicago · 29 Dec','https://mymarketnews.ams.usda.gov/filerepo/sites/default/files/2293/2026-12-29/1374495/ams_2293_01706.pdf'),
         ('USDA · Boston · 29 Dec','https://mymarketnews.ams.usda.gov/filerepo/sites/default/files/2288/2026-12-29/1374506/ams_2288_01710.pdf'),
+        ('USDA · Chicago · 30 Dec','https://mymarketnews.ams.usda.gov/filerepo/sites/default/files/2293/2026-12-30/1374732/ams_2293_01707.pdf'),
+        ('USDA · Boston · 30 Dec','https://mymarketnews.ams.usda.gov/filerepo/sites/default/files/2288/2026-12-30/1374737/ams_2288_01711.pdf'),
+        ('USDA · Chicago · 31 Dec','https://mymarketnews.ams.usda.gov/filerepo/sites/default/files/2293/2026-12-31/1374987/ams_2293_01708.pdf'),
+        ('USDA · Boston · 31 Dec','https://mymarketnews.ams.usda.gov/filerepo/sites/default/files/2288/2026-12-31/1374995/ams_2288_01712.pdf'),
         ('ISMEA · Catania · 10 Dec','https://www.ismeamercati.it/flex/cm/pages/ServeBLOB.php/L/IT/IDPagina/439/ISUQC7/11/DT7/1793574000/ISUQC8/185/DT8/1796857200'),
         ('CAR · Rome · 10 Dec','https://agroalimroma.it/wp-content/uploads/2026/12/O.10.12.2026.pdf#page=5'),
     ]
